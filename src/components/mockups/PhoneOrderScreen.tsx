@@ -30,7 +30,7 @@ export function PhoneOrderScreen() {
         ))}
       </div>
       <div className="shrink-0 bg-white p-4 pb-7">
-        <div className="flex h-12 items-center justify-between rounded-xl bg-brand-gradient px-4 text-white">
+        <div className="flex h-12 items-center justify-between rounded-xl bg-brand-600 px-4 text-white">
           <span className="flex items-center gap-2 text-[13.5px] font-semibold"><Send className="size-4" />Enviar pedido · {count} itens</span>
           <span className="font-display text-[14px] font-semibold tabular-nums">{brl(tabTotal(tab))}</span>
         </div>

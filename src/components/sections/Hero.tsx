@@ -69,7 +69,7 @@ export function Hero() {
                 {businesses[businessIndex]}
               </span>
             </span>
-            <span className="block">faturarem mais!</span>
+            <span className="block">faturarem mais</span>
           </h1>
           <p className="mt-6 max-w-[39rem] text-lg leading-relaxed text-ink-soft">
             Centralize atendimento, pedidos, estoque e financeiro em uma plataforma desenvolvida para simplificar e fazer crescer o seu Food Service.
@@ -81,37 +81,36 @@ export function Hero() {
         </div>
 
         <div ref={productRef} className="hero-product relative isolate mx-auto mt-14 w-full max-w-[1280px] pb-10 pt-3 sm:mt-16 lg:mt-20 lg:pt-5">
-          <div className="hero-product-glow" aria-hidden="true" />
           <div className="anim-rise relative" style={delay(250)}>
             <PanelFrame className={`hero-dashboard hero-dashboard--pending ${animateDashboard ? "hero-dashboard--active" : ""}`}>
               <Scaled width={SCREEN_SIZE.width} height={SCREEN_SIZE.height}><DashboardScreen animate={animateDashboard} /></Scaled>
             </PanelFrame>
           </div>
 
-          <div className="anim-rise absolute -top-3 right-3 hidden w-[230px] rounded-2xl border border-line bg-white p-4 shadow-lift lg:block" style={delay(700)}>
-            <div className="flex items-center gap-2 text-[12.5px] font-semibold">
-              <span className="grid size-6 place-items-center rounded-full bg-brand-50 text-brand-700"><Send className="size-3.5" /></span>
+          <div className="anim-rise absolute -right-4 -top-20 hidden w-[232px] rounded-2xl border border-line bg-white p-4 shadow-lift lg:block" style={delay(400)}>
+            <div className="flex items-center gap-2 text-[13px] font-medium">
+              <span className="grid size-6 place-items-center rounded-full bg-mist text-ink-soft"><Send className="size-3.5" strokeWidth={1.75} /></span>
               Pedido enviado
             </div>
             <div className="mt-1 text-[12px] text-ink-mute">Mesa 4 · Comanda 2</div>
             <div className="mt-3 flex gap-1.5">
               <SectorChip sector="Chapa" /><SectorChip sector="Bar" />
             </div>
-            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-2.5 text-[12px]">
+            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3 text-[12px]">
               <span className="text-ink-mute">{comanda.lines.reduce((s, l) => s + l.qty, 0)} itens</span>
-              <span className="font-display font-semibold tabular-nums">{brl(tabTotal(comanda))}</span>
+              <span className="font-medium tabular-nums text-ink">{brl(tabTotal(comanda))}</span>
             </div>
           </div>
 
-          <div className="anim-rise absolute -bottom-4 -left-5 hidden w-[240px] rounded-2xl border border-line bg-white p-4 shadow-lift lg:block" style={delay(950)}>
-            <div className="flex items-center justify-between text-[12.5px] font-semibold">
+          <div className="anim-rise absolute -bottom-4 -left-5 hidden w-[240px] rounded-2xl border border-line bg-white p-4 shadow-lift lg:block" style={delay(460)}>
+            <div className="flex items-center justify-between text-[13px] font-medium">
               Mesa 9
-              <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">Pré-conta</span>
+              <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">Pré-conta</span>
             </div>
             <div className="mt-1 text-[12px] text-ink-mute">{mesa9.lines.reduce((s, l) => s + l.qty, 0)} itens · conferência</div>
-            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-2.5">
-              <span className="flex items-center gap-1.5 text-[12px] text-ink-mute"><Check className="size-3.5 text-ok" />Dividir em 3</span>
-              <span className="font-display text-[16px] font-semibold tabular-nums">{brl(tableTotal(9))}</span>
+            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3">
+              <span className="flex items-center gap-1.5 text-[12px] text-ink-mute"><Check className="size-3.5 text-ok" strokeWidth={1.75} />Dividir em 3</span>
+              <span className="text-[16px] font-medium tabular-nums">{brl(tableTotal(9))}</span>
             </div>
           </div>
         </div>

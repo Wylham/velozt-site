@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 type State = "idle" | "sending" | "done" | "error";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-line bg-white px-4 text-[15.5px] text-ink placeholder:text-ink-mute/70 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
+  "mt-2 w-full rounded-[10px] border border-line bg-white px-4 text-[15px] text-ink placeholder:text-ink-mute/70 transition-[border-color,box-shadow] duration-150 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
 
 export function DemoForm() {
   const [state, setState] = useState<State>("idle");
@@ -32,8 +32,8 @@ export function DemoForm() {
   if (state === "done") {
     return (
       <div role="status" className="rounded-2xl bg-white p-8 text-ink shadow-lift">
-        <CheckCircle2 className="size-9 text-ok" aria-hidden />
-        <h3 className="mt-4 text-2xl font-semibold">Solicitação enviada</h3>
+        <CheckCircle2 className="size-8 text-ok" strokeWidth={1.5} aria-hidden />
+        <h3 className="mt-4 text-2xl font-medium">Solicitação enviada</h3>
         <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">Recebemos seus dados e nossa equipe entrará em contato para combinar a demonstração.</p>
       </div>
     );
@@ -63,12 +63,12 @@ export function DemoForm() {
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       </div>
       {state === "error" && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-[14.5px] text-red-700">Não foi possível enviar sua solicitação agora. Confira os dados e tente novamente.</p>
+        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-[14px] text-red-700">Não foi possível enviar sua solicitação agora. Confira os dados e tente novamente.</p>
       )}
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient text-[15.5px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(8,121,232,0.7)] transition hover:brightness-110 disabled:opacity-70"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-600 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70"
       >
         {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
         Solicitar demonstração

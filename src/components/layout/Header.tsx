@@ -73,7 +73,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, solutionsOpen, closeSolutions]);
 
-  const navLinkClass = "text-[14.5px] font-medium text-ink-soft transition hover:text-brand-700";
+  const navLinkClass = "text-[14px] font-medium text-ink-soft transition-colors duration-150 hover:text-ink";
   const cardHeight = BAR_HEIGHT - CARD_TOP + (solutionsOpen ? panelHeight : 0);
 
   return (
@@ -137,8 +137,8 @@ export function Header() {
                       <button
                         ref={triggerRef}
                         type="button"
-                        className={`flex items-center gap-1 text-[14.5px] font-medium transition hover:text-brand-700 ${
-                          solutionsOpen ? "text-brand-700" : "text-ink-soft"
+                        className={`flex items-center gap-1 text-[14px] font-medium transition-colors duration-150 hover:text-ink ${
+                          solutionsOpen ? "text-ink" : "text-ink-soft"
                         }`}
                         aria-expanded={solutionsOpen}
                         aria-controls="menu-solucoes"
@@ -185,7 +185,7 @@ export function Header() {
                                     >
                                       <span className="flex items-center gap-1.5 text-[15px] font-medium text-ink transition-colors group-hover:text-brand-700">
                                         {item.label}
-                                        <ArrowRight className="size-3.5 -translate-x-1 text-brand-500 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                                        <ArrowRight className="size-3.5 -translate-x-1 text-ink-mute opacity-0 transition-[translate,opacity] duration-150 group-hover:translate-x-0 group-hover:opacity-100" />
                                       </span>
                                       <span className="mt-1 block text-[13.5px] leading-snug text-ink-mute">
                                         {item.description}
@@ -214,7 +214,7 @@ export function Header() {
                             </span>
                             <span className="mt-0.5 block text-[13.5px] text-ink-mute">{footer.description}</span>
                           </span>
-                          <ArrowRight className="size-[18px] text-ink-soft transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-700" />
+                          <ArrowRight className="size-[18px] text-ink-mute transition-[translate,color] duration-150 group-hover:translate-x-1 group-hover:text-ink" />
                         </a>
                       </div>
                     </div>

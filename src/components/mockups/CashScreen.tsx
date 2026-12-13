@@ -39,8 +39,8 @@ export function CashScreen() {
               {byMethod.map((m) => (
                 <div key={m.name} className="py-1.5">
                   <div className="flex justify-between text-[12px]"><span>{m.name}</span><span className="tabular-nums">{brl(m.total)}</span></div>
-                  <div className="mt-1 h-1.5 rounded-full bg-brand-50">
-                    <div className="h-full rounded-full bg-gradient-to-r from-brand-700 to-aqua" style={{ width: `${(m.total / revenue) * 100}%` }} />
+                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
+                    <div className="h-full rounded-full bg-brand-600" style={{ width: `${(m.total / revenue) * 100}%` }} />
                   </div>
                 </div>
               ))}

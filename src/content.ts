@@ -13,37 +13,37 @@ export type Feature = {
 export const features: Feature[] = [
   {
     id: "mesas", label: "Mesas e comandas", icon: LayoutGrid, screen: "mesas",
-    headline: "Organize o salão, acompanhe as mesas e gerencie comandas de maneira centralizada.",
+    headline: "Organize o salão, acompanhe as mesas e gerencie comandas de maneira centralizada",
     highlights: ["Abertura e gerenciamento de mesas", "Múltiplas comandas por mesa", "Comandas individuais", "Transferência de itens e comandas", "Acompanhamento do status das mesas"],
   },
   {
     id: "cardapio", label: "Cardápio e produtos", icon: UtensilsCrossed, screen: "cardapio",
-    headline: "Tenha seus produtos organizados e facilite o gerenciamento do cardápio.",
+    headline: "Tenha seus produtos organizados e facilite o gerenciamento do cardápio",
     highlights: ["Categorias e produtos", "Preços e variações", "Adicionais e modificadores", "Combos", "Organização por setores de produção"],
   },
   {
     id: "pedidos", label: "Pedidos e produção", icon: ChefHat, screen: "pedidos",
-    headline: "Conecte o atendimento à produção e mantenha os pedidos organizados durante toda a operação.",
+    headline: "Conecte o atendimento à produção e mantenha os pedidos organizados durante toda a operação",
     highlights: ["Lançamento de pedidos", "Observações e modificadores", "Envio de pedidos por setor", "Impressão para cozinha, bar e chapa", "Registro de alterações e cancelamentos"],
   },
   {
     id: "pagamentos", label: "Pagamentos e fechamento", icon: CreditCard, screen: "pagamentos",
-    headline: "Tenha mais flexibilidade e controle no fechamento das contas.",
+    headline: "Tenha mais flexibilidade e controle no fechamento das contas",
     highlights: ["Divisão de contas", "Pagamentos fracionados", "Registro de diferentes formas de pagamento", "Cálculo de troco", "Descontos com autorização", "Pré-conta para conferência"],
   },
   {
     id: "caixa", label: "Controle de caixa", icon: Wallet, screen: "caixa",
-    headline: "Organize a movimentação financeira da operação com mais transparência.",
+    headline: "Organize a movimentação financeira da operação com mais transparência",
     highlights: ["Abertura de caixa", "Fundo de troco", "Sangrias e suprimentos", "Fechamento de turno", "Conferência de valores", "Histórico de movimentações"],
   },
   {
     id: "fiscal", label: "Emissão fiscal", icon: FileText, screen: "fiscal",
-    headline: "Organize a emissão dos documentos fiscais da operação.",
+    headline: "Organize a emissão dos documentos fiscais da operação",
     highlights: ["Emissão de NFC-e", "Consulta de documentos", "Cancelamento de documentos fiscais", "Organização das informações fiscais dos produtos"],
   },
   {
     id: "relatorios", label: "Relatórios e acompanhamento", icon: BarChart3, screen: "relatorios",
-    headline: "Tenha informações importantes para acompanhar o desempenho do seu estabelecimento.",
+    headline: "Tenha informações importantes para acompanhar o desempenho do seu estabelecimento",
     highlights: ["Vendas por período", "Vendas por produto", "Vendas por operador", "Formas de pagamento", "Relatórios de cancelamentos e descontos", "Acompanhamento das movimentações de caixa"],
   },
 ];

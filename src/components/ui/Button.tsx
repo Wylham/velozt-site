@@ -4,13 +4,12 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "secondary" | "light";
 
 const styles: Record<Variant, string> = {
-  primary:
-    "bg-brand-gradient text-white shadow-[0_10px_24px_-10px_rgba(8,121,232,0.7)] hover:brightness-110 active:brightness-95",
+  primary: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "border border-line bg-white text-ink hover:border-brand-200 hover:bg-brand-50",
-  light: "bg-white text-brand-700 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.5)] hover:bg-brand-50",
+  light: "bg-white text-brand-700 hover:bg-brand-50",
 };
 
-const sizes = { md: "h-12 px-6 text-[15px]", sm: "h-10 px-5 text-[14px]" } as const;
+const sizes = { md: "h-12 px-6 text-[15px]", sm: "h-10 px-4 text-[14px]" } as const;
 
 export function ButtonLink({
   href, children, variant = "primary", size = "md", arrow = false, className = "",
@@ -18,7 +17,7 @@ export function ButtonLink({
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition ${sizes[size]} ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]} ${className}`}
     >
       {children}
       {arrow && <ArrowRight className="size-4" aria-hidden />}

@@ -37,7 +37,7 @@ export function AppShell({ active, title, subtitle, children }: { active?: Scree
           <div className="flex items-center gap-2.5 text-[11px]">
             <span className="rounded-md border border-line px-2 py-1 text-ink-soft">Terminal PDV 01</span>
             <span className="text-ink-soft">Marina · Caixa</span>
-            <span className="grid size-7 place-items-center rounded-full bg-brand-gradient text-[11px] font-semibold text-white">M</span>
+            <span className="grid size-7 place-items-center rounded-full bg-brand-600 text-[11px] font-semibold text-white">M</span>
           </div>
         </header>
         <main className="min-h-0 flex-1 p-4">{children}</main>
