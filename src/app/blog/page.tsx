@@ -16,7 +16,7 @@ export default function BlogPage() {
     <>
       <Header />
       <main id="conteudo">
-        <section className="bg-mist pb-10 pt-14 lg:pb-12 lg:pt-20">
+        <section className="-mt-[var(--header-h)] bg-mist pb-10 pt-[calc(var(--header-h)+48px)] lg:pb-12 lg:pt-[calc(var(--header-h)+56px)]">
           <Container>
             <h1 className="font-hero text-4xl font-semibold leading-[1.04] sm:text-5xl lg:text-[3.55rem]">Blog Posts</h1>
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">

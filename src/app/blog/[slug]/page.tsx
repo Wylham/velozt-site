@@ -38,9 +38,9 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
       <Header />
       <main id="conteudo">
         <article>
-          {/* Abertura: título grande e meta em duas linhas. A faixa sobe 72px para ficar
-              atrás do header, que é transparente no topo da página. */}
-          <header className="-mt-18 bg-mist pb-14 pt-30 lg:pb-16 lg:pt-34">
+          {/* Abertura: título grande e meta em duas linhas. A faixa sobe a altura do header
+              para ficar atrás da pílula translúcida. */}
+          <header className="-mt-[var(--header-h)] bg-mist pb-14 pt-[calc(var(--header-h)+48px)] lg:pb-16 lg:pt-[calc(var(--header-h)+56px)]">
             <Container>
               <h1 className="max-w-[18ch] font-blog text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]">
                 {post.title}

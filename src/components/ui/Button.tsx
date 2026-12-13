@@ -12,12 +12,12 @@ const styles: Record<Variant, string> = {
 const sizes = { md: "h-12 px-6 text-[15px]", sm: "h-10 px-4 text-[14px]" } as const;
 
 export function ButtonLink({
-  href, children, variant = "primary", size = "md", arrow = false, className = "",
-}: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; className?: string }) {
+  href, children, variant = "primary", size = "md", arrow = false, pill = false, className = "",
+}: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; pill?: boolean; className?: string }) {
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 ${pill ? "rounded-full" : "rounded-[10px]"} font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]} ${className}`}
     >
       {children}
       {arrow && <ArrowRight className="size-4" aria-hidden />}

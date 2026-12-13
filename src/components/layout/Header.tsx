@@ -1,199 +1,268 @@
 "use client";
 
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 
 const { columns, footer } = site.solutionsMenu;
+/** Tolerância para o mouse atravessar o espaço entre o gatilho e o painel. */
 const CLOSE_DELAY = 140;
-const BAR_HEIGHT = 72;
-// O card começa um pouco abaixo do topo da página, para "descolar" da borda da janela.
-const CARD_TOP = 8;
+
+const isActive = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href.split("/").slice(0, 2).join("/")}/`);
 
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname() ?? "/";
   const [solutionsOpen, setSolutionsOpen] = useState(false);
-  const [panelHeight, setPanelHeight] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSolutions, setMobileSolutions] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  /* ---------- Mega menu (desktop) ---------- */
   const openSolutions = useCallback(() => {
     clearTimeout(closeTimer.current);
     setSolutionsOpen(true);
   }, []);
-
-  const scheduleClose = useCallback(() => {
-    clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setSolutionsOpen(false), CLOSE_DELAY);
-  }, []);
-
-  const cancelClose = useCallback(() => clearTimeout(closeTimer.current), []);
-
   const closeSolutions = useCallback(() => {
     clearTimeout(closeTimer.current);
     setSolutionsOpen(false);
   }, []);
-
+  const scheduleClose = useCallback(() => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setSolutionsOpen(false), CLOSE_DELAY);
+  }, []);
+  const cancelClose = useCallback(() => clearTimeout(closeTimer.current), []);
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
-  // A altura do painel define até onde o card do header cresce.
+  /* ---------- Card suspenso (mobile) ---------- */
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  // No layout de desktop o card não existe.
   useEffect(() => {
-    const el = panelRef.current;
-    if (!el) return;
-    const measure = () => setPanelHeight(el.offsetHeight);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setMobileOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  /* ---------- Comum ---------- */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!open && !solutionsOpen) return;
+    if (!solutionsOpen && !mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (solutionsOpen) {
         closeSolutions();
         triggerRef.current?.focus();
       }
-      setOpen(false);
+      if (mobileOpen) {
+        closeMobile();
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, solutionsOpen, closeSolutions]);
+  }, [solutionsOpen, mobileOpen, closeSolutions, closeMobile]);
 
-  const navLinkClass = "text-[14px] font-medium text-ink-soft transition-colors duration-150 hover:text-ink";
-  // O card tem sempre a altura do menu aberto; o recorte (clip-path) revela o painel
-  // sem animar propriedades de layout. A margem negativa deixa a sombra aparecer.
-  const cardHeight = BAR_HEIGHT - CARD_TOP + panelHeight;
-  const cardClip = solutionsOpen ? "inset(0 0 -40px 0 round 26px)" : `inset(0 0 ${panelHeight}px 0 round 26px)`;
+  const linkClass = (href: string) =>
+    `text-[15px] font-medium transition-colors duration-150 hover:text-ink ${isActive(pathname, href) ? "text-ink" : "text-ink-soft"}`;
 
   return (
     <>
-      {/* Sem fundo em repouso: o header "flutua" sobre a página. Ao rolar ganha um vidro leve
-          para continuar legível. Com Soluções aberto, quem assume é o card (barra + painel). */}
-      <header
-        className={`sticky top-0 z-50 h-[72px] transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-          open
-            ? "bg-white shadow-[0_1px_0_var(--color-line)]"
-            : solutionsOpen
-              ? "bg-transparent"
-              : scrolled
-                ? "bg-white/80 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md"
-                : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto h-full w-full max-w-[1200px] px-5 sm:px-8">
-          {/* "Casca" do header: a barra fica em fluxo (72px) e o painel transborda para baixo
-              sem empurrar a página. Tudo aqui dentro conta como "dentro do menu" para o mouse. */}
+      {/* Não é fixo: rola com a página. A altura total vem de --header-h (globals.css), que as
+          faixas do topo usam para passar por trás da pílula. */}
+      <header className="relative z-50 h-[var(--header-h)]">
+        <div className="mx-auto w-full max-w-[1200px] px-3 pt-3 sm:px-8 lg:pt-6">
+          {/* A pílula e o painel formam um só bloco: tudo aqui conta como "dentro do menu" para o mouse. */}
           <div
-            className="relative flex h-full items-center justify-between"
-            onMouseEnter={solutionsOpen ? cancelClose : undefined}
+            className="relative h-16 lg:h-20"
+            onMouseEnter={cancelClose}
             onMouseLeave={solutionsOpen ? scheduleClose : undefined}
+            onBlur={(event) => {
+              if (event.currentTarget.contains(event.relatedTarget as Node)) return;
+              if (solutionsOpen) closeSolutions();
+              if (mobileOpen && event.relatedTarget) closeMobile();
+            }}
           >
-            {/* Card que une barra e painel: aparece e cresce junto com o menu. */}
             <div
-              aria-hidden="true"
-              // -z-10: fica atrás da barra e do painel, mas dentro do contexto do <header> (z-50).
-              className={`absolute -inset-x-6 -z-10 hidden rounded-[26px] border bg-white lg:block ${
-                solutionsOpen
-                  ? "border-line/70 opacity-100 shadow-[0_1px_2px_rgb(17_24_39/0.03),0_16px_32px_-20px_rgb(17_24_39/0.08)]"
-                  : "pointer-events-none border-transparent opacity-0 shadow-none"
+              className={`flex h-full items-center justify-between border border-line/80 pl-5 pr-2 lg:pl-8 lg:pr-4 ${
+                solutionsOpen ? "rounded-t-[28px] border-b-transparent bg-white" : "rounded-[40px] bg-white/60 backdrop-blur-lg"
               }`}
-              style={{
-                top: CARD_TOP,
-                height: cardHeight,
-                clipPath: cardClip,
-                // O fundo aparece rápido (nada vaza por trás) e o recorte desce com calma.
-                transition:
-                  "clip-path 420ms var(--ease-out), opacity 140ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out)",
-              }}
-            />
-
-            <div className="flex h-full min-w-0 items-center gap-9">
-              <a href="/" aria-label="Velozt, ir para o início" className="shrink-0">
-                <Logo height={22} priority />
-              </a>
-              <nav aria-label="Principal" className="hidden h-full items-center gap-7 lg:flex">
-                {site.nav.map((n) =>
-                  n.label === "Soluções" ? (
-                    // Nenhum ancestral entre este ponto e a casca pode ter `relative`: o painel
-                    // se posiciona em relação à casca, mas continua logo depois do botão no foco.
-                    <div
-                      key={n.href}
-                      className="flex h-full items-center"
-                      onMouseEnter={openSolutions}
-                      onBlur={(event) => {
-                        if (!event.currentTarget.contains(event.relatedTarget as Node)) closeSolutions();
-                      }}
-                    >
-                      <button
-                        ref={triggerRef}
-                        type="button"
-                        className={`flex items-center gap-1 text-[14px] font-medium transition-colors duration-150 hover:text-ink ${
-                          solutionsOpen ? "text-ink" : "text-ink-soft"
-                        }`}
-                        aria-expanded={solutionsOpen}
-                        aria-controls="menu-solucoes"
-                        onClick={() => (solutionsOpen ? closeSolutions() : openSolutions())}
-                      >
-                        Soluções
-                        <ChevronDown
-                          className={`size-4 transition-transform duration-300 ${solutionsOpen ? "rotate-180" : ""}`}
-                        />
-                      </button>
-
+            >
+              <div className="flex min-w-0 items-center gap-10">
+                <a href="/" aria-label="Velozt, ir para o início" className="shrink-0 rounded-md">
+                  <Logo height={22} priority />
+                </a>
+                <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+                  {site.nav.map((n) =>
+                    n.label === "Soluções" ? (
                       <div
-                        ref={panelRef}
-                        id="menu-solucoes"
-                        data-open={solutionsOpen}
-                        className={`absolute -inset-x-6 top-full transition-[clip-path,opacity,visibility] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          solutionsOpen
-                            ? "visible opacity-100 [clip-path:inset(0_0_0_0)]"
-                            : "invisible opacity-0 [clip-path:inset(0_0_100%_0)]"
-                        }`}
+                        key={n.href}
+                        className="flex items-center"
+                        onMouseEnter={openSolutions}
                       >
-                        <div className="grid grid-cols-3 gap-x-10 px-6 pb-8 pt-5">
-                          {columns.map((col, colIndex) => (
-                            <div key={col.title} className="mega-col">
-                              <p className="text-[13px] font-medium text-ink-mute">{col.title}</p>
-                              <span
-                                aria-hidden="true"
-                                className="mega-sep mt-4"
-                                style={{ "--sep-delay": `${120 + colIndex * 90}ms` } as CSSProperties}
-                              />
-                              <ul className="mt-4 space-y-1">
-                                {col.items.map((item, itemIndex) => (
-                                  <li
-                                    key={item.href}
-                                    className="mega-item"
-                                    style={
-                                      { "--item-delay": `${160 + colIndex * 90 + itemIndex * 60}ms` } as CSSProperties
-                                    }
-                                  >
+                        <button
+                          ref={triggerRef}
+                          type="button"
+                          className={`flex h-12 items-center gap-1 text-[15px] font-medium transition-colors duration-150 hover:text-ink ${
+                            solutionsOpen || pathname.startsWith("/solucoes") ? "text-ink" : "text-ink-soft"
+                          }`}
+                          aria-expanded={solutionsOpen}
+                          aria-controls="menu-solucoes"
+                          onClick={() => (solutionsOpen ? closeSolutions() : openSolutions())}
+                        >
+                          Soluções
+                          <ChevronDown
+                            className={`size-4 transition-transform duration-200 ease-[var(--ease-out)] ${solutionsOpen ? "rotate-180" : ""}`}
+                            strokeWidth={1.75}
+                            aria-hidden
+                          />
+                        </button>
+                        {/* Painel do mega menu: logo depois do gatilho no DOM (ordem do Tab), mas posicionado
+                            em relação à casca. Nenhum ancestral daqui até a casca pode ter position,
+                            filter ou backdrop-filter enquanto o menu está aberto. Abre sem animação. */}
+                        <div
+                          id="menu-solucoes"
+                          className={`absolute inset-x-0 top-full hidden overflow-hidden rounded-b-2xl border border-t-0 border-line/80 bg-white shadow-[0_24px_60px_-20px_rgb(17_24_39/0.22)] ${
+                            solutionsOpen ? "lg:block" : ""
+                          }`}
+                        >
+                          <div className="mx-8 h-px bg-line/80" />
+                          <div className="grid grid-cols-3 gap-x-10 px-8 pb-10 pt-8">
+                            {columns.map((col) => (
+                              <div key={col.title} className="group/col">
+                                <p className="text-[14px] text-ink-mute">{col.title}</p>
+                                {/* A linha da coluna ganha o gradiente da marca quando um item dela está em foco. */}
+                                <div className="relative mt-3 h-px bg-ink/10">
+                                  <span
+                                    aria-hidden
+                                    className="absolute inset-0 bg-gradient-to-r from-brand-700 via-brand-500 to-aqua opacity-0 transition-opacity duration-200 group-has-[a:hover]/col:opacity-100 group-has-[a:focus-visible]/col:opacity-100"
+                                  />
+                                </div>
+                                <ul className="mt-5 space-y-5">
+                                  {col.items.map((item) => (
+                                    <li key={item.href}>
+                                      <a href={item.href} onClick={closeSolutions} className="group block rounded-[4px]">
+                                        <span className="flex items-center gap-1.5 text-[16px] text-ink">
+                                          {item.label}
+                                          <ArrowRight
+                                            className="size-3.5 text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                                            strokeWidth={1.75}
+                                            aria-hidden
+                                          />
+                                        </span>
+                                        <span className="mt-1 block text-[14px] leading-snug text-ink-mute transition-colors duration-150 group-hover:text-ink group-focus-visible:text-ink">
+                                          {item.description}
+                                        </span>
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                          <a
+                            href={footer.href}
+                            onClick={closeSolutions}
+                            className="group flex items-center justify-between border-t border-line/80 bg-mist/70 px-8 py-5 transition-colors duration-150 hover:bg-mist"
+                          >
+                            <span className="text-[14px]">
+                              <span className="font-medium text-ink">{footer.label}</span>
+                              <span className="ml-2 text-ink-mute">{footer.description}</span>
+                            </span>
+                            <ArrowRight className="size-4 text-ink-soft" strokeWidth={1.75} aria-hidden />
+                          </a>
+                        </div>
+                      </div>
+                    ) : (
+                      <a key={n.href} href={n.href} onMouseEnter={closeSolutions} className={linkClass(n.href)}>
+                        {n.label}
+                      </a>
+                    ),
+                  )}
+                </nav>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {/* No celular a pílula leva uma versão curta do CTA, como no modelo. */}
+                <div className="hidden min-[380px]:block sm:hidden">
+                  <ButtonLink href="/contato" size="sm" pill>
+                    Solicitar demo
+                  </ButtonLink>
+                </div>
+                <div className="hidden sm:block">
+                  <ButtonLink href="/contato" pill>
+                    Solicitar demonstração
+                  </ButtonLink>
+                </div>
+                <button
+                  ref={menuButtonRef}
+                  type="button"
+                  className="grid size-10 place-items-center rounded-full text-ink transition-colors duration-150 hover:bg-mist sm:size-12 lg:hidden"
+                  aria-expanded={mobileOpen}
+                  aria-controls="menu-mobile"
+                  aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+                  onClick={() => setMobileOpen((v) => !v)}
+                >
+                  {mobileOpen ? (
+                    <X className="size-5" strokeWidth={1.75} aria-hidden />
+                  ) : (
+                    <Menu className="size-5" strokeWidth={1.75} aria-hidden />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Card suspenso do mobile: cai logo abaixo da pílula, alinhado à direita. Fica fora da
+                barra porque o backdrop-blur dela criaria outro bloco de referência. */}
+            <div
+              id="menu-mobile"
+              inert={!mobileOpen}
+              className={`absolute left-5 right-0 top-[calc(100%+8px)] max-h-[calc(100dvh-var(--header-h)-16px)] origin-top-right overflow-y-auto overscroll-contain rounded-[20px] border border-line/80 bg-white p-2 shadow-[0_24px_60px_-20px_rgb(17_24_39/0.28)] transition-[opacity,translate,scale,visibility] duration-200 ease-[var(--ease-out)] lg:hidden ${
+                mobileOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
+              }`}
+            >
+              <nav aria-label="Principal (mobile)">
+                <ul className="space-y-0.5">
+                  {site.nav.map((n) =>
+                    n.label === "Soluções" ? (
+                      <li key={n.href}>
+                        <button
+                          type="button"
+                          aria-expanded={mobileSolutions}
+                          aria-controls="menu-mobile-solucoes"
+                          onClick={() => setMobileSolutions((v) => !v)}
+                          className={`flex h-11 w-full items-center gap-1 rounded-[12px] px-4 text-left text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-mist ${
+                            pathname.startsWith("/solucoes") ? "bg-mist" : ""
+                          }`}
+                        >
+                          Soluções
+                          <ChevronDown
+                            className={`size-4 text-ink-mute transition-transform duration-200 ease-[var(--ease-out)] ${mobileSolutions ? "rotate-180" : ""}`}
+                            strokeWidth={1.75}
+                            aria-hidden
+                          />
+                        </button>
+                        <div id="menu-mobile-solucoes" hidden={!mobileSolutions} className="space-y-3 px-4 pb-3 pt-1">
+                          {columns.map((col) => (
+                            <div key={col.title}>
+                              <p className="text-[13px] text-ink-mute">{col.title}</p>
+                              <ul className="mt-1 border-l border-line pl-3">
+                                {col.items.map((item) => (
+                                  <li key={item.href}>
                                     <a
                                       href={item.href}
-                                      onClick={closeSolutions}
-                                      className="group -mx-3 block rounded-xl px-3 py-2.5 transition-colors hover:bg-brand-50/60"
+                                      onClick={closeMobile}
+                                      aria-current={pathname === item.href ? "page" : undefined}
+                                      className={`flex h-9 items-center text-[15px] transition-colors duration-150 hover:text-ink ${
+                                        pathname === item.href ? "text-ink" : "text-ink-soft"
+                                      }`}
                                     >
-                                      <span className="flex items-center gap-1.5 text-[15px] font-medium text-ink transition-colors group-hover:text-brand-700">
-                                        {item.label}
-                                        <ArrowRight className="size-3.5 -translate-x-1 text-ink-mute opacity-0 transition-[translate,opacity] duration-150 group-hover:translate-x-0 group-hover:opacity-100" />
-                                      </span>
-                                      <span className="mt-1 block text-[13px] leading-snug text-ink-mute">
-                                        {item.description}
-                                      </span>
+                                      {item.label}
                                     </a>
                                   </li>
                                 ))}
@@ -201,113 +270,35 @@ export function Header() {
                             </div>
                           ))}
                         </div>
-
+                      </li>
+                    ) : (
+                      <li key={n.href}>
                         <a
-                          href={footer.href}
-                          onClick={closeSolutions}
-                          className="mega-footer group relative flex items-center justify-between rounded-b-[25px] bg-mist/70 px-6 py-5 transition-colors hover:bg-brand-50/70"
+                          href={n.href}
+                          onClick={closeMobile}
+                          aria-current={isActive(pathname, n.href) ? "page" : undefined}
+                          className={`flex h-11 items-center rounded-[12px] px-4 text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-mist ${
+                            isActive(pathname, n.href) ? "bg-mist" : ""
+                          }`}
                         >
-                          <span
-                            aria-hidden="true"
-                            className="mega-sep absolute inset-x-0 top-0"
-                            style={{ "--sep-delay": "400ms" } as CSSProperties}
-                          />
-                          <span>
-                            <span className="block text-[15px] font-medium text-ink transition-colors group-hover:text-brand-700">
-                              {footer.label}
-                            </span>
-                            <span className="mt-0.5 block text-[13px] text-ink-mute">{footer.description}</span>
-                          </span>
-                          <ArrowRight className="size-[18px] text-ink-mute transition-[translate,color] duration-150 group-hover:translate-x-1 group-hover:text-ink" />
+                          {n.label}
                         </a>
-                      </div>
-                    </div>
-                  ) : (
-                    <a key={n.href} href={n.href} onMouseEnter={closeSolutions} className={navLinkClass}>
-                      {n.label}
-                    </a>
-                  ),
-                )}
+                      </li>
+                    ),
+                  )}
+                </ul>
               </nav>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="hidden sm:block">
-                <ButtonLink href="/contato" size="sm">
-                  Solicitar demonstração
-                </ButtonLink>
-              </div>
-              <button
-                type="button"
-                className="grid size-11 place-items-center rounded-xl border border-line lg:hidden"
-                aria-expanded={open}
-                aria-controls="menu-mobile"
-                aria-label={open ? "Fechar menu" : "Abrir menu"}
-                onClick={() => setOpen((v) => !v)}
-              >
-                {open ? <X className="size-5" /> : <Menu className="size-5" />}
-              </button>
             </div>
           </div>
         </div>
-        {open && (
-          <nav id="menu-mobile" aria-label="Principal (mobile)" className="border-t border-line bg-white lg:hidden">
-            <Container className="flex max-h-[calc(100dvh-72px)] flex-col overflow-y-auto py-3">
-              {site.nav.map((n) =>
-                n.label === "Soluções" ? (
-                  <details key={n.href} className="group border-b border-line/70">
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 text-[16px] font-medium marker:content-none">
-                      Soluções <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
-                    </summary>
-                    <div className="space-y-5 pb-4">
-                      {columns.map((col) => (
-                        <div key={col.title}>
-                          <p className="text-[13px] font-medium text-ink-mute">{col.title}</p>
-                          <span aria-hidden="true" className="mega-sep mega-sep-static mt-2.5" />
-                          <ul className="mt-2">
-                            {col.items.map((item) => (
-                              <li key={item.href}>
-                                <a
-                                  href={item.href}
-                                  onClick={() => setOpen(false)}
-                                  className="-mx-3 block rounded-lg px-3 py-2.5 hover:bg-brand-50"
-                                >
-                                  <span className="block text-[15px] font-medium text-ink">{item.label}</span>
-                                  <span className="mt-0.5 block text-[13px] leading-snug text-ink-mute">
-                                    {item.description}
-                                  </span>
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </details>
-                ) : (
-                  <a
-                    key={n.href}
-                    href={n.href}
-                    onClick={() => setOpen(false)}
-                    className="border-b border-line/70 py-3.5 text-[16px] font-medium"
-                  >
-                    {n.label}
-                  </a>
-                ),
-              )}
-              <ButtonLink href="/contato" className="mt-4 w-full">
-                Solicitar demonstração
-              </ButtonLink>
-            </Container>
-          </nav>
-        )}
       </header>
 
-      {/* Véu sutil sobre a página enquanto o mega menu está aberto (só desktop). */}
+      {/* Fundo quase transparente: só existe para fechar o card com um toque fora dele. */}
       <div
-        aria-hidden="true"
-        onClick={closeSolutions}
-        className={`fixed inset-0 z-40 hidden bg-ink/[0.04] transition-opacity duration-300 lg:block ${
-          solutionsOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        aria-hidden
+        onClick={closeMobile}
+        className={`fixed inset-0 z-40 bg-ink/5 transition-opacity duration-200 ease-[var(--ease-out)] lg:hidden ${
+          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
     </>

@@ -56,7 +56,7 @@ export function Hero() {
   }, [hasScrolled]);
 
   return (
-    <section id="inicio" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-20">
+    <section id="inicio" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-12">
       <Container className="hero-content relative">
         <div className="hero-copy max-w-[46rem]">
           <h1 className="hero-title font-hero text-[2.6rem] font-semibold leading-[1.04] sm:text-5xl lg:text-[4rem]">

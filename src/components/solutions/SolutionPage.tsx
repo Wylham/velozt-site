@@ -31,7 +31,7 @@ export function SolutionPage({ solution }: { solution: Solution }) {
   ];
   return (
     <main id="conteudo">
-      <section className="overflow-hidden bg-mist py-16 lg:py-24">
+      <section className="-mt-[var(--header-h)] overflow-hidden bg-mist pb-16 pt-[calc(var(--header-h)+48px)] lg:pb-24 lg:pt-[calc(var(--header-h)+64px)]">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-16">
             <div>
