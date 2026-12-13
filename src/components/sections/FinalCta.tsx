@@ -6,18 +6,18 @@ export function FinalCta() {
     <section
       id="contato"
       aria-labelledby="contato-titulo"
-      className="relative overflow-hidden bg-brand-gradient py-24 text-white lg:py-28"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-brand-50 to-brand-100 pb-32 pt-24 lg:pb-40 lg:pt-28"
     >
       <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
         <div>
           <h2
             id="contato-titulo"
-            className="max-w-xl font-hero text-3xl font-semibold leading-[1.12] sm:text-4xl lg:text-[2.6rem]"
+            className="max-w-xl font-hero text-3xl font-medium leading-[1.12] text-ink sm:text-4xl lg:text-[2.5rem]"
           >
-            Leve mais organização à rotina do seu Foodservice.
+            Leve mais organização à <em className="not-italic text-brand-600">rotina do seu Food Service</em>
           </h2>
-          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/85">
-            Conheça a Velozt e descubra uma maneira mais inteligente de conduzir sua operação.
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
+            Conte como funciona a sua operação e mostramos a Velozt na rotina do seu salão, do pedido ao fechamento do caixa.
           </p>
         </div>
         <DemoForm />

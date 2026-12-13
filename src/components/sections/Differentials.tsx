@@ -1,193 +1,205 @@
-import type { ReactNode } from "react";
+import { ArrowDownLeft, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectorChip } from "@/components/mockups/mock-ui";
+import { cancellations, product, sales, tableTotal, tabsOf, type Line, type Method, type Sector } from "@/lib/demo-data";
+import { brl } from "@/lib/format";
 
-/* Elementos visuais pequenos e ilustrativos, um para cada diferencial. */
-const Pill = ({ children, on = false }: { children: ReactNode; on?: boolean }) => (
-  <span
-    className={`rounded-full px-3 py-1.5 text-[12.5px] font-medium ${on ? "bg-brand-gradient text-white" : "border border-line bg-white text-ink-soft"}`}
-  >
-    {children}
-  </span>
-);
+/* Ticket de produção, como sai na impressora de cada setor. */
+function ProductionTicket({ sector, lines, minutes, className = "" }: { sector: Sector; lines: Line[]; minutes: number; className?: string }) {
+  return (
+    <div className={`drop-shadow-[0_1px_1px_rgb(17_24_39/0.08)] ${className}`}>
+      <div className="ticket-edge bg-white px-4 pb-6 pt-4 font-mono text-[12px] text-ink">
+        <div className="flex items-center justify-between">
+          <SectorChip sector={sector} />
+          <span className="text-[11px] text-ink-mute">há {minutes} min</span>
+        </div>
+        <div className="mt-3 text-[13px] font-medium">Mesa 4 · Comanda 2</div>
+        <div className="mt-3 space-y-2 border-t border-dashed border-ink-mute/40 pt-3">
+          {lines.map((l) => (
+            <div key={l.id}>
+              <div>
+                {l.qty}× {product(l.id).name}
+              </div>
+              {l.note && <div className="mt-0.5 text-[11px] text-ink-mute">{l.note}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-const visuals: Record<string, ReactNode> = {
-  centralizada: (
-    <div className="flex flex-wrap items-center gap-2">
-      <Pill>Mesas</Pill>
-      <Pill>Pedidos</Pill>
-      <Pill>Produção</Pill>
-      <Pill>Caixa</Pill>
-      <Pill>Estoque</Pill>
-      <Pill>Financeiro</Pill>
-      <Pill on>Velozt</Pill>
+function TicketsVisual() {
+  const lines = tabsOf(4).find((t) => t.label === "Comanda 2")!.lines;
+  const bySector = (s: Sector) => lines.filter((l) => product(l.id).sector === s);
+  return (
+    <div className="flex items-start justify-center gap-4 rounded-xl bg-mist px-6 pb-8 pt-6" aria-hidden>
+      <ProductionTicket sector="Chapa" lines={bySector("Chapa")} minutes={6} className="w-[52%] max-w-[230px]" />
+      <ProductionTicket sector="Bar" lines={bySector("Bar")} minutes={3} className="mt-6 w-[44%] max-w-[200px]" />
     </div>
-  ),
-  intuitiva: (
-    <div className="grid grid-cols-4 gap-2" aria-hidden>
-      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-        <span
-          key={n}
-          className={`grid h-11 place-items-center rounded-lg border font-display text-[14px] font-semibold ${n === 3 ? "border-brand-500 bg-brand-50 text-brand-700" : "border-line bg-white text-ink-mute"}`}
-        >
-          {n}
-        </span>
-      ))}
-    </div>
-  ),
-  acesso: (
-    <div className="space-y-2" aria-hidden>
-      {[
-        ["Garçom", true],
-        ["Caixa", true],
-        ["Gerente", false],
-      ].map(([r, off]) => (
-        <div
-          key={String(r)}
-          className="flex items-center justify-between rounded-lg border border-line bg-white px-3 py-2 text-[13px]"
-        >
-          {r}
-          <span
-            className={`flex h-5 w-9 items-center rounded-full p-0.5 ${off ? "bg-line" : "bg-brand-gradient justify-end"}`}
-          >
-            <i className="size-4 rounded-full bg-white shadow" />
+  );
+}
+
+/* Mesa 9 em pré-conta, dividida em três pagamentos. */
+function SplitVisual() {
+  const total = tableTotal(9);
+  const part = Math.round(total / 3);
+  const parts: { method: Method; value: number; paid: boolean }[] = [
+    { method: "Crédito", value: part, paid: true },
+    { method: "Débito", value: part, paid: true },
+    { method: "Dinheiro", value: total - part * 2, paid: false },
+  ];
+  const paid = parts.filter((p) => p.paid).reduce((s, p) => s + p.value, 0);
+  return (
+    <div className="rounded-xl bg-mist p-6" aria-hidden>
+      <div className="rounded-lg border border-line bg-white p-4">
+        <div className="flex items-baseline justify-between">
+          <span className="text-[13px] font-medium">Mesa 9 · Pré-conta</span>
+          <span className="text-[16px] font-medium tabular-nums">{brl(total)}</span>
+        </div>
+        <div className="mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+          {parts.map((p) => (
+            <i key={p.method} className={`flex-1 ${p.paid ? "bg-brand-600" : "bg-slate-200"}`} />
+          ))}
+        </div>
+        <ul className="mt-3 divide-y divide-line text-[13px]">
+          {parts.map((p, i) => (
+            <li key={p.method} className="flex items-center justify-between py-2">
+              <span className="text-ink-soft">
+                Parte {i + 1} · {p.method}
+              </span>
+              <span className="flex items-center gap-2 tabular-nums">
+                {brl(p.value)}
+                {p.paid ? (
+                  <Check className="size-4 text-ok" strokeWidth={1.75} />
+                ) : (
+                  <span className="size-4 rounded-full border border-dashed border-ink-mute/60" />
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-1 flex justify-between border-t border-line pt-3 text-[12px] text-ink-mute">
+          <span>Recebido</span>
+          <span className="tabular-nums">
+            {brl(paid)} de {brl(total)}
           </span>
         </div>
-      ))}
-    </div>
-  ),
-  rastreabilidade: (
-    <ol className="space-y-2.5 border-l-2 border-brand-100 pl-4 text-[13px] text-ink-soft" aria-hidden>
-      {["Item lançado", "Desconto autorizado", "Conta fechada"].map((t) => (
-        <li key={t} className="relative">
-          <i className="absolute -left-[22px] top-1 size-2.5 rounded-full bg-brand-500 ring-4 ring-white" />
-          {t}
-        </li>
-      ))}
-    </ol>
-  ),
-  producao: (
-    <div className="flex flex-wrap gap-2" aria-hidden>
-      <SectorChip sector="Cozinha" />
-      <SectorChip sector="Bar" />
-      <SectorChip sector="Chapa" />
-    </div>
-  ),
-  flexibilidade: (
-    <div aria-hidden>
-      <div className="flex h-3 overflow-hidden rounded-full">
-        <i className="w-[34%] bg-brand-700" />
-        <i className="w-[33%] bg-brand-500" />
-        <i className="w-[33%] bg-aqua" />
-      </div>
-      <div className="mt-2 flex justify-between text-[12px] text-ink-mute">
-        <span>Crédito</span>
-        <span>Dinheiro</span>
-        <span>Débito</span>
       </div>
     </div>
-  ),
-  informacoes: (
-    <div className="flex h-16 items-end gap-1.5" aria-hidden>
-      {[38, 52, 44, 66, 58, 80, 100].map((h, i) => (
-        <i
-          key={i}
-          className={`flex-1 rounded-t-md ${i === 6 ? "bg-gradient-to-t from-brand-700 to-aqua" : "bg-brand-100"}`}
-          style={{ height: `${h}%` }}
-        />
-      ))}
-    </div>
-  ),
-  clientes: (
-    <div className="space-y-2" aria-hidden>
-      {[
-        ["Mariana Costa", "12 pedidos"],
-        ["Ricardo Alves", "8 pedidos"],
-      ].map(([name, orders]) => (
-        <div key={name} className="flex items-center justify-between rounded-lg border border-line bg-white px-3 py-2 text-[12px]">
-          <span className="font-medium text-ink">{name}</span>
-          <span className="text-ink-mute">{orders}</span>
-        </div>
-      ))}
-    </div>
-  ),
-  estoque: (
-    <div className="space-y-2" aria-hidden>
-      <div className="flex items-center justify-between text-[12px] text-ink-soft"><span>Insumos</span><span className="font-medium text-ok">+ 48 un.</span></div>
-      <div className="flex items-center justify-between text-[12px] text-ink-soft"><span>Saídas de hoje</span><span className="font-medium text-brand-700">- 26 un.</span></div>
-      <div className="h-2 overflow-hidden rounded-full bg-brand-100"><i className="block h-full w-[64%] rounded-full bg-brand-gradient" /></div>
-    </div>
-  ),
-  financeiro: (
-    <div className="space-y-2.5" aria-hidden>
-      <div className="flex items-center justify-between text-[12px]"><span className="text-ink-soft">A receber</span><span className="font-medium text-ok">R$ 8.420</span></div>
-      <div className="flex items-center justify-between text-[12px]"><span className="text-ink-soft">A pagar</span><span className="font-medium text-ink">R$ 3.180</span></div>
-      <div className="border-t border-line pt-2 text-[12px] font-medium text-brand-700">Fluxo de caixa positivo</div>
-    </div>
-  ),
-};
+  );
+}
 
-const items: { key: string; title: string; text: string; span: string }[] = [
+/* Registro de ações do dia: quem fez, em qual mesa e quem autorizou. */
+function AuditVisual() {
+  const first = sales[0];
+  const rows = [
+    ...cancellations
+      .slice()
+      .reverse()
+      .map((c) => ({
+        time: c.time,
+        who: `${c.operator} · Garçom`,
+        what: `Cancelou ${c.item} · Mesa ${c.table}`,
+        note: `Autorizado por ${c.authorizedBy}`,
+      })),
+    { time: first.time, who: `${first.operator} · Caixa`, what: `Fechou a venda #${first.no}`, note: first.method },
+  ];
+  return (
+    <div className="rounded-xl bg-mist p-6" aria-hidden>
+      <div className="rounded-lg border border-line bg-white p-4">
+        <div className="flex items-center justify-between">
+          <span className="text-[13px] font-medium">Registro de ações · hoje</span>
+          <ShieldCheck className="size-4 text-brand-600" strokeWidth={1.75} />
+        </div>
+        <ul className="mt-3 divide-y divide-line text-[13px]">
+          {rows.map((r) => (
+            <li key={r.time} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-3 py-2.5">
+              <span className="font-mono text-[12px] tabular-nums text-ink-mute">{r.time}</span>
+              <span className="min-w-0">
+                <span className="block truncate text-ink">{r.what}</span>
+                <span className="mt-0.5 block truncate text-[12px] text-ink-mute">
+                  {r.who} · {r.note}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* Movimento de insumos e a próxima conta a pagar. */
+function StockVisual() {
+  const moves = [
+    { kind: "in" as const, item: "Pão de hambúrguer", qty: "+120 un", origin: "Entrada · Padaria Central" },
+    { kind: "out" as const, item: "Carne 180 g", qty: "−36 un", origin: "Saída · Chapa" },
+    { kind: "out" as const, item: "Barril de chopp", qty: "−18 L", origin: "Saída · Bar" },
+  ];
+  return (
+    <div className="rounded-xl bg-mist p-6" aria-hidden>
+      <div className="rounded-lg border border-line bg-white p-4">
+        <span className="text-[13px] font-medium">Estoque de insumos</span>
+        <ul className="mt-3 divide-y divide-line text-[13px]">
+          {moves.map((m) => (
+            <li key={m.item} className="flex items-center gap-3 py-2.5">
+              <span
+                className={`grid size-7 flex-none place-items-center rounded-lg ${
+                  m.kind === "in" ? "bg-brand-50 text-brand-700" : "bg-mist text-ink-soft"
+                }`}
+              >
+                {m.kind === "in" ? <ArrowDownLeft className="size-4" strokeWidth={1.75} /> : <ArrowUpRight className="size-4" strokeWidth={1.75} />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-ink">{m.item}</span>
+                <span className="mt-0.5 block truncate text-[12px] text-ink-mute">{m.origin}</span>
+              </span>
+              <span className={`tabular-nums ${m.kind === "in" ? "text-brand-700" : "text-ink"}`}>{m.qty}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-1 flex items-baseline justify-between border-t border-line pt-3 text-[12px]">
+          <span className="text-ink-mute">A pagar hoje · Distribuidora de bebidas</span>
+          <span className="text-[13px] font-medium tabular-nums text-ink">{brl(124000)}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const featured = [
   {
-    key: "centralizada",
+    title: "Cada pedido no setor certo",
+    text: "Os itens seguem para cozinha, bar ou chapa com as observações do cliente, sem ruído no atendimento",
+    visual: <TicketsVisual />,
+  },
+  {
+    title: "Comandas e pagamentos flexíveis",
+    text: "Divida contas, fracione pagamentos e gerencie várias comandas por mesa",
+    visual: <SplitVisual />,
+  },
+  {
+    title: "Acesso e rastreabilidade",
+    text: "Cada usuário acessa o que cabe à sua função, e ações importantes ficam registradas e identificadas",
+    visual: <AuditVisual />,
+  },
+  {
+    title: "Clientes, estoque e financeiro",
+    text: "Cadastro de clientes, entradas e saídas de insumos, contas a pagar e a receber e fluxo de caixa",
+    visual: <StockVisual />,
+  },
+];
+
+const items = [
+  {
     title: "Operação centralizada",
-    text: "Atendimento, pedidos, produção, pagamentos e caixa conectados na mesma plataforma.",
-    span: "lg:col-span-4",
+    text: "Atendimento, pedidos, produção, pagamentos e caixa na mesma plataforma, com telas claras para a equipe no ritmo do salão",
   },
   {
-    key: "intuitiva",
-    title: "Interface intuitiva",
-    text: "Telas claras para a equipe lançar e acompanhar pedidos no ritmo do salão.",
-    span: "lg:col-span-2",
-  },
-  {
-    key: "acesso",
-    title: "Controle de acesso e permissões",
-    text: "Cada usuário acessa o que cabe à sua função.",
-    span: "lg:col-span-2",
-  },
-  {
-    key: "rastreabilidade",
-    title: "Rastreabilidade de operações",
-    text: "Ações importantes ficam registradas e identificadas.",
-    span: "lg:col-span-2",
-  },
-  {
-    key: "producao",
-    title: "Organização do atendimento e produção",
-    text: "Pedidos seguem para o setor certo, sem ruído.",
-    span: "lg:col-span-2",
-  },
-  {
-    key: "flexibilidade",
-    title: "Flexibilidade na gestão de comandas e pagamentos",
-    text: "Divida contas, fracione pagamentos e gerencie várias comandas por mesa.",
-    span: "lg:col-span-3",
-  },
-  {
-    key: "informacoes",
-    title: "Informações operacionais para apoiar decisões",
-    text: "Relatórios de vendas, formas de pagamento, cancelamentos e caixa.",
-    span: "lg:col-span-3",
-  },
-  {
-    key: "clientes",
-    title: "Clientes que viram relacionamento",
-    text: "Cadastre clientes, mantenha informações organizadas e conheça melhor quem escolhe seu estabelecimento.",
-    span: "lg:col-span-2",
-  },
-  {
-    key: "estoque",
-    title: "Estoque sob controle",
-    text: "Registre entradas e saídas para acompanhar insumos, reduzir perdas e planejar compras com mais segurança.",
-    span: "lg:col-span-2",
-  },
-  {
-    key: "financeiro",
-    title: "Financeiro que acompanha o seu ritmo",
-    text: "Organize contas a pagar, contas a receber e fluxo de caixa para enxergar a saúde do negócio com clareza.",
-    span: "lg:col-span-2",
+    title: "Informações para decidir",
+    text: "Relatórios de vendas, formas de pagamento, cancelamentos e caixa",
   },
 ];
 
@@ -195,20 +207,25 @@ export function Differentials() {
   return (
     <section id="diferenciais" aria-labelledby="diferenciais-titulo" className="py-24 lg:py-32">
       <Container>
-        <SectionHeading id="diferenciais-titulo" title="Gestão organizada em cada detalhe.">
+        <SectionHeading id="diferenciais-titulo" title={<>Gestão organizada <em>em cada detalhe</em></>}>
           Da rotina do salão ao financeiro, a Velozt conecta o que move seu Food Service para você operar melhor e crescer com segurança.
         </SectionHeading>
-        <ul className="differentials-grid mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-          {items.map((d) => (
-            <li
-              key={d.key}
-              className={`differential-card flex flex-col justify-between gap-8 rounded-2xl border border-line bg-white p-7 shadow-soft ${d.span}`}
-            >
+        <ul className="mt-14 grid gap-4 lg:grid-cols-2">
+          {featured.map((d) => (
+            <li key={d.title} className="flex flex-col gap-8 rounded-2xl border border-line bg-white p-7">
               <div>
-                <h3 className="text-xl font-semibold leading-snug">{d.title}</h3>
-                <p className="mt-2 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{d.text}</p>
+                <h3 className="text-xl font-medium leading-snug">{d.title}</h3>
+                <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-soft">{d.text}</p>
               </div>
-              {visuals[d.key]}
+              <div className="mt-auto">{d.visual}</div>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-12 grid gap-y-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-x-8">
+          {items.map((d) => (
+            <li key={d.title}>
+              <h3 className="text-[17px] font-medium leading-snug">{d.title}</h3>
+              <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-soft">{d.text}</p>
             </li>
           ))}
         </ul>

@@ -36,7 +36,7 @@ export function PostCard({ post, variant }: { post: BlogPost; variant: "featured
         />
         <div className="px-1 pt-5 sm:pt-6">
           <PostMeta post={post} />
-          <h2 className="mt-3 text-xl font-semibold leading-snug sm:text-[1.45rem]">
+          <h2 className="font-blog mt-3 text-xl font-semibold leading-snug sm:text-[1.45rem]">
             <Link href={href} className={stretched}>
               {post.title}
             </Link>
@@ -58,7 +58,7 @@ export function PostCard({ post, variant }: { post: BlogPost; variant: "featured
         />
         <div className="flex flex-col justify-center px-1 pb-1 sm:py-2">
           <PostMeta post={post} />
-          <h2 className="mt-3 text-[1.08rem] font-semibold leading-snug">
+          <h2 className="font-blog mt-3 text-[1.08rem] font-semibold leading-snug">
             <Link href={href} className={stretched}>
               {post.title}
             </Link>
@@ -79,7 +79,7 @@ export function PostCard({ post, variant }: { post: BlogPost; variant: "featured
       />
       <div className="flex flex-1 flex-col px-1 pt-5">
         <PostMeta post={post} />
-        <h2 className="mt-4 text-xl font-semibold leading-snug">
+        <h2 className="font-blog mt-4 text-xl font-semibold leading-snug">
           <Link href={href} className={stretched}>
             {post.title}
           </Link>

@@ -6,7 +6,7 @@ import { Devices } from "@/components/sections/Devices";
 import { Differentials } from "@/components/sections/Differentials";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { ClosingBanner } from "@/components/sections/ClosingBanner";
 import { Hero } from "@/components/sections/Hero";
 import { Platform } from "@/components/sections/Platform";
 import { Plans } from "@/components/sections/Plans";
@@ -49,7 +49,7 @@ export default function Home() {
         <Differentials />
         <Plans />
         <Faq />
-        <FinalCta />
+        <ClosingBanner />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -4,24 +4,28 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "secondary" | "light";
 
 const styles: Record<Variant, string> = {
-  primary:
-    "bg-brand-gradient text-white shadow-[0_10px_24px_-10px_rgba(8,121,232,0.7)] hover:brightness-110 active:brightness-95",
+  primary: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "border border-line bg-white text-ink hover:border-brand-200 hover:bg-brand-50",
-  light: "bg-white text-brand-700 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.5)] hover:bg-brand-50",
+  light: "bg-white text-brand-700 hover:bg-brand-50",
 };
 
-const sizes = { md: "h-12 px-6 text-[15px]", sm: "h-10 px-5 text-[14px]" } as const;
+// lg: botões do hero, com texto maior na mesma altura (como na AbacatePay).
+const sizes = {
+  lg: "h-12 px-6 text-[18px] tracking-[-0.01em] sm:h-14 sm:px-7 sm:text-[20px]",
+  md: "h-12 px-6 text-[16px]",
+  sm: "h-10 px-4 text-[14px]",
+} as const;
 
 export function ButtonLink({
-  href, children, variant = "primary", size = "md", arrow = false, className = "",
-}: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; className?: string }) {
+  href, children, variant = "primary", size = "md", arrow = false, pill = true, className = "",
+}: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; pill?: boolean; className?: string }) {
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition ${sizes[size]} ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 ${pill ? "rounded-full" : "rounded-[10px]"} font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]} ${className}`}
     >
       {children}
-      {arrow && <ArrowRight className="size-4" aria-hidden />}
+      {arrow && <ArrowRight className={size === "lg" ? "size-5" : "size-4"} aria-hidden />}
     </a>
   );
 }

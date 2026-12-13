@@ -4,13 +4,17 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
 
-const display = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+// Sora fica só nos títulos do blog.
+const blog = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const hero = localFont({
-  src: "../font/LeniaSans-SemiBold.ttf",
+  // Medium nos títulos (traço mais leve); SemiBold fica para ênfases pontuais.
+  src: [
+    { path: "../font/LeniaSans-Medium.ttf", weight: "500" },
+    { path: "../font/LeniaSans-SemiBold.ttf", weight: "600" },
+  ],
   variable: "--font-lenia",
   display: "swap",
-  weight: "600",
 });
 
 export const metadata: Metadata = {
@@ -45,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable} ${hero.variable}`}>
+    <html lang="pt-BR" className={`${blog.variable} ${body.variable} ${hero.variable}`}>
       <body>{children}</body>
     </html>
   );

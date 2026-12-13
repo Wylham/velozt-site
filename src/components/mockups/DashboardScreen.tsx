@@ -93,3 +93,67 @@ export function DashboardScreen({ animate = false }: { animate?: boolean }) {
     </AppShell>
   );
 }
+
+/** Versão do painel para telas pequenas: menos blocos, em tamanho real (texto a partir de 11px). */
+export function DashboardCompact() {
+  const max = Math.max(...weekValues);
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-lift" aria-hidden>
+      <div className="flex items-center justify-between border-b border-line px-4 py-3">
+        <div>
+          <div className="text-[14px] font-medium leading-tight">Painel</div>
+          <div className="text-[11px] text-ink-mute">Resumo da operação de hoje</div>
+        </div>
+        <span className="text-[11px] text-ink-mute">Terminal PDV 01</span>
+      </div>
+      <div className="space-y-3 bg-mist/60 p-3">
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            { label: "Vendas de hoje", value: brl(revenue), hint: `${sales.length} comandas fechadas` },
+            { label: "Em aberto", value: brl(openTotal), hint: `${occupiedTables} de ${tableNumbers.length} mesas` },
+          ].map((k) => (
+            <div key={k.label} className="rounded-xl border border-line bg-white p-3">
+              <div className="text-[11px] text-ink-mute">{k.label}</div>
+              <div className="mt-1 text-[17px] font-medium leading-none tabular-nums">{k.value}</div>
+              <div className="mt-1.5 text-[11px] text-ink-mute">{k.hint}</div>
+            </div>
+          ))}
+        </div>
+        <div className="rounded-xl border border-line bg-white p-3">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[12px] font-medium">Vendas dos últimos 7 dias</span>
+            <span className="text-[11px] font-medium tabular-nums text-brand-700">{brl(revenue)}</span>
+          </div>
+          <div className="mt-3 flex h-20 items-end gap-1.5">
+            {weekValues.map((v, i) => (
+              <div key={weekLabels[i]} className="flex h-full flex-1 flex-col justify-end gap-1">
+                <div
+                  className={`rounded-t-[4px] ${i === weekValues.length - 1 ? "bg-brand-600" : "bg-slate-200"}`}
+                  style={{ height: `${(v / max) * 100}%` }}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-1.5 flex gap-1.5">
+            {weekLabels.map((l, i) => (
+              <span key={l} className={`flex-1 text-center text-[11px] ${i === weekLabels.length - 1 ? "font-medium text-ink" : "text-ink-mute"}`}>
+                {l}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-xl border border-line bg-white px-3 py-1">
+          {production.slice(0, 3).map((p) => (
+            <div key={p.item} className="flex items-center justify-between gap-3 border-b border-line/70 py-2.5 last:border-0">
+              <span className="flex min-w-0 items-center gap-2 text-[12px]">
+                <SectorChip sector={p.sector} />
+                <span className="truncate">Mesa {p.table} · {p.item}</span>
+              </span>
+              <span className="shrink-0 text-[11px] text-ink-mute">{p.status}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -26,20 +26,26 @@ export function StatusChip({ status }: { status: TableStatus }) {
   return <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusStyle[status]}`}>{statusLabel[status]}</span>;
 }
 
-const sectorStyle: Record<Sector, string> = {
-  Cozinha: "bg-brand-50 text-brand-700",
-  Bar: "bg-cyan-50 text-cyan-700",
-  Chapa: "bg-slate-100 text-slate-700",
+// Etiqueta de setor, como sai no ticket de produção: tag neutra, cor só no ponto do setor.
+const sectorDot: Record<Sector, string> = {
+  Cozinha: "bg-brand-500",
+  Bar: "bg-cyan-600",
+  Chapa: "bg-amber-500",
 };
 export function SectorChip({ sector }: { sector: Sector }) {
-  return <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${sectorStyle[sector]}`}>{sector}</span>;
+  return (
+    <span className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-white px-1.5 py-0.5 text-[10px] font-medium text-ink-soft">
+      <i className={`size-1.5 rounded-full ${sectorDot[sector]}`} aria-hidden />
+      {sector}
+    </span>
+  );
 }
 
 export function Btn({ children, primary = false, large = false, className = "" }: { children: ReactNode; primary?: boolean; large?: boolean; className?: string }) {
   return (
     <span
       className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold ${large ? "h-10 px-3 text-[12.5px]" : "h-8 px-3 text-[11.5px]"} ${
-        primary ? "bg-brand-gradient text-white" : "border border-line bg-white text-ink"
+        primary ? "bg-brand-600 text-white" : "border border-line bg-white text-ink"
       } ${className}`}
     >
       {children}
@@ -57,7 +63,7 @@ export function BarChart({ labels, values, height = 140, money, animate = false 
           <div key={labels[i]} className="flex h-full flex-1 flex-col justify-end gap-1.5">
             <span className={`text-center text-[9.5px] tabular-nums ${last ? "font-semibold text-brand-700" : "text-ink-mute"}`}>{money(v)}</span>
             <div
-              className={`rounded-t-md ${last ? "bg-gradient-to-t from-brand-700 to-aqua" : "bg-brand-100"} ${animate ? "chart-bar-enter" : ""}`}
+              className={`rounded-t-md ${last ? "bg-brand-600" : "bg-slate-200"} ${animate ? "chart-bar-enter" : ""}`}
               style={{ height: `${(v / max) * (height - 38)}px`, animationDelay: animate ? `${340 + i * 65}ms` : undefined }}
             />
             <span className={`text-center text-[10px] ${last ? "font-semibold text-ink" : "text-ink-mute"}`}>{labels[i]}</span>

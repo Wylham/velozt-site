@@ -187,3 +187,12 @@ export const blogCategories: BlogCategory[] = [...new Set(blogPosts.map((p) => p
 export function getPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);
 }
+
+/** Até `limit` artigos para "Você pode se interessar por": mesma categoria primeiro, depois os mais recentes. */
+export function getRelatedPosts(slug: string, limit = 3) {
+  const current = getPost(slug);
+  const others = blogPosts.filter((post) => post.slug !== slug);
+  const sameCategory = others.filter((post) => post.category === current?.category);
+  const rest = others.filter((post) => post.category !== current?.category);
+  return [...sameCategory, ...rest].slice(0, limit);
+}

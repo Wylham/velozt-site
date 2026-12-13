@@ -6,47 +6,50 @@ const audiences: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Utensils,
     title: "Restaurantes, bistrôs e self-service",
-    text: "Mesas, comandas, pedidos e pagamentos organizados do salão ao caixa.",
+    text: "Mesas, comandas, pedidos e pagamentos organizados do salão ao caixa",
   },
   {
     icon: Beer,
     title: "Bares, pubs e gastrobares",
-    text: "Comandas ágeis, divisão de contas e atendimento fluido até o fechamento.",
+    text: "Comandas ágeis, divisão de contas e atendimento fluido até o fechamento",
   },
   {
     icon: Beef,
     title: "Hamburguerias, lanchonetes, padarias e cafeterias",
-    text: "Pedidos personalizados, adicionais e agilidade da produção à retirada.",
+    text: "Pedidos personalizados, adicionais e agilidade da produção à retirada",
   },
   {
     icon: Pizza,
     title: "Pizzarias",
-    text: "Sabores, tamanhos, meios a meios e pedidos organizados em cada turno.",
+    text: "Sabores, tamanhos, meios a meios e pedidos organizados em cada turno",
   },
   {
     icon: Flame,
     title: "Churrascarias, praças de alimentação e alto volume",
-    text: "Mais controle do salão e dos pedidos, mesmo nos horários de maior movimento.",
+    text: "Mais controle do salão e dos pedidos, mesmo nos horários de maior movimento",
   },
 ];
 
 export function Audience() {
   return (
-    <section aria-labelledby="publico-titulo" className="bg-ink py-24 text-white lg:py-32">
-      <Container className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-        <SectionHeading id="publico-titulo" title="Tecnologia para quem vive a rotina do Food Service." invert />
+    // Bloco escuro recuado das bordas, com cantos grandes: o momento de cor forte da página.
+    <section aria-labelledby="publico-titulo" className="px-2 py-2 sm:px-4 sm:py-4">
+      <div className="relative overflow-hidden rounded-[28px] bg-brand-900 py-20 text-white sm:rounded-[40px] lg:rounded-[48px] lg:py-28">
+      <Container className="relative grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <SectionHeading id="publico-titulo" title={<>Tecnologia para quem vive <em>a rotina do Food Service</em></>} invert />
         <ul className="divide-y divide-white/15 border-y border-white/15">
           {audiences.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex items-start gap-5 py-7">
-              <Icon className="mt-1 size-[22px] shrink-0 text-aqua" aria-hidden />
+              <Icon className="mt-1 size-5 shrink-0 text-aqua" strokeWidth={1.5} aria-hidden />
               <div>
-                <h3 className="text-xl font-semibold leading-snug">{title}</h3>
-                <p className="mt-1.5 max-w-lg text-[15.5px] leading-relaxed text-white/70">{text}</p>
+                <h3 className="text-xl font-medium leading-snug">{title}</h3>
+                <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-white/70">{text}</p>
               </div>
             </li>
           ))}
         </ul>
       </Container>
+      </div>
     </section>
   );
 }
