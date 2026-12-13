@@ -167,7 +167,7 @@ export function Header() {
                         <div className="grid grid-cols-3 gap-x-10 px-6 pb-8 pt-5">
                           {columns.map((col, colIndex) => (
                             <div key={col.title} className="mega-col">
-                              <p className="text-[13.5px] font-medium text-ink-mute">{col.title}</p>
+                              <p className="text-[13px] font-medium text-ink-mute">{col.title}</p>
                               <span
                                 aria-hidden="true"
                                 className="mega-sep mt-4"
@@ -191,7 +191,7 @@ export function Header() {
                                         {item.label}
                                         <ArrowRight className="size-3.5 -translate-x-1 text-ink-mute opacity-0 transition-[translate,opacity] duration-150 group-hover:translate-x-0 group-hover:opacity-100" />
                                       </span>
-                                      <span className="mt-1 block text-[13.5px] leading-snug text-ink-mute">
+                                      <span className="mt-1 block text-[13px] leading-snug text-ink-mute">
                                         {item.description}
                                       </span>
                                     </a>
@@ -216,7 +216,7 @@ export function Header() {
                             <span className="block text-[15px] font-medium text-ink transition-colors group-hover:text-brand-700">
                               {footer.label}
                             </span>
-                            <span className="mt-0.5 block text-[13.5px] text-ink-mute">{footer.description}</span>
+                            <span className="mt-0.5 block text-[13px] text-ink-mute">{footer.description}</span>
                           </span>
                           <ArrowRight className="size-[18px] text-ink-mute transition-[translate,color] duration-150 group-hover:translate-x-1 group-hover:text-ink" />
                         </a>
@@ -272,7 +272,7 @@ export function Header() {
                                   className="-mx-3 block rounded-lg px-3 py-2.5 hover:bg-brand-50"
                                 >
                                   <span className="block text-[15px] font-medium text-ink">{item.label}</span>
-                                  <span className="mt-0.5 block text-[13.5px] leading-snug text-ink-mute">
+                                  <span className="mt-0.5 block text-[13px] leading-snug text-ink-mute">
                                     {item.description}
                                   </span>
                                 </a>

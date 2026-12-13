@@ -4,6 +4,7 @@ import React from "react";
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brl } from "@/lib/format";
 
 type Frequency = "monthly" | "yearly";
@@ -61,19 +62,14 @@ export function Plans() {
   return (
     <section id="planos" aria-labelledby="planos-titulo" className="bg-white py-24 lg:py-32">
       <Container>
-        <div className="flex w-full flex-col items-center justify-center space-y-5">
-          <div className="mx-auto max-w-xl space-y-4">
-            <h2 id="planos-titulo" className="font-hero text-center text-3xl font-semibold leading-[1.12] sm:text-4xl lg:text-[2.5rem]">
-              Planos para cada momento do seu negócio
-            </h2>
-            <p className="text-center text-lg leading-relaxed text-ink-soft">
-              Escolha a estrutura que faz sentido para sua operação. Os valores serão divulgados em breve.
-            </p>
-          </div>
+        <SectionHeading id="planos-titulo" title="Planos para cada momento do seu negócio">
+          Escolha a estrutura que faz sentido para sua operação. Os valores serão divulgados em breve.
+        </SectionHeading>
+        <div className="mt-10">
           <PricingFrequencyToggle frequency={frequency} setFrequency={setFrequency} />
-          <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 md:grid-cols-3">
-            {plans.map((plan) => <PricingCard plan={plan} key={plan.name} frequency={frequency} />)}
-          </div>
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {plans.map((plan) => <PricingCard plan={plan} key={plan.name} frequency={frequency} />)}
         </div>
       </Container>
     </section>
@@ -82,7 +78,7 @@ export function Plans() {
 
 function PricingFrequencyToggle({ frequency, setFrequency }: { frequency: Frequency; setFrequency: React.Dispatch<React.SetStateAction<Frequency>> }) {
   return (
-    <div className="mx-auto flex w-fit rounded-full border border-line bg-mist p-1">
+    <div className="flex w-fit rounded-full border border-line bg-mist p-1">
       {frequencies.map((freq) => (
         <button key={freq.value} type="button" onClick={() => setFrequency(freq.value)} className="relative rounded-full px-4 py-1.5 text-sm font-medium text-ink">
           <span className={`relative z-10 transition-colors duration-150 ${frequency === freq.value ? "text-white" : ""}`}>{freq.label}</span>

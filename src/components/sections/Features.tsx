@@ -27,7 +27,7 @@ export function Features() {
             className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0"
             tabClassName={(on) =>
               `flex shrink-0 items-center gap-3 rounded-[10px] px-4 py-3 text-left text-[15px] font-medium transition-colors duration-150 lg:w-full ${
-                on ? "bg-brand-50 text-brand-700 shadow-[inset_3px_0_0_var(--color-brand-500)]" : "text-ink-soft hover:bg-mist"
+                on ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-mist"
               }`
             }
           />
