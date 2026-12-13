@@ -15,7 +15,7 @@ export function Footer() {
             aria-label="Voltar ao início"
             className="inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-4 focus-visible:ring-offset-brand-900"
           >
-            <Logo variant="primary" height={20} />
+            <Logo variant="white" height={20} />
           </a>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/70">
             Plataforma de PDV e gestão operacional para Food Service, que conecta atendimento, pedidos, produção,
