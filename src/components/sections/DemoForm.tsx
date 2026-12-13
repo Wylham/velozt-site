@@ -68,7 +68,7 @@ export function DemoForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-[16px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70"
       >
         {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
         Solicitar demonstração

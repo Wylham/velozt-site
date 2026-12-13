@@ -46,8 +46,8 @@ export function Hero() {
             Centralize atendimento, pedidos, estoque e financeiro em uma plataforma desenvolvida para simplificar e fazer crescer o seu Food Service.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contato" arrow>Solicitar demonstração</ButtonLink>
-            <ButtonLink href="/plataforma" variant="secondary">Conhecer a plataforma</ButtonLink>
+            <ButtonLink href="/contato" size="lg" arrow>Solicitar demonstração</ButtonLink>
+            <ButtonLink href="/plataforma" size="lg" variant="secondary">Conhecer a plataforma</ButtonLink>
           </div>
         </div>
 

@@ -68,6 +68,12 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [solutionsOpen, mobileOpen, closeSolutions, closeMobile]);
 
+  // Sem borda, a pílula se destaca pelo fundo: cinza-azulado sobre páginas brancas e branca
+  // onde o topo já é a faixa mist (blog, artigos e soluções).
+  const onMistBand = pathname.startsWith("/blog") || pathname.startsWith("/solucoes");
+  // Com o mega menu aberto, pílula e painel mantêm esse mesmo fundo (opaco) e formam um bloco só.
+  const surface = onMistBand ? "bg-white" : "bg-mist";
+
   const linkClass = (href: string) =>
     `text-[15px] font-medium transition-colors duration-150 hover:text-ink ${isActive(pathname, href) ? "text-ink" : "text-ink-soft"}`;
 
@@ -89,8 +95,10 @@ export function Header() {
             }}
           >
             <div
-              className={`flex h-full items-center justify-between border border-line/80 pl-5 pr-2 lg:pl-8 lg:pr-4 ${
-                solutionsOpen ? "rounded-t-[28px] border-b-transparent bg-white" : "rounded-[40px] bg-white/60 backdrop-blur-lg"
+              className={`flex h-full items-center justify-between pl-5 pr-2 lg:pl-8 lg:pr-4 ${
+                solutionsOpen
+                  ? `rounded-t-[28px] ${surface}`
+                  : `rounded-[40px] backdrop-blur-lg ${onMistBand ? "bg-white/70" : "bg-mist/90"}`
               }`}
             >
               <div className="flex min-w-0 items-center gap-10">
@@ -127,7 +135,7 @@ export function Header() {
                             filter ou backdrop-filter enquanto o menu está aberto. Abre sem animação. */}
                         <div
                           id="menu-solucoes"
-                          className={`absolute inset-x-0 top-full hidden overflow-hidden rounded-b-2xl border border-t-0 border-line/80 bg-white shadow-[0_24px_60px_-20px_rgb(17_24_39/0.22)] ${
+                          className={`absolute inset-x-0 top-full hidden overflow-hidden rounded-b-2xl shadow-[0_24px_60px_-20px_rgb(17_24_39/0.22)] ${surface} ${
                             solutionsOpen ? "lg:block" : ""
                           }`}
                         >
@@ -168,7 +176,9 @@ export function Header() {
                           <a
                             href={footer.href}
                             onClick={closeSolutions}
-                            className="group flex items-center justify-between border-t border-line/80 bg-mist/70 px-8 py-5 transition-colors duration-150 hover:bg-mist"
+                            className={`group flex items-center justify-between border-t border-line/80 px-8 py-5 transition-colors duration-150 ${
+                              onMistBand ? "bg-mist/70 hover:bg-mist" : "bg-white/50 hover:bg-white"
+                            }`}
                           >
                             <span className="text-[14px]">
                               <span className="font-medium text-ink">{footer.label}</span>
@@ -188,6 +198,13 @@ export function Header() {
               </div>
 
               <div className="flex items-center gap-2">
+                {/* Acesso ao sistema: ainda sem destino, entra o link quando o login estiver no ar. */}
+                <button
+                  type="button"
+                  className="hidden h-12 items-center rounded-full px-5 text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-white/70 lg:inline-flex"
+                >
+                  Entrar
+                </button>
                 {/* No celular a pílula leva uma versão curta do CTA, como no modelo. */}
                 <div className="hidden min-[380px]:block sm:hidden">
                   <ButtonLink href="/contato" size="sm" pill>
@@ -286,6 +303,15 @@ export function Header() {
                       </li>
                     ),
                   )}
+                  {/* Acesso ao sistema: ainda sem destino. */}
+                  <li className="mt-1 border-t border-line/80 pt-1">
+                    <button
+                      type="button"
+                      className="flex h-11 w-full items-center rounded-[12px] px-4 text-left text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-mist"
+                    >
+                      Entrar
+                    </button>
+                  </li>
                 </ul>
               </nav>
             </div>
