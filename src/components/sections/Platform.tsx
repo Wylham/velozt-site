@@ -1,5 +1,6 @@
 import { ArrowRight, ChefHat, ClipboardList, CreditCard, LayoutGrid, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Ecosystem } from "@/components/mockups/Ecosystem";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const steps: { icon: LucideIcon; title: string; text: string }[] = [
@@ -29,18 +30,21 @@ export function Platform() {
   return (
     <section id="plataforma" aria-labelledby="plataforma-titulo" className="bg-mist py-24 lg:py-32">
       <Container>
-        <SectionHeading id="plataforma-titulo" title="Operação conectada, gestão organizada">
-          A Velozt reúne a operação e a gestão do Food Service em uma única plataforma. Do atendimento ao fechamento
-          do caixa, do estoque ao financeiro, tenha mais visibilidade e controle sobre o seu estabelecimento.
-        </SectionHeading>
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+          <SectionHeading id="plataforma-titulo" title={<>Operação conectada, <em>gestão organizada</em></>}>
+            A Velozt reúne a operação e a gestão do Food Service em uma única plataforma. Do atendimento ao fechamento
+            do caixa, do estoque ao financeiro, tenha mais visibilidade e controle sobre o seu estabelecimento.
+          </SectionHeading>
+          <Ecosystem className="-mx-4 sm:mx-0" />
+        </div>
 
-        <ol className="mt-16 border-y border-line md:grid md:grid-cols-4">
+        <ol className="mt-12 lg:mt-16 border-y border-line md:grid md:grid-cols-4">
           {steps.map(({ icon: Icon, title, text }, index) => (
             <li
               key={title}
-              className={`relative min-h-72 px-7 py-9 sm:px-9 md:min-h-88 md:px-7 lg:px-9 lg:py-11 ${index < steps.length - 1 ? "border-b border-line md:border-r md:border-b-0" : ""}`}
+              className={`relative px-7 py-9 sm:px-9 md:min-h-72 md:px-7 lg:px-9 lg:py-11 ${index < steps.length - 1 ? "border-b border-line md:border-r md:border-b-0" : ""}`}
             >
-              <span className="block text-ink">
+              <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand-600 ring-1 ring-brand-100">
                 <Icon className="size-6" strokeWidth={1.5} />
               </span>
 

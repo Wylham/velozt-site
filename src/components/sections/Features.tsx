@@ -15,7 +15,7 @@ export function Features() {
   return (
     <section id="funcionalidades" aria-labelledby="funcionalidades-titulo" className="py-24 lg:py-32">
       <Container>
-        <SectionHeading id="funcionalidades-titulo" title="Tudo para a rotina do salão, em um só lugar" />
+        <SectionHeading id="funcionalidades-titulo" title={<><em>Tudo para a rotina do salão</em>, em um só lugar</>} />
         <div className="mt-14 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
           <TabList
             items={features.map((f) => ({ id: f.id, label: f.label, icon: <f.icon className="size-[18px] shrink-0" strokeWidth={1.5} aria-hidden /> }))}
@@ -32,7 +32,7 @@ export function Features() {
             }
           />
           <div role="tabpanel" id="feat-panel" aria-labelledby={`feat-tab-${current.id}`} className="min-w-0">
-            <h3 className="max-w-2xl font-hero text-2xl leading-snug sm:text-[1.75rem]">
+            <h3 className="max-w-2xl font-hero font-medium text-2xl leading-snug sm:text-[1.75rem]">
               {current.headline}
             </h3>
             <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">

@@ -1,8 +1,8 @@
-import { Check } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectorChip } from "@/components/mockups/mock-ui";
-import { product, tableTotal, tabsOf, type Line, type Method, type Sector } from "@/lib/demo-data";
+import { cancellations, product, sales, tableTotal, tabsOf, type Line, type Method, type Sector } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 
 /* Ticket de produção, como sai na impressora de cada setor. */
@@ -91,6 +91,84 @@ function SplitVisual() {
   );
 }
 
+/* Registro de ações do dia: quem fez, em qual mesa e quem autorizou. */
+function AuditVisual() {
+  const first = sales[0];
+  const rows = [
+    ...cancellations
+      .slice()
+      .reverse()
+      .map((c) => ({
+        time: c.time,
+        who: `${c.operator} · Garçom`,
+        what: `Cancelou ${c.item} · Mesa ${c.table}`,
+        note: `Autorizado por ${c.authorizedBy}`,
+      })),
+    { time: first.time, who: `${first.operator} · Caixa`, what: `Fechou a venda #${first.no}`, note: first.method },
+  ];
+  return (
+    <div className="rounded-xl bg-mist p-6" aria-hidden>
+      <div className="rounded-lg border border-line bg-white p-4">
+        <div className="flex items-center justify-between">
+          <span className="text-[13px] font-medium">Registro de ações · hoje</span>
+          <ShieldCheck className="size-4 text-brand-600" strokeWidth={1.75} />
+        </div>
+        <ul className="mt-3 divide-y divide-line text-[13px]">
+          {rows.map((r) => (
+            <li key={r.time} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-3 py-2.5">
+              <span className="font-mono text-[12px] tabular-nums text-ink-mute">{r.time}</span>
+              <span className="min-w-0">
+                <span className="block truncate text-ink">{r.what}</span>
+                <span className="mt-0.5 block truncate text-[12px] text-ink-mute">
+                  {r.who} · {r.note}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* Movimento de insumos e a próxima conta a pagar. */
+function StockVisual() {
+  const moves = [
+    { kind: "in" as const, item: "Pão de hambúrguer", qty: "+120 un", origin: "Entrada · Padaria Central" },
+    { kind: "out" as const, item: "Carne 180 g", qty: "−36 un", origin: "Saída · Chapa" },
+    { kind: "out" as const, item: "Barril de chopp", qty: "−18 L", origin: "Saída · Bar" },
+  ];
+  return (
+    <div className="rounded-xl bg-mist p-6" aria-hidden>
+      <div className="rounded-lg border border-line bg-white p-4">
+        <span className="text-[13px] font-medium">Estoque de insumos</span>
+        <ul className="mt-3 divide-y divide-line text-[13px]">
+          {moves.map((m) => (
+            <li key={m.item} className="flex items-center gap-3 py-2.5">
+              <span
+                className={`grid size-7 flex-none place-items-center rounded-lg ${
+                  m.kind === "in" ? "bg-brand-50 text-brand-700" : "bg-mist text-ink-soft"
+                }`}
+              >
+                {m.kind === "in" ? <ArrowDownLeft className="size-4" strokeWidth={1.75} /> : <ArrowUpRight className="size-4" strokeWidth={1.75} />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-ink">{m.item}</span>
+                <span className="mt-0.5 block truncate text-[12px] text-ink-mute">{m.origin}</span>
+              </span>
+              <span className={`tabular-nums ${m.kind === "in" ? "text-brand-700" : "text-ink"}`}>{m.qty}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-1 flex items-baseline justify-between border-t border-line pt-3 text-[12px]">
+          <span className="text-ink-mute">A pagar hoje · Distribuidora de bebidas</span>
+          <span className="text-[13px] font-medium tabular-nums text-ink">{brl(124000)}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const featured = [
   {
     title: "Cada pedido no setor certo",
@@ -102,6 +180,16 @@ const featured = [
     text: "Divida contas, fracione pagamentos e gerencie várias comandas por mesa",
     visual: <SplitVisual />,
   },
+  {
+    title: "Acesso e rastreabilidade",
+    text: "Cada usuário acessa o que cabe à sua função, e ações importantes ficam registradas e identificadas",
+    visual: <AuditVisual />,
+  },
+  {
+    title: "Clientes, estoque e financeiro",
+    text: "Cadastro de clientes, entradas e saídas de insumos, contas a pagar e a receber e fluxo de caixa",
+    visual: <StockVisual />,
+  },
 ];
 
 const items = [
@@ -110,16 +198,8 @@ const items = [
     text: "Atendimento, pedidos, produção, pagamentos e caixa na mesma plataforma, com telas claras para a equipe no ritmo do salão",
   },
   {
-    title: "Acesso e rastreabilidade",
-    text: "Cada usuário acessa o que cabe à sua função, e ações importantes ficam registradas e identificadas",
-  },
-  {
     title: "Informações para decidir",
     text: "Relatórios de vendas, formas de pagamento, cancelamentos e caixa",
-  },
-  {
-    title: "Clientes, estoque e financeiro",
-    text: "Cadastro de clientes, entradas e saídas de insumos, contas a pagar e a receber e fluxo de caixa",
   },
 ];
 
@@ -127,7 +207,7 @@ export function Differentials() {
   return (
     <section id="diferenciais" aria-labelledby="diferenciais-titulo" className="py-24 lg:py-32">
       <Container>
-        <SectionHeading id="diferenciais-titulo" title="Gestão organizada em cada detalhe">
+        <SectionHeading id="diferenciais-titulo" title={<>Gestão organizada <em>em cada detalhe</em></>}>
           Da rotina do salão ao financeiro, a Velozt conecta o que move seu Food Service para você operar melhor e crescer com segurança.
         </SectionHeading>
         <ul className="mt-14 grid gap-4 lg:grid-cols-2">
@@ -141,11 +221,11 @@ export function Differentials() {
             </li>
           ))}
         </ul>
-        <ul className="mt-12 grid gap-y-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-y-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-x-8">
           {items.map((d) => (
             <li key={d.title}>
               <h3 className="text-[17px] font-medium leading-snug">{d.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{d.text}</p>
+              <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-soft">{d.text}</p>
             </li>
           ))}
         </ul>

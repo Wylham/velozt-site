@@ -62,7 +62,7 @@ export function Plans() {
   return (
     <section id="planos" aria-labelledby="planos-titulo" className="bg-white py-24 lg:py-32">
       <Container>
-        <SectionHeading id="planos-titulo" title="Planos para cada momento do seu negócio">
+        <SectionHeading id="planos-titulo" title={<>Planos para <em>cada momento</em> do seu negócio</>}>
           Escolha a estrutura que faz sentido para sua operação. Os valores serão divulgados em breve.
         </SectionHeading>
         <div className="mt-10">
@@ -82,7 +82,7 @@ function PricingFrequencyToggle({ frequency, setFrequency }: { frequency: Freque
       {frequencies.map((freq) => (
         <button key={freq.value} type="button" onClick={() => setFrequency(freq.value)} className="relative rounded-full px-4 py-1.5 text-sm font-medium text-ink">
           <span className={`relative z-10 transition-colors duration-150 ${frequency === freq.value ? "text-white" : ""}`}>{freq.label}</span>
-          {frequency === freq.value && <span className="absolute inset-0 rounded-full bg-ink" />}
+          {frequency === freq.value && <span className="absolute inset-0 rounded-full bg-brand-600" />}
         </button>
       ))}
     </div>

@@ -12,7 +12,7 @@ const styles: Record<Variant, string> = {
 const sizes = { md: "h-12 px-6 text-[15px]", sm: "h-10 px-4 text-[14px]" } as const;
 
 export function ButtonLink({
-  href, children, variant = "primary", size = "md", arrow = false, pill = false, className = "",
+  href, children, variant = "primary", size = "md", arrow = false, pill = true, className = "",
 }: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; pill?: boolean; className?: string }) {
   return (
     <a

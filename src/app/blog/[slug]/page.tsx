@@ -56,7 +56,7 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
           </header>
 
           {/* Corpo: coluna de leitura de 720px. */}
-          <div className="px-5 py-14 sm:px-8 lg:py-20">
+          <div className="px-5 pb-24 pt-14 sm:px-8 lg:pb-32 lg:pt-20">
             <div className="mx-auto max-w-[720px]">
               {post.sections.map((section, i) => (
                 <section key={section.heading ?? i}>
@@ -90,7 +90,7 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
                 </p>
                 <a
                   href="/contato"
-                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-[10px] bg-brand-600 px-5 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98]"
+                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-5 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98]"
                 >
                   Solicitar demonstração
                   <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />

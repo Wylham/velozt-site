@@ -13,7 +13,7 @@ export function Devices() {
   return (
     <section aria-labelledby="dispositivos-titulo" className="overflow-hidden py-24 lg:py-32">
       <Container>
-        <SectionHeading id="dispositivos-titulo" title="Liberdade para acompanhar sua operação">
+        <SectionHeading id="dispositivos-titulo" title={<><em>Liberdade</em> para acompanhar sua operação</>}>
           Acompanhe e registre pedidos utilizando diferentes dispositivos, com uma experiência pensada para a rotina de atendimento.
         </SectionHeading>
 

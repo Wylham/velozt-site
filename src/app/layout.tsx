@@ -8,10 +8,13 @@ import { site } from "@/config/site";
 const blog = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const hero = localFont({
-  src: "../font/LeniaSans-SemiBold.ttf",
+  // Medium nos títulos (traço mais leve); SemiBold fica para ênfases pontuais.
+  src: [
+    { path: "../font/LeniaSans-Medium.ttf", weight: "500" },
+    { path: "../font/LeniaSans-SemiBold.ttf", weight: "600" },
+  ],
   variable: "--font-lenia",
   display: "swap",
-  weight: "600",
 });
 
 export const metadata: Metadata = {

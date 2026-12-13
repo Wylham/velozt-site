@@ -31,7 +31,7 @@ export function DemoForm() {
 
   if (state === "done") {
     return (
-      <div role="status" className="rounded-2xl bg-white p-8 text-ink shadow-lift">
+      <div role="status" className="rounded-[20px] border border-line bg-white p-8 text-ink shadow-lift">
         <CheckCircle2 className="size-8 text-ok" strokeWidth={1.5} aria-hidden />
         <h3 className="mt-4 text-2xl font-medium">Solicitação enviada</h3>
         <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">Recebemos seus dados e nossa equipe entrará em contato para combinar a demonstração.</p>
@@ -40,7 +40,7 @@ export function DemoForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl bg-white p-6 text-ink shadow-lift sm:p-8" aria-label="Solicitar demonstração">
+    <form onSubmit={onSubmit} className="rounded-[20px] border border-line bg-white p-6 text-ink shadow-lift sm:p-8" aria-label="Solicitar demonstração">
       <div className="grid gap-4">
         <label className="block text-[14px] font-medium">Nome
           <input name="name" required autoComplete="name" maxLength={120} className={`${field} h-12`} />
@@ -68,7 +68,7 @@ export function DemoForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-600 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70"
       >
         {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
         Solicitar demonstração
