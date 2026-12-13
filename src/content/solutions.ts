@@ -23,7 +23,7 @@ export const solutions: Solution[] = [
     slug: "salao-e-comandas",
     eyebrow: "Atendimento presencial",
     navLabel: "Salão e comandas",
-    title: "Um salão mais fluido, da primeira mesa à conta final.",
+    title: "Um salão mais fluido, da primeira mesa à conta final",
     description: "Organize mesas, comandas e atendimento para sua equipe trabalhar com ritmo e segurança.",
     intro:
       "A Velozt reúne a visão do salão e o histórico de cada comanda em uma tela clara. A equipe sabe o que está aberto, o que foi pedido e o que precisa acontecer a seguir sem depender de papel ou memória.",
@@ -52,9 +52,9 @@ export const solutions: Solution[] = [
       },
     ],
     outcomes: [
-      "Mais organização nos horários de pico.",
-      "Menos retrabalho entre atendimento e caixa.",
-      "Contas mais fáceis de conferir e fechar.",
+      "Mais organização nos horários de pico",
+      "Menos retrabalho entre atendimento e caixa",
+      "Contas mais fáceis de conferir e fechar",
     ],
     faqs: [
       {
@@ -79,7 +79,7 @@ export const solutions: Solution[] = [
     slug: "pedidos-e-producao",
     eyebrow: "Operação de cozinha",
     navLabel: "Pedidos e produção",
-    title: "Do pedido à produção, cada detalhe chega ao setor certo.",
+    title: "Do pedido à produção, cada detalhe chega ao setor certo",
     description: "Conecte atendimento, cozinha, bar e chapa com pedidos organizados e observações preservadas.",
     intro:
       "Um pedido bem lançado evita conversa repetida, papel perdido e preparo errado. A Velozt organiza itens, adicionais e observações para que cada setor receba apenas o que precisa produzir.",
@@ -108,9 +108,9 @@ export const solutions: Solution[] = [
       },
     ],
     outcomes: [
-      "Menos ruído entre salão e produção.",
-      "Mais padrão no preparo dos pedidos.",
-      "Conferência mais simples ao final do turno.",
+      "Menos ruído entre salão e produção",
+      "Mais padrão no preparo dos pedidos",
+      "Conferência mais simples ao final do turno",
     ],
     faqs: [
       {
@@ -135,7 +135,7 @@ export const solutions: Solution[] = [
     slug: "caixa-e-pagamentos",
     eyebrow: "Fechamento sem fricção",
     navLabel: "Caixa e pagamentos",
-    title: "Feche cada conta com clareza e do jeito que o cliente precisa.",
+    title: "Feche cada conta com clareza e do jeito que o cliente precisa",
     description: "Divida contas, registre diferentes formas de pagamento e acompanhe o caixa com mais controle.",
     intro:
       "O fim da experiência também importa. A Velozt reúne consumo, pré-conta e recebimentos para a equipe concluir cada atendimento com agilidade, sem abrir mão da conferência.",
@@ -164,9 +164,9 @@ export const solutions: Solution[] = [
       },
     ],
     outcomes: [
-      "Menos dúvidas no fechamento das mesas.",
-      "Mais consistência na rotina de caixa.",
-      "Informações prontas para a conferência.",
+      "Menos dúvidas no fechamento das mesas",
+      "Mais consistência na rotina de caixa",
+      "Informações prontas para a conferência",
     ],
     faqs: [
       {
@@ -191,7 +191,7 @@ export const solutions: Solution[] = [
     slug: "gestao-e-relatorios",
     eyebrow: "Decisões com contexto",
     navLabel: "Gestão e relatórios",
-    title: "Transforme a rotina do restaurante em decisões mais seguras.",
+    title: "Transforme a rotina do restaurante em decisões mais seguras",
     description: "Acompanhe vendas, operação e movimentações para enxergar o que está funcionando no seu negócio.",
     intro:
       "A gestão não precisa depender de planilhas montadas às pressas. A Velozt centraliza informações da operação para você acompanhar o desempenho do estabelecimento e fazer conferências com mais contexto.",
@@ -220,9 +220,9 @@ export const solutions: Solution[] = [
       },
     ],
     outcomes: [
-      "Mais visibilidade sobre vendas e movimentações.",
-      "Conferências mais rápidas ao fechar o turno.",
-      "Decisões orientadas pela rotina real do restaurante.",
+      "Mais visibilidade sobre vendas e movimentações",
+      "Conferências mais rápidas ao fechar o turno",
+      "Decisões orientadas pela rotina real do restaurante",
     ],
     faqs: [
       {

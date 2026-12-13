@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Sora } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
 
+// Sora fica só nos títulos do blog.
+const blog = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const hero = localFont({
   src: "../font/LeniaSans-SemiBold.ttf",
@@ -44,7 +46,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${body.variable} ${hero.variable}`}>
+    <html lang="pt-BR" className={`${blog.variable} ${body.variable} ${hero.variable}`}>
       <body>{children}</body>
     </html>
   );

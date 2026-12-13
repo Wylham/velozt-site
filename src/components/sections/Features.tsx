@@ -43,7 +43,8 @@ export function Features() {
                 </li>
               ))}
             </ul>
-            <div className="mt-9">
+            {/* No celular a tela escalada ficaria ilegível: a lista acima carrega o conteúdo. */}
+            <div className="mt-9 hidden sm:block">
               <ScreenPanel screen={current.screen} />
               <p className="mt-3 text-[13px] text-ink-mute">Tela ilustrativa com dados demonstrativos</p>
             </div>

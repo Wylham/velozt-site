@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PanelFrame } from "@/components/mockups/DeviceFrames";
-import { DashboardScreen } from "@/components/mockups/DashboardScreen";
+import { DashboardCompact, DashboardScreen } from "@/components/mockups/DashboardScreen";
 import { Scaled } from "@/components/mockups/Scaled";
 import { SectorChip } from "@/components/mockups/mock-ui";
 import { screens, SCREEN_SIZE } from "@/components/mockups/screens";
@@ -81,7 +81,10 @@ export function Hero() {
         </div>
 
         <div ref={productRef} className="hero-product relative isolate mx-auto mt-14 w-full max-w-[1280px] pb-10 pt-3 sm:mt-16 lg:mt-20 lg:pt-5">
-          <div className="anim-rise relative" style={delay(250)}>
+          <div className="anim-rise relative sm:hidden" style={delay(250)}>
+            <DashboardCompact />
+          </div>
+          <div className="anim-rise relative hidden sm:block" style={delay(250)}>
             <PanelFrame className={`hero-dashboard hero-dashboard--pending ${animateDashboard ? "hero-dashboard--active" : ""}`}>
               <Scaled width={SCREEN_SIZE.width} height={SCREEN_SIZE.height}><DashboardScreen animate={animateDashboard} /></Scaled>
             </PanelFrame>

@@ -23,7 +23,7 @@ export function PostCover({
         <time dateTime={post.date} className="text-sm font-semibold tracking-[-0.03em] text-brand-900">
           {post.date.slice(0, 4)}
         </time>
-        <p className="mt-auto max-w-[18ch] pt-16 font-display text-[clamp(1.5rem,2.15vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-brand-900 sm:pb-1">
+        <p className="mt-auto max-w-[18ch] pt-16 font-blog text-[clamp(1.5rem,2.15vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-brand-900 sm:pb-1">
           {post.title}
         </p>
       </div>

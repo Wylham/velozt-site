@@ -4,6 +4,7 @@ import React from "react";
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { brl } from "@/lib/format";
 
 type Frequency = "monthly" | "yearly";
 
@@ -15,16 +16,19 @@ const frequencies: { value: Frequency; label: string }[] = [
 type Plan = {
   name: string;
   info: string;
-  price: Record<Frequency, string>;
+  /** Valor em centavos por período; `null` enquanto o preço não foi divulgado. */
+  price: Record<Frequency, number | null>;
   features: { text: string; tooltip?: string }[];
   highlighted?: boolean;
 };
+
+const periodLabel: Record<Frequency, string> = { monthly: "/mês", yearly: "/ano" };
 
 const plans: Plan[] = [
   {
     name: "Essencial",
     info: "Para começar a organizar sua operação",
-    price: { monthly: "Em breve", yearly: "Em breve" },
+    price: { monthly: null, yearly: null },
     features: [
       { text: "PDV e controle de caixa" }, { text: "Pedidos e comandas" },
       { text: "Gestão de produtos" }, { text: "Relatórios operacionais" },
@@ -33,7 +37,7 @@ const plans: Plan[] = [
   {
     name: "Profissional",
     info: "Mais controle para operações em crescimento",
-    price: { monthly: "Em breve", yearly: "Em breve" },
+    price: { monthly: null, yearly: null },
     highlighted: true,
     features: [
       { text: "Tudo do plano Essencial" }, { text: "Produção integrada" },
@@ -43,7 +47,7 @@ const plans: Plan[] = [
   {
     name: "Sob medida",
     info: "Para operações com necessidades específicas",
-    price: { monthly: "Em breve", yearly: "Em breve" },
+    price: { monthly: null, yearly: null },
     features: [
       { text: "Tudo do plano Profissional" }, { text: "Configuração conforme sua operação" },
       { text: "Acompanhamento personalizado" }, { text: "Soluções para múltiplas unidades" },
@@ -89,13 +93,23 @@ function PricingFrequencyToggle({ frequency, setFrequency }: { frequency: Freque
   );
 }
 
+function PlanPrice({ value, frequency }: { value: number | null; frequency: Frequency }) {
+  if (value === null) return <h3 className="mt-4 text-3xl font-medium">Em breve</h3>;
+  return (
+    <h3 className="mt-4 flex items-baseline gap-1">
+      <span className="text-3xl font-medium tabular-nums">{brl(value)}</span>
+      <span className="text-sm text-ink-mute">{periodLabel[frequency]}</span>
+    </h3>
+  );
+}
+
 function PricingCard({ plan, frequency }: { plan: Plan; frequency: Frequency }) {
   return (
     <article className={`relative flex w-full flex-col overflow-hidden rounded-2xl border bg-white ${plan.highlighted ? "border-brand-500" : "border-line"}`}>
       <div className={`relative border-b border-line p-6 ${plan.highlighted ? "bg-brand-50/60" : "bg-mist/50"}`}>
         <div className="text-lg font-medium">{plan.name}</div>
         <p className="mt-1 min-h-10 text-sm text-ink-soft">{plan.info}</p>
-        <h3 className="mt-4 text-3xl font-medium">{plan.price[frequency]}</h3>
+        <PlanPrice value={plan.price[frequency]} frequency={frequency} />
       </div>
       <div className="space-y-4 px-6 py-6 text-sm text-ink-soft">
         {plan.features.map((feature) => <div key={feature.text} className="flex items-center gap-2"><Check className="size-4 shrink-0 text-ink" strokeWidth={1.75} aria-hidden /><p title={feature.tooltip} className={feature.tooltip ? "cursor-help border-b border-dashed border-ink-mute" : ""}>{feature.text}</p></div>)}

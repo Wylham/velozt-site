@@ -74,7 +74,10 @@ export function Header() {
   }, [open, solutionsOpen, closeSolutions]);
 
   const navLinkClass = "text-[14px] font-medium text-ink-soft transition-colors duration-150 hover:text-ink";
-  const cardHeight = BAR_HEIGHT - CARD_TOP + (solutionsOpen ? panelHeight : 0);
+  // O card tem sempre a altura do menu aberto; o recorte (clip-path) revela o painel
+  // sem animar propriedades de layout. A margem negativa deixa a sombra aparecer.
+  const cardHeight = BAR_HEIGHT - CARD_TOP + panelHeight;
+  const cardClip = solutionsOpen ? "inset(0 0 -40px 0 round 26px)" : `inset(0 0 ${panelHeight}px 0 round 26px)`;
 
   return (
     <>
@@ -111,9 +114,10 @@ export function Header() {
               style={{
                 top: CARD_TOP,
                 height: cardHeight,
-                // O fundo aparece rápido (nada vaza por trás) e a altura cresce com calma.
+                clipPath: cardClip,
+                // O fundo aparece rápido (nada vaza por trás) e o recorte desce com calma.
                 transition:
-                  "height 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease-out, box-shadow 300ms ease-out, border-color 300ms ease-out",
+                  "clip-path 420ms var(--ease-out), opacity 140ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out)",
               }}
             />
 
