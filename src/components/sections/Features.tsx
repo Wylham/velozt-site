@@ -32,7 +32,7 @@ export function Features() {
             }
           />
           <div role="tabpanel" id="feat-panel" aria-labelledby={`feat-tab-${current.id}`} className="min-w-0">
-            <h3 className="max-w-2xl font-hero font-medium text-2xl leading-snug sm:text-[1.75rem]">
+            <h3 className="max-w-2xl font-hero font-semibold text-2xl leading-snug sm:text-[1.75rem]">
               {current.headline}
             </h3>
             <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">

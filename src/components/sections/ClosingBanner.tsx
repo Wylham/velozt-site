@@ -26,7 +26,7 @@ export function ClosingBanner() {
         <div>
           <h2
             id="comecar-titulo"
-            className="max-w-[14ch] font-hero text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:max-w-none sm:text-5xl lg:text-[3.25rem]"
+            className="max-w-[14ch] font-hero text-4xl font-semibold leading-[1.06] tracking-[-0.02em] text-white sm:max-w-none sm:text-5xl lg:text-[3.25rem]"
           >
             Acelere agora mesmo <br className="hidden sm:block" />
             seu Food Service

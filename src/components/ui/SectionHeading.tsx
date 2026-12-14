@@ -8,7 +8,7 @@ export function SectionHeading({
       {/* O trecho em <em> leva a cor da marca: o título fica em dois tons. */}
       <h2
         id={id}
-        className={`font-hero text-3xl font-medium leading-[1.12] sm:text-4xl lg:text-[2.5rem] [&_em]:not-italic ${
+        className={`font-hero text-3xl font-semibold leading-[1.12] sm:text-4xl lg:text-[2.5rem] [&_em]:not-italic ${
           invert ? "text-white [&_em]:text-aqua" : "text-ink [&_em]:text-brand-600"
         }`}
       >
