@@ -1,6 +1,6 @@
 /*
- * Planos e preços públicos — base: Proposta Comercial V1.0 (13/12/2026).
- * Valores em centavos, mensais, por estabelecimento.
+ * Planos e preços públicos — base: Proposta Comercial V1.0 (13/12/2026), valores revisados.
+ * Valores em centavos, por estabelecimento.
  *
  * Fica de fora de propósito: referências de concorrentes, projeções de carteira e a
  * tabela de franquias fiscais (ainda preliminar, não liberada como tabela definitiva).
@@ -8,69 +8,57 @@
  */
 
 export type PlanId = "entrada" | "prato" | "premium";
-
 export type Frequency = "monthly" | "yearly";
-
-/**
- * Desconto da contratação anual, sobre toda a mensalidade (plano, equipamentos e módulos).
- * PROVISÓRIO: a Proposta V1.0 não define o percentual. Ajuste aqui; o site inteiro recalcula.
- */
-export const ANNUAL_DISCOUNT = 0.15;
-
-/** Total cobrado no ano para uma mensalidade (centavos). */
-export const yearlyTotal = (monthly: number) => Math.round(monthly * 12 * (1 - ANNUAL_DISCOUNT));
-
-/** Valor por mês na frequência escolhida: no anual, o total do ano dividido por 12. */
-export const perMonth = (monthly: number, frequency: Frequency) =>
-  frequency === "monthly" ? monthly : Math.round(yearlyTotal(monthly) / 12);
-
-/** Quanto se economiza no ano contratando anual. */
-export const yearlySavings = (monthly: number) => monthly * 12 - yearlyTotal(monthly);
-
-/** Módulos e integrações contratáveis à parte. */
 export type AddonId = "delivery" | "estoque" | "ifood" | "tef";
+
+/** Parcelas do plano anual. */
+export const INSTALLMENTS = 12;
+
+export const INCLUDED_PDVS = 2;
+export const INCLUDED_TERMINALS = 2;
+export const EXTRA_PDV_PRICE = 5800;
+export const EXTRA_TERMINAL_PRICE = 1900;
+
+/** Adicionais: sempre mensais. O desconto anual vale só para a mensalidade do plano. */
+export const addons: { id: AddonId; name: string; price: number }[] = [
+  { id: "delivery", name: "Delivery Online próprio", price: 15000 },
+  { id: "estoque", name: "Estoque completo", price: 10000 },
+  { id: "ifood", name: "Integração iFood", price: 5000 },
+  { id: "tef", name: "Integração TEF", price: 3900 },
+];
+
+export const addon = (id: AddonId) => addons.find((a) => a.id === id)!;
+
+export type Price = { monthly: number; yearly: number };
 
 export type Plan = {
   id: PlanId;
   name: string;
   info: string;
-  /** `null` = sob consulta. */
-  price: number | null;
+  /** Mensalidade e total do plano anual; `null` = sob consulta. */
+  price: Price | null;
   features: string[];
-  /** Linha curta sobre o que fica à parte. */
+  /** Plano anterior cujos recursos este inclui ("Tudo do plano X, e mais:"). */
+  extends?: PlanId;
+  /** O que fica à parte. */
   footnote: string;
   /** Módulos que já vêm no plano. */
   includes: AddonId[];
   highlighted?: boolean;
 };
 
-export const INCLUDED_PDVS = 2;
-export const INCLUDED_TERMINALS = 2;
-export const EXTRA_PDV_PRICE = 5790;
-export const EXTRA_TERMINAL_PRICE = 1930;
-
-export const addons: { id: AddonId; name: string; description: string; price: number }[] = [
-  { id: "delivery", name: "Delivery Online próprio", description: "Canal próprio de pedidos com cardápio online e gestão de entregadores.", price: 14990 },
-  { id: "estoque", name: "Estoque completo", description: "Compras, fornecedores, ficha técnica, CMV, inventário, validade e lotes.", price: 9990 },
-  { id: "ifood", name: "Integração iFood", description: "Pedidos do iFood direto no PDV e na produção.", price: 5000 },
-  { id: "tef", name: "Integração TEF", description: "Cartão integrado ao caixa, sem digitar o valor na maquininha.", price: 3890 },
-];
-
-export const addon = (id: AddonId) => addons.find((a) => a.id === id)!;
-
 export const plans: Plan[] = [
   {
     id: "entrada",
     name: "Entrada",
     info: "PDV completo e retaguarda para colocar a casa em ordem.",
-    price: 16490,
+    price: { monthly: 16500, yearly: 180000 },
     includes: [],
     features: [
       "PDV de balcão, mesas e delivery manual",
       "Caixa, produção e impressão por setor",
       "Financeiro, contas assinadas e relatórios",
       "Usuários e permissões",
-      "2 PDVs e 2 terminais multifunção",
       "Suporte técnico local",
     ],
     footnote: "Delivery Online, iFood, estoque, fiscal e TEF podem ser contratados à parte.",
@@ -79,11 +67,11 @@ export const plans: Plan[] = [
     id: "prato",
     name: "Prato principal",
     info: "Para vender em mais canais e controlar o estoque de perto.",
-    price: 36690,
+    price: { monthly: 36500, yearly: 396000 },
     highlighted: true,
+    extends: "entrada",
     includes: ["delivery", "estoque", "ifood"],
     features: [
-      "Tudo do plano Entrada",
       "Cardápio digital",
       "Delivery Online próprio, com gestão de entregadores",
       "Integração iFood",
@@ -103,7 +91,6 @@ export const plans: Plan[] = [
       "Cardápio digital",
       "Estoque com ficha técnica e CMV",
       "Equipamentos dimensionados para a operação",
-      "Delivery Online e iFood, se fizer sentido",
       "Integrações conforme a necessidade",
     ],
     footnote: "Mais de uma unidade? Avaliamos o escopo com você.",
@@ -112,6 +99,26 @@ export const plans: Plan[] = [
 
 export const plan = (id: PlanId) => plans.find((p) => p.id === id)!;
 
-/** Economia do Prato principal frente a Entrada + os mesmos módulos avulsos. */
-export const bundleSavings =
-  plan("entrada").price! + plan("prato").includes.reduce((s, id) => s + addon(id).price, 0) - plan("prato").price!;
+/** Valor de cada mês na frequência escolhida: no anual, a parcela (total ÷ 12). */
+export const perMonth = (price: Price, frequency: Frequency) =>
+  frequency === "monthly" ? price.monthly : Math.round(price.yearly / INSTALLMENTS);
+
+/** Economia no ano contratando o plano anual. */
+export const yearlySavings = (price: Price) => price.monthly * 12 - price.yearly;
+
+/** Maior economia anual entre os planos, para o aviso junto da alternância. */
+export const maxYearlySavings = Math.max(...plans.flatMap((p) => (p.price ? [yearlySavings(p.price)] : [])));
+
+/** Maior percentual de economia do anual, para o selo da alternância. */
+export const maxYearlySavingsPct = Math.max(
+  ...plans.flatMap((p) => (p.price ? [yearlySavings(p.price) / (p.price.monthly * 12)] : [])),
+);
+
+/**
+ * Quanto o Prato principal sai mais barato por mês do que o Entrada com os mesmos
+ * módulos avulsos (adicionais não têm desconto anual).
+ */
+export const bundleSavings = (frequency: Frequency) => {
+  const modules = plan("prato").includes.reduce((s, id) => s + addon(id).price, 0);
+  return perMonth(plan("entrada").price!, frequency) + modules - perMonth(plan("prato").price!, frequency);
+};
