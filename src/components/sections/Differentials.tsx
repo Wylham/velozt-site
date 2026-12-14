@@ -210,9 +210,9 @@ export function Differentials() {
         <SectionHeading id="diferenciais-titulo" title={<>Gestão organizada <em>em cada detalhe</em></>}>
           Da rotina do salão ao financeiro, a Velozt conecta o que move seu Food Service para você operar melhor e crescer com segurança.
         </SectionHeading>
-        <ul className="mt-14 grid gap-4 lg:grid-cols-2">
+        <ul className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {featured.map((d) => (
-            <li key={d.title} className="flex flex-col gap-8 rounded-2xl border border-line bg-white p-7">
+            <li key={d.title} className="flex min-w-0 flex-col gap-8 rounded-2xl border border-line bg-white p-7">
               <div>
                 <h3 className="text-xl font-medium leading-snug">{d.title}</h3>
                 <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-soft">{d.text}</p>

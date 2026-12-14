@@ -81,7 +81,7 @@ function CellValue({ value }: { value: Cell }) {
 
 export function PlanComparisonTable({ frequency }: { frequency: Frequency }) {
   return (
-    <div className="overflow-x-auto rounded-[20px] border border-line bg-white">
+    <div className="relative overflow-x-auto rounded-[20px] border border-line bg-white">
       <table className="w-full min-w-[720px] border-collapse text-left text-sm">
         <caption className="sr-only">Comparação entre os planos Entrada, Prato principal e Menu premium</caption>
         <thead>
