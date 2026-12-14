@@ -12,7 +12,7 @@ export function FinalCta() {
         <div>
           <h2
             id="contato-titulo"
-            className="max-w-xl font-hero text-3xl font-medium leading-[1.12] text-ink sm:text-4xl lg:text-[2.5rem]"
+            className="max-w-xl font-hero text-3xl font-semibold leading-[1.12] text-ink sm:text-4xl lg:text-[2.5rem]"
           >
             Leve mais organização à <em className="not-italic text-brand-600">rotina do seu Food Service</em>
           </h2>

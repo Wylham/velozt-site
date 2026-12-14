@@ -181,7 +181,7 @@ p {
     }
 
     .hero-title {
-        font-size: clamp(3.75rem, calc(3rem + 1vw), 4.5rem);
+        font-size: clamp(3.35rem, calc(2.65rem + 1vw), 4rem);
     }
 
     .hero-copy {
