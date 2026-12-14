@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 
 function PhotoSlot({ solution }: { solution: Solution }) {
   return (
-    <div className="relative min-h-[312px] overflow-hidden rounded-2xl border border-line bg-mist sm:min-h-[380px]">
+    <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-mist lg:aspect-auto lg:min-h-[380px]">
       <Image
         src={`/images/solucoes/${solution.imageFile}`}
         alt={solution.imageAlt}
