@@ -40,7 +40,9 @@ export function Plans() {
         <Conditions />
 
         <div id="comparar" className="mt-24 scroll-mt-[var(--header-h)]">
-          <h3 className="font-hero text-2xl font-semibold text-ink sm:text-[1.75rem]">Compare os planos lado a lado</h3>
+          <h3 className="font-hero text-2xl font-semibold text-ink sm:text-[1.75rem]">
+            Compare os planos<span className="hidden md:inline"> lado a lado</span>
+          </h3>
           <p className="mt-3 max-w-2xl text-ink-soft">O que vem em cada plano e quanto custa o que é contratado à parte.</p>
           <div className="mt-8">
             <PlanComparisonTable frequency={frequency} />
