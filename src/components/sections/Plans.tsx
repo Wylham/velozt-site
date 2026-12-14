@@ -100,7 +100,7 @@ function PlanPrice({ plan, frequency }: { plan: Plan; frequency: Frequency }) {
       <div className="mt-7">
         <div className="text-[2.5rem] font-medium leading-none tracking-[-0.02em]">Sob consulta</div>
         <div className={`mt-3 text-sm ${mute}`}>Proposta montada para a sua operação</div>
-        <div className={`mt-1 text-sm ${mute}`}>Equipamentos e integrações sob medida</div>
+        <div className={`mt-1 text-sm ${mute}`}>Acessos e integrações sob medida</div>
       </div>
     );
   }

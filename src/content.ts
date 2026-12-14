@@ -1,5 +1,7 @@
 import { BarChart3, ChefHat, CreditCard, FileText, LayoutGrid, UtensilsCrossed, Wallet, type LucideIcon } from "lucide-react";
 import type { ScreenKey } from "@/components/mockups/screens";
+import { plan } from "@/content/pricing";
+import { brlShort } from "@/lib/format";
 
 export type Feature = {
   id: string;
@@ -48,13 +50,49 @@ export const features: Feature[] = [
   },
 ];
 
+/*
+ * FAQ da home: dúvidas comerciais, em respostas curtas e com poucos números.
+ * As dúvidas técnicas de cada módulo ficam no FAQ da própria página de solução.
+ */
 export const faqs = [
-  { q: "O que é a Velozt?", a: "A Velozt é uma plataforma de PDV e gestão para Food Service. Ela reúne mesas, comandas, pedidos, produção, pagamentos, clientes, estoque e financeiro em um só lugar." },
-  { q: "Para quais operações a plataforma é indicada?", a: "A Velozt é indicada para operações de Food Service que buscam organizar atendimento, pedidos, produção, pagamentos e gestão em um só lugar." },
-  { q: "Como funciona o gerenciamento de mesas e comandas?", a: "Você abre e acompanha as mesas, pode ter várias comandas na mesma mesa ou comandas individuais, transferir itens e comandas entre mesas e acompanhar o status de cada mesa." },
-  { q: "Quais são os planos e preços da Velozt?", a: "São três planos: Entrada, por R$ 165/mês; Prato principal, por R$ 365/mês, que já inclui Delivery Online, iFood e estoque; e Menu premium, montado sob consulta. No plano anual, o Entrada sai por 12x R$ 150 e o Prato principal por 12x R$ 330. Os valores são por estabelecimento, com suporte técnico local em todos os planos." },
-  { q: "Como funciona a contratação e implantação?", a: "Depois de entender a sua operação, nossa equipe indica o plano e os adicionais que fazem sentido e apresenta a proposta. Em seguida, cuidamos da implantação, com o treinamento da equipe e a migração dos seus dados, em até 7 dias úteis." },
-  { q: "A plataforma permite controlar diferentes usuários?", a: "Sim. Há controle de acesso por usuário, permissões por função e autorização para operações sensíveis, como descontos e cancelamentos. Operadores e terminais são identificados." },
-  { q: "Como funciona a emissão de NFC-e?", a: "A Velozt permite emitir NFC-e, consultar e cancelar documentos fiscais e organizar as informações fiscais dos produtos. O emissor fiscal é contratado à parte, com valor conforme o volume de documentos emitidos no mês." },
-  { q: "Como posso solicitar uma demonstração?", a: "Use o botão Solicitar demonstração, preencha o formulário de contato e nossa equipe retornará para combinar a apresentação da plataforma." },
+  {
+    q: "O que é a Velozt?",
+    a: "Uma plataforma de PDV e gestão para Food Service, de restaurantes e bares a pizzarias, lanchonetes e padarias. Atendimento, produção, caixa, delivery, estoque, financeiro e fiscal em um só sistema.",
+  },
+  {
+    q: "Quais são os planos da Velozt?",
+    a: `Entrada (${brlShort(plan("entrada").price!.monthly)}/mês): PDV completo e retaguarda. Prato principal (${brlShort(plan("prato").price!.monthly)}/mês): soma delivery próprio, iFood e estoque. Menu premium (sob consulta): montado sob medida para operações maiores.`,
+  },
+  {
+    q: "Os equipamentos estão inclusos?",
+    a: "Não. A Velozt fornece a tecnologia; computadores, celulares, tablets, impressoras e demais equipamentos ficam por conta do estabelecimento.",
+  },
+  {
+    q: "Posso contratar só os módulos de que preciso?",
+    a: "Sim. No plano Entrada, você adiciona apenas o que a operação pede: Delivery Online próprio, integração iFood, estoque completo, integração TEF para o cartão sair integrado ao PDV e acessos adicionais de PDV e terminal. Se você precisa de delivery, iFood e estoque juntos, o Prato principal já inclui os três por um valor menor do que contratá-los à parte.",
+  },
+  {
+    q: "Vale mais a pena o plano mensal ou o anual?",
+    a: "No anual, a mensalidade do plano sai mais barata e o valor é parcelado. Os módulos adicionais seguem com cobrança mensal.",
+  },
+  {
+    q: "A Velozt faz emissão fiscal?",
+    a: "Sim. A Velozt emite NFC-e e NF-e e também atende o MEI. O emissor fiscal é contratado à parte, com valor conforme o volume de notas do mês.",
+  },
+  {
+    q: "Já uso outro sistema. Como fica a troca?",
+    a: "Cuidamos da migração dos seus dados e do treinamento da equipe. A Velozt fica pronta para uso em até 7 dias úteis.",
+  },
+  {
+    q: "Como funciona o suporte?",
+    a: "Suporte técnico local, com equipe própria, para dúvidas de uso, configurações e problemas no sistema. Atendemos em horário comercial, de segunda a sexta, com plantão até as 22h em qualquer dia, inclusive fins de semana e feriados.",
+  },
+  {
+    q: "Tenho mais de uma unidade. Como funciona?",
+    a: "Os planos são por estabelecimento. Para redes, o Menu premium é montado sob medida, com uma proposta única para todas as unidades.",
+  },
+  {
+    q: "Como recebo uma proposta?",
+    a: "Clique em Solicitar demonstração e preencha o formulário. Nossa equipe entra em contato para conhecer a sua operação e enviar a proposta.",
+  },
 ];

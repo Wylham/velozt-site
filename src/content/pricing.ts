@@ -90,7 +90,7 @@ export const plans: Plan[] = [
       "PDV completo e retaguarda",
       "Cardápio digital",
       "Estoque com ficha técnica e CMV",
-      "Equipamentos dimensionados para a operação",
+      "Acessos dimensionados para a operação",
       "Integrações conforme a necessidade",
     ],
     footnote: "Mais de uma unidade? Avaliamos o escopo com você.",

@@ -57,7 +57,7 @@ const groups: { title: string; rows: Row[] }[] = [
     ],
   },
   {
-    title: "Equipamentos",
+    title: "Acessos",
     rows: [
       { label: "PDVs inclusos", cells: [String(INCLUDED_PDVS), String(INCLUDED_PDVS), "Sob medida"] },
       { label: "Terminais multifunção inclusos", cells: [String(INCLUDED_TERMINALS), String(INCLUDED_TERMINALS), "Sob medida"] },
