@@ -27,8 +27,8 @@ const periodLabel: Record<Frequency, string> = { monthly: "/mês", yearly: "/ano
 
 const plans: Plan[] = [
   {
-    name: "Essencial",
-    info: "Para começar a organizar sua operação",
+    name: "Entrada",
+    info: "Uma entrada leve para colocar a casa em ordem e começar bem.",
     price: { monthly: null, yearly: null },
     features: [
       { text: "PDV e controle de caixa" }, { text: "Pedidos e comandas" },
@@ -36,21 +36,21 @@ const plans: Plan[] = [
     ],
   },
   {
-    name: "Profissional",
-    info: "Mais controle para operações em crescimento",
+    name: "Prato principal",
+    info: "O prato principal para crescer com mais controle e organização.",
     price: { monthly: null, yearly: null },
     highlighted: true,
     features: [
-      { text: "Tudo do plano Essencial" }, { text: "Produção integrada" },
+      { text: "Tudo do plano Entrada" }, { text: "Produção integrada" },
       { text: "Controle de estoque" }, { text: "Gestão financeira" }, { text: "Controle de acessos" },
     ],
   },
   {
-    name: "Sob medida",
-    info: "Para operações com necessidades específicas",
+    name: "Menu premium (sob medida)",
+    info: "Um menu premium, montado do seu jeito e no ritmo da sua operação.",
     price: { monthly: null, yearly: null },
     features: [
-      { text: "Tudo do plano Profissional" }, { text: "Configuração conforme sua operação" },
+      { text: "Tudo do plano Prato principal" }, { text: "Configuração conforme sua operação" },
       { text: "Acompanhamento personalizado" }, { text: "Soluções para múltiplas unidades" },
     ],
   },
