@@ -10,7 +10,7 @@ import { faqs } from "@/content";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" aria-labelledby="faq-titulo" className="py-24 lg:py-32">
+    <section id="faq" aria-labelledby="faq-titulo" className="bg-mist py-24 lg:py-32">
       <Container className="grid gap-14 lg:grid-cols-[minmax(22rem,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-20">
         <div className="mx-auto w-full lg:sticky lg:top-28">
           <SectionHeading id="faq-titulo" title={<>Tem dúvidas? <em>A gente responde</em></>} />
