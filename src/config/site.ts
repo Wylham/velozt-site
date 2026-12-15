@@ -18,6 +18,11 @@ export const site = {
   // e o Web3Forms entrega no e-mail cadastrado na conta dele.
   forms: {
     web3formsAccessKey: "3fed8bec-0cc7-415b-9ebc-5afdf9e4ea1d",
+    // Liga/desliga do hCaptcha. Vazio = desligado. Para ligar, use a sitekey compartilhada do Web3Forms
+    // (plano gratuito): "50b2fe65-b00b-4b9e-ad62-3ba471098be2".
+    // Mude junto com o painel do Web3Forms (Security Settings > Captcha Protection): se um lado exigir
+    // o captcha e o outro não, os envios falham.
+    hcaptchaSitekey: "",
   },
   // Redes sem link ficam ocultas: basta preencher o href quando o perfil existir.
   social: [

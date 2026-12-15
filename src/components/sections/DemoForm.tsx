@@ -2,10 +2,14 @@
 
 import { AlertCircle, Check, Loader2, MessageCircle } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { site } from "@/config/site";
 
-type State = "idle" | "sending" | "done" | "error";
+type State = "idle" | "sending" | "done" | "error" | "captcha";
 type Sent = { name: string; company: string; email: string; phone: string };
+
+// hCaptcha só aparece e é exigido quando há sitekey em site.forms (liga/desliga em src/config/site.ts).
+const CAPTCHA_SITEKEY: string = site.forms.hcaptchaSitekey;
 
 // Estrutura e medidas no padrão dos formulários do shadcn/ui, com as cores do site.
 const card = "rounded-xl border border-line bg-white text-ink shadow-sm";
@@ -73,14 +77,27 @@ function SuccessCard({ sent, onRestart }: { sent: Sent; onRestart: () => void })
 export function DemoForm() {
   const [state, setState] = useState<State>("idle");
   const [sent, setSent] = useState<Sent | null>(null);
+  const [token, setToken] = useState("");
+  // O widget padrão tem 303px fixos: em telas estreitas usa o formato compacto. Definido após montar, para não divergir do HTML do servidor.
+  const [captchaSize, setCaptchaSize] = useState<"normal" | "compact" | null>(null);
+  const captcha = useRef<HCaptcha>(null);
   const id = useId();
+
+  useEffect(() => {
+    if (CAPTCHA_SITEKEY) setCaptchaSize(window.matchMedia("(max-width: 399px)").matches ? "compact" : "normal");
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    if (CAPTCHA_SITEKEY && !token) {
+      setState("captcha");
+      return;
+    }
     setState("sending");
     const data = new FormData(form);
     data.append("access_key", site.forms.web3formsAccessKey);
+    if (CAPTCHA_SITEKEY) data.append("h-captcha-response", token);
     data.append("subject", `Solicitação de demonstração: ${data.get("company") || data.get("name")}`);
     data.append("from_name", "Site Velozt");
     try {
@@ -98,6 +115,10 @@ export function DemoForm() {
       setState("done");
     } catch {
       setState("error");
+    } finally {
+      // Cada token vale para um único envio.
+      captcha.current?.resetCaptcha();
+      setToken("");
     }
   }
 
@@ -135,10 +156,30 @@ export function DemoForm() {
       {/* Campo isca do Web3Forms contra robôs: se vier marcado, o envio é descartado. */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-      {state === "error" && (
+      {/* Altura reservada para o widget não empurrar o botão quando carregar. */}
+      {CAPTCHA_SITEKEY && (
+        <div className={captchaSize === "compact" ? "min-h-36" : "min-h-[78px]"}>
+          {captchaSize && (
+            <HCaptcha
+              ref={captcha}
+              sitekey={CAPTCHA_SITEKEY}
+              size={captchaSize}
+              reCaptchaCompat={false}
+              onVerify={(t) => {
+                setToken(t);
+                setState((s) => (s === "captcha" ? "idle" : s));
+              }}
+              onExpire={() => setToken("")}
+              onError={() => setToken("")}
+            />
+          )}
+        </div>
+      )}
+
+      {(state === "error" || state === "captcha") && (
         <p role="alert" className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
           <AlertCircle className="size-4 shrink-0" strokeWidth={2} aria-hidden />
-          Não foi possível enviar. Tente novamente.
+          {state === "captcha" ? "Confirme a verificação acima para enviar." : "Não foi possível enviar. Tente novamente."}
         </p>
       )}
 
