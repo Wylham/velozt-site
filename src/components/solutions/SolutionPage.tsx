@@ -6,6 +6,7 @@ import { solutions } from "@/content/solutions";
 import { ScreenPanel } from "@/components/mockups/DeviceFrames";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/config/site";
 
 function PhotoSlot({ solution }: { solution: Solution }) {
   return (
@@ -38,7 +39,7 @@ export function SolutionPage({ solution }: { solution: Solution }) {
               <h1 className="max-w-xl font-hero text-4xl font-semibold leading-[1.04] sm:text-5xl lg:text-[3.55rem]">{solution.title}</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{solution.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/contato" arrow>Solicitar demonstração</ButtonLink>
+                <ButtonLink href={site.contact.whatsapp.href} arrow>Solicitar demonstração</ButtonLink>
               </div>
             </div>
             <PhotoSlot solution={solution} />
@@ -88,7 +89,7 @@ export function SolutionPage({ solution }: { solution: Solution }) {
         <Container className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><h2 className="font-hero text-3xl font-semibold">Dúvidas sobre {solution.navLabel.toLowerCase()}?</h2></div><div className="divide-y divide-line border-y border-line">{solution.faqs.map(({ q, a }) => <details key={q} className="group py-5"><summary className="cursor-pointer list-none pr-8 font-display text-[17px] font-medium marker:content-none">{q}<span className="float-right text-ink-mute transition-transform duration-200 group-open:rotate-45">+</span></summary><p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">{a}</p></details>)}</div></Container>
       </section>
 
-      <section className="bg-gradient-to-b from-white via-brand-50 to-brand-100 pb-28 pt-20 lg:pb-36 lg:pt-24"><Container className="text-center"><p className="text-[15px] font-medium text-ink-mute">Conheça a Velozt na prática</p><h2 className="mx-auto mt-3 max-w-2xl font-hero text-3xl font-semibold text-ink sm:text-4xl">Veja como essa solução pode se encaixar <em className="not-italic text-brand-600">na rotina do seu restaurante</em></h2><ButtonLink href="/contato" arrow className="mt-8">Solicitar demonstração</ButtonLink></Container></section>
+      <section className="bg-gradient-to-b from-white via-brand-50 to-brand-100 pb-28 pt-20 lg:pb-36 lg:pt-24"><Container className="text-center"><p className="text-[15px] font-medium text-ink-mute">Conheça a Velozt na prática</p><h2 className="mx-auto mt-3 max-w-2xl font-hero text-3xl font-semibold text-ink sm:text-4xl">Veja como essa solução pode se encaixar <em className="not-italic text-brand-600">na rotina do seu restaurante</em></h2><ButtonLink href={site.contact.whatsapp.href} arrow className="mt-8">Solicitar demonstração</ButtonLink></Container></section>
     </main>
   );
 }

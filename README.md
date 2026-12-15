@@ -17,8 +17,6 @@ npm run typecheck
 | Variável | Uso |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL pública (SEO, sitemap, Open Graph) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_CONTACT_PHONE` | Contato comercial no rodapé. Vazio = oculto |
-| `NEXT_PUBLIC_INSTAGRAM_URL` / `NEXT_PUBLIC_LINKEDIN_URL` | Redes sociais no rodapé. Vazio = oculto |
 | `DEMO_WEBHOOK_URL` | Recebe um `POST` JSON com cada solicitação de demonstração |
 
 Sem `DEMO_WEBHOOK_URL`, o formulário só funciona em desenvolvimento (registra no terminal). Em produção ele responde erro até o destino ser configurado.
@@ -28,7 +26,7 @@ Sem `DEMO_WEBHOOK_URL`, o formulário só funciona em desenvolvimento (registra 
 ```
 src/
   app/                 layout, página, SEO (robots, sitemap), API do formulário, páginas legais
-  config/site.ts       nome, descrição, navegação, contatos (só aparece o que estiver preenchido)
+  config/site.ts       nome, descrição, navegação, e-mail, WhatsApp e redes sociais (rede sem link fica oculta)
   content.ts           funcionalidades e FAQ
   lib/demo-data.ts     dados demonstrativos: todos os totais dos mockups saem daqui
   components/
@@ -54,4 +52,4 @@ O site só apresenta o que está no escopo: sem preços, planos, clientes, depoi
 ## Antes de publicar
 
 - Substituir o texto das páginas `/politica-de-privacidade` e `/termos-de-uso` pelo texto jurídico oficial.
-- Definir `DEMO_WEBHOOK_URL`, `NEXT_PUBLIC_SITE_URL` e, se houver, contatos e redes sociais.
+- Definir `DEMO_WEBHOOK_URL` e `NEXT_PUBLIC_SITE_URL`.

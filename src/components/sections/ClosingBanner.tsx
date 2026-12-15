@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { site } from "@/config/site";
 
 // Faixa de fechamento da landing: foto do salão cheio, com o azul da marca escurecendo
 // o lado do texto. O padding de baixo compensa o rodapé, que sobe por cima da seção.
@@ -31,7 +32,7 @@ export function ClosingBanner() {
             Acelere agora mesmo <br className="hidden sm:block" />
             seu Food Service
           </h2>
-          <ButtonLink href="/contato" size="lg" arrow className="mt-7 lg:mt-8">
+          <ButtonLink href={site.contact.whatsapp.href} size="lg" arrow className="mt-7 lg:mt-8">
             Começar agora
           </ButtonLink>
         </div>

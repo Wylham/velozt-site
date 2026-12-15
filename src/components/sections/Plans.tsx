@@ -12,6 +12,7 @@ import {
   plan as planById, type Frequency, type Plan, type PlanId,
 } from "@/content/pricing";
 import { brlShort, pct } from "@/lib/format";
+import { site } from "@/config/site";
 
 const planName = (id: PlanId) => planById(id).name;
 
@@ -157,7 +158,7 @@ function PricingCard({ plan, frequency }: { plan: Plan; frequency: Frequency }) 
 
       <PlanPrice plan={plan} frequency={frequency} />
 
-      <ButtonLink href="/contato" variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
+      <ButtonLink href={site.contact.whatsapp.href} variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
         {plan.price ? "Solicitar demonstração" : "Falar com um especialista"}
       </ButtonLink>
 

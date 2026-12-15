@@ -207,12 +207,12 @@ export function Header() {
                 </button>
                 {/* No celular a pílula leva uma versão curta do CTA, como no modelo. */}
                 <div className="hidden min-[380px]:block sm:hidden">
-                  <ButtonLink href="/contato" size="sm" pill>
+                  <ButtonLink href={site.contact.whatsapp.href} size="sm" pill>
                     Solicitar demo
                   </ButtonLink>
                 </div>
                 <div className="hidden sm:block">
-                  <ButtonLink href="/contato" pill>
+                  <ButtonLink href={site.contact.whatsapp.href} pill>
                     Solicitar demonstração
                   </ButtonLink>
                 </div>

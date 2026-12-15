@@ -16,7 +16,13 @@ import { site } from "@/config/site";
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/brand/icongradient-velozt.svg` },
+    {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/brand/icongradient-velozt.svg`,
+      sameAs: site.social.map((s) => s.href),
+    },
     {
       "@type": "SoftwareApplication",
       name: site.name,

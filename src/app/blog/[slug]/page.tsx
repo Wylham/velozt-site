@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Container } from "@/components/ui/Container";
 import { blogPosts, getPost, getRelatedPosts } from "@/content/blog";
+import { site } from "@/config/site";
 
 const dateFmt = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 const formatDate = (iso: string) => dateFmt.format(new Date(`${iso}T12:00:00`));
@@ -89,7 +90,9 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
                   Conte como funciona a rotina do seu Food Service e nossa equipe mostra como a Velozt pode se encaixar nela.
                 </p>
                 <a
-                  href="/contato"
+                  href={site.contact.whatsapp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-5 text-[15px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98]"
                 >
                   Solicitar demonstração

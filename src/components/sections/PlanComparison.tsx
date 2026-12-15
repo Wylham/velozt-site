@@ -6,6 +6,7 @@ import {
 import { AnimatedPrice } from "@/components/ui/AnimatedPrice";
 import { ButtonLink } from "@/components/ui/Button";
 import { brlShort } from "@/lib/format";
+import { site } from "@/config/site";
 
 /** true = incluso · false = não disponível · texto = condição (preço adicional, opcional etc.). */
 type Cell = boolean | string;
@@ -168,7 +169,7 @@ function PlanComparisonCards({ frequency }: { frequency: Frequency }) {
               </div>
             ))}
 
-            <ButtonLink href="/contato" variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
+            <ButtonLink href={site.contact.whatsapp.href} variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
               {plan.price ? "Solicitar demonstração" : "Falar com um especialista"}
             </ButtonLink>
           </article>

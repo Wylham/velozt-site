@@ -9,6 +9,7 @@ import { SalesPanel } from "@/components/mockups/SalesPanel";
 import { SectorChip } from "@/components/mockups/mock-ui";
 import { tabsOf, tabTotal, tableTotal, tabs } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
+import { site } from "@/config/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -46,7 +47,7 @@ export function Hero() {
             Centralize atendimento, pedidos, estoque e financeiro em uma plataforma desenvolvida para simplificar e fazer crescer o seu Food Service.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contato" size="lg" arrow>Solicitar demonstração</ButtonLink>
+            <ButtonLink href={site.contact.whatsapp.href} size="lg" arrow>Solicitar demonstração</ButtonLink>
             <ButtonLink href="/plataforma" size="lg" variant="secondary">Conhecer a plataforma</ButtonLink>
           </div>
         </div>
