@@ -17,16 +17,15 @@ npm run typecheck
 | Variável | Uso |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL pública (SEO, sitemap, Open Graph) |
-| `DEMO_WEBHOOK_URL` | Recebe um `POST` JSON com cada solicitação de demonstração |
 
-Sem `DEMO_WEBHOOK_URL`, o formulário só funciona em desenvolvimento (registra no terminal). Em produção ele responde erro até o destino ser configurado.
+O formulário de demonstração (`DemoForm`) envia direto do navegador para o [Web3Forms](https://web3forms.com), que entrega no e-mail cadastrado na conta. A access key fica em `src/config/site.ts` (`forms.web3formsAccessKey`) e é pública por design.
 
 ## Estrutura
 
 ```
 src/
-  app/                 layout, página, SEO (robots, sitemap), API do formulário, páginas legais
-  config/site.ts       nome, descrição, navegação, e-mail, WhatsApp e redes sociais (rede sem link fica oculta)
+  app/                 layout, página, SEO (robots, sitemap), páginas legais
+  config/site.ts       nome, descrição, navegação, e-mail, WhatsApp, chave do Web3Forms e redes sociais (rede sem link fica oculta)
   content.ts           funcionalidades e FAQ
   lib/demo-data.ts     dados demonstrativos: todos os totais dos mockups saem daqui
   components/
@@ -52,4 +51,4 @@ O site só apresenta o que está no escopo: sem preços, planos, clientes, depoi
 ## Antes de publicar
 
 - Substituir o texto das páginas `/politica-de-privacidade` e `/termos-de-uso` pelo texto jurídico oficial.
-- Definir `DEMO_WEBHOOK_URL` e `NEXT_PUBLIC_SITE_URL`.
+- Definir `NEXT_PUBLIC_SITE_URL`.

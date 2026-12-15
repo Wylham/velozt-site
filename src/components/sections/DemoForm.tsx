@@ -2,6 +2,7 @@
 
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { site } from "@/config/site";
 
 type State = "idle" | "sending" | "done" | "error";
 
@@ -15,13 +16,19 @@ export function DemoForm() {
     e.preventDefault();
     const form = e.currentTarget;
     setState("sending");
+    const data = new FormData(form);
+    data.append("access_key", site.forms.web3formsAccessKey);
+    data.append("subject", `Solicitação de demonstração: ${data.get("company") || data.get("name")}`);
+    data.append("from_name", "Site Velozt");
     try {
-      const res = await fetch("/api/demo", {
+      // O plano gratuito do Web3Forms só aceita envios feitos pelo navegador, por isso não há rota própria.
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        headers: { Accept: "application/json" },
+        body: data,
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) throw new Error(json?.message || String(res.status));
       form.reset();
       setState("done");
     } catch {
@@ -59,8 +66,8 @@ export function DemoForm() {
         <label className="block text-[14px] font-medium">Mensagem <span className="font-normal text-ink-mute">(opcional)</span>
           <textarea name="message" rows={3} maxLength={1000} className={`${field} py-3`} />
         </label>
-        {/* Campo isca contra robôs: deve permanecer vazio. */}
-        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+        {/* Campo isca do Web3Forms contra robôs: se vier marcado, o envio é descartado. */}
+        <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       </div>
       {state === "error" && (
         <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-[14px] text-red-700">Não foi possível enviar sua solicitação agora. Confira os dados e tente novamente.</p>

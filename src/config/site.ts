@@ -14,6 +14,11 @@ export const site = {
       )}`,
     },
   },
+  // Formulário de contato (Web3Forms). A access key é pública por design: o envio sai do navegador
+  // e o Web3Forms entrega no e-mail cadastrado na conta dele.
+  forms: {
+    web3formsAccessKey: "3fed8bec-0cc7-415b-9ebc-5afdf9e4ea1d",
+  },
   // Redes sem link ficam ocultas: basta preencher o href quando o perfil existir.
   social: [
     { label: "Instagram", handle: "@velozt.app", href: "https://www.instagram.com/velozt.app/" },
