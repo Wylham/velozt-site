@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Container } from "@/components/ui/Container";
-import { blogCategories, blogPosts } from "@/content/blog";
+import type { BlogCategory, PostSummary } from "@/content/blog";
 import { PostCard } from "./PostCard";
 
 const ALL = "Todos";
@@ -14,15 +14,15 @@ const chip = (on: boolean) =>
       : "border border-line bg-white text-ink-soft hover:border-brand-200 hover:bg-brand-50"
   }`;
 
-export function BlogIndex() {
+export function BlogIndex({ posts, categories }: { posts: PostSummary[]; categories: BlogCategory[] }) {
   const [category, setCategory] = useState<string>(ALL);
-  const visible = category === ALL ? blogPosts : blogPosts.filter((post) => post.category === category);
+  const visible = category === ALL ? posts : posts.filter((post) => post.category === category);
 
   return (
     <section aria-label="Artigos" className="py-10 lg:py-12">
       <Container>
         <div role="group" aria-label="Filtrar por categoria" className="flex flex-wrap gap-2">
-          {[ALL, ...blogCategories].map((item) => (
+          {[ALL, ...categories].map((item) => (
             <button
               key={item}
               type="button"

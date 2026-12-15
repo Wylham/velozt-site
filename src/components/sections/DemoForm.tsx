@@ -1,8 +1,8 @@
 "use client";
 
 import { AlertCircle, Check, Loader2, MessageCircle } from "lucide-react";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { lazy, Suspense, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import type CaptchaWidget from "@hcaptcha/react-hcaptcha";
 import { site } from "@/config/site";
 
 type State = "idle" | "sending" | "done" | "error" | "captcha";
@@ -10,6 +10,7 @@ type Sent = { name: string; company: string; email: string; phone: string };
 
 // hCaptcha só aparece e é exigido quando há sitekey em site.forms (liga/desliga em src/config/site.ts).
 const CAPTCHA_SITEKEY: string = site.forms.hcaptchaSitekey;
+const HCaptcha = lazy(() => import("@hcaptcha/react-hcaptcha"));
 
 // Estrutura e medidas no padrão dos formulários do shadcn/ui, com as cores do site.
 const card = "rounded-xl border border-line bg-white text-ink shadow-sm";
@@ -80,7 +81,7 @@ export function DemoForm() {
   const [token, setToken] = useState("");
   // O widget padrão tem 303px fixos: em telas estreitas usa o formato compacto. Definido após montar, para não divergir do HTML do servidor.
   const [captchaSize, setCaptchaSize] = useState<"normal" | "compact" | null>(null);
-  const captcha = useRef<HCaptcha>(null);
+  const captcha = useRef<CaptchaWidget>(null);
   const id = useId();
 
   useEffect(() => {
@@ -159,20 +160,22 @@ export function DemoForm() {
       {/* Altura reservada para o widget não empurrar o botão quando carregar. */}
       {CAPTCHA_SITEKEY && (
         <div className={captchaSize === "compact" ? "min-h-36" : "min-h-[78px]"}>
-          {captchaSize && (
-            <HCaptcha
-              ref={captcha}
-              sitekey={CAPTCHA_SITEKEY}
-              size={captchaSize}
-              reCaptchaCompat={false}
-              onVerify={(t) => {
-                setToken(t);
-                setState((s) => (s === "captcha" ? "idle" : s));
-              }}
-              onExpire={() => setToken("")}
-              onError={() => setToken("")}
-            />
-          )}
+          <Suspense fallback={null}>
+            {captchaSize && (
+              <HCaptcha
+                ref={captcha}
+                sitekey={CAPTCHA_SITEKEY}
+                size={captchaSize}
+                reCaptchaCompat={false}
+                onVerify={(t) => {
+                  setToken(t);
+                  setState((s) => (s === "captcha" ? "idle" : s));
+                }}
+                onExpire={() => setToken("")}
+                onError={() => setToken("")}
+              />
+            )}
+          </Suspense>
         </div>
       )}
 

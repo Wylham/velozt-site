@@ -1,3 +1,6 @@
+"use client";
+
+import { SiteLink } from "@/components/ui/SiteLink";
 import { Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
 import { site } from "@/config/site";
 import { Container } from "@/components/ui/Container";
@@ -10,16 +13,16 @@ const heading = "font-display text-[14px] font-semibold text-aqua";
 const focus =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-4 focus-visible:ring-offset-brand-900";
 
-export function Footer() {
+export function Footer({ year }: { year: number }) {
   const { email, whatsapp } = site.contact;
   return (
     // Rodapé escuro com o topo arredondado, encaixado sobre o fim da seção anterior.
     <footer className="relative -mt-8 rounded-t-[32px] bg-brand-900 text-white lg:-mt-12 lg:rounded-t-[48px]">
       <Container className="grid grid-cols-2 gap-x-6 gap-y-10 pb-14 pt-16 md:grid-cols-4 lg:grid-cols-[1.35fr_1fr_1.15fr_0.85fr_1.1fr] lg:gap-x-8 lg:pt-20">
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
-          <a href="/" aria-label="Voltar ao início" className={`inline-block ${focus}`}>
+          <SiteLink href="/" aria-label="Voltar ao início" className={`inline-block ${focus}`}>
             <Logo variant="white" height={20} />
-          </a>
+          </SiteLink>
           <p className="mt-5 max-w-[17rem] text-[15px] leading-relaxed text-white/70">
             {site.tagline}
           </p>
@@ -50,9 +53,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-[15px] text-white/70">
               {col.links.map((n) => (
                 <li key={n.label}>
-                  <a href={n.href} className="transition-colors duration-150 hover:text-white">
+                  <SiteLink href={n.href} className="transition-colors duration-150 hover:text-white">
                     {n.label}
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -62,9 +65,9 @@ export function Footer() {
           <h2 className={heading}>Fale com a gente</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             <li>
-              <a href="/contato" className="text-white transition-colors duration-150 hover:text-white/75">
+              <SiteLink href="/contato" className="text-white transition-colors duration-150 hover:text-white/75">
                 Falar com um especialista
-              </a>
+              </SiteLink>
             </li>
             <li>
               <a
@@ -86,17 +89,17 @@ export function Footer() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-3 py-5 text-[13px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Velozt. Todos os direitos reservados.</p>
+          <p>© {year} Velozt. Todos os direitos reservados.</p>
           <ul className="flex gap-5">
             <li>
-              <a href="/politica-de-privacidade" className="transition-colors duration-150 hover:text-white">
+              <SiteLink href="/politica-de-privacidade" className="transition-colors duration-150 hover:text-white">
                 Política de privacidade
-              </a>
+              </SiteLink>
             </li>
             <li>
-              <a href="/termos-de-uso" className="transition-colors duration-150 hover:text-white">
+              <SiteLink href="/termos-de-uso" className="transition-colors duration-150 hover:text-white">
                 Termos de uso
-              </a>
+              </SiteLink>
             </li>
           </ul>
         </Container>

@@ -1,6 +1,6 @@
 export const site = {
   name: "Velozt",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
   tagline: "Sua operação na velocidade certa.",
   title: "Velozt: PDV e gestão para food services",
   description:

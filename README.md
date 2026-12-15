@@ -7,10 +7,26 @@ Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Lucide Icons
 ```bash
 npm install
 cp .env.example .env.local   # opcional: contato, redes, URL do site, webhook
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3001
 npm run build && npm start   # produção
 npm run typecheck
 ```
+
+O comando `npm run dev` usa a porta 3001. Se ela já estiver ocupada, o comando encerra sem abrir outra porta. Os arquivos de desenvolvimento ficam em `.next-dev` e os de produção em `.next`.
+
+## Testes de navegação
+
+Os testes usam o Chromium e abrem um servidor de produção local na porta 3399. Rode o build antes dos testes para incluir as alterações mais recentes.
+
+```bash
+npx playwright install chromium  # apenas na primeira execução
+npm run build
+npm run test:e2e
+```
+
+## Imagens
+
+As fotos das soluções e da seção de dúvidas usam os JPGs originais de `public/images/solucoes`. O Next.js gera os tamanhos para cada tela diretamente desses arquivos, com qualidade 92. As molduras dos dispositivos usam os PNGs originais e o banner final usa o JPG original. Ambos carregam sob demanda.
 
 ## Configuração (.env.local)
 

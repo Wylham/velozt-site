@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/content/blog";
+import type { PostSummary } from "@/content/blog";
 
 /**
  * Capa editorial do blog. Ela é propositalmente tipográfica: não usamos marca,
@@ -10,7 +10,7 @@ export function PostCover({
   sizes,
   priority = false,
 }: {
-  post: BlogPost;
+  post: PostSummary;
   className?: string;
   sizes?: string;
   priority?: boolean;

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { SolutionPage } from "@/components/solutions/SolutionPage";
 import { getSolution, solutions } from "@/content/solutions";
 
@@ -18,5 +16,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function SolutionRoute({ params }: { params: Promise<{ slug: string }> }) {
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
-  return <><Header /><SolutionPage solution={solution} /><Footer /></>;
+  return <SolutionPage solution={solution} />;
 }

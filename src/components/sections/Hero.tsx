@@ -1,8 +1,6 @@
-"use client";
-
 import type { CSSProperties } from "react";
 import { Check, Send } from "lucide-react";
-import { useEffect, useState } from "react";
+import { BusinessName } from "./BusinessName";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SalesPanel } from "@/components/mockups/SalesPanel";
@@ -13,34 +11,17 @@ import { site } from "@/config/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-const businesses = ["Hamburguerias", "Pizzarias", "Lanchonetes", "Churrascarias", "Padarias", "Restaurantes"];
-
 export function Hero() {
   const mesa9 = tabs.find((t) => t.table === 9)!;
   const comanda = tabsOf(4)[1];
-  const [businessIndex, setBusinessIndex] = useState(0);
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setBusinessIndex((current) => (current + 1) % businesses.length);
-    }, 2000);
-
-    return () => window.clearInterval(interval);
-  }, []);
 
   return (
     <section id="inicio" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-12">
       <Container className="hero-content relative">
         <div className="hero-copy max-w-[46rem]">
           <h1 className="hero-title font-hero text-[2.35rem] font-semibold leading-[1.05] sm:text-[2.75rem] lg:text-[3.6rem]">
-            {/*
-            Seu restaurante merece uma gestão mais inteligente.
-            */}
             <span className="block">A tecnologia que faz</span>
-            <span className="mt-1 block overflow-hidden pb-[0.12em] text-brand-700" aria-live="polite">
-              <span key={businesses[businessIndex]} className="hero-business block">
-                {businesses[businessIndex]}
-              </span>
-            </span>
+            <BusinessName />
             <span className="block">faturarem mais</span>
           </h1>
           <p className="mt-6 max-w-[39rem] text-lg leading-relaxed text-ink-soft">

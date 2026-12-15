@@ -1,5 +1,3 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { ContentScroll } from "@/components/ui/ContentScroll";
 import { Audience } from "@/components/sections/Audience";
 import { Devices } from "@/components/sections/Devices";
@@ -44,20 +42,16 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <Header />
-      <main id="conteudo">
-        <ContentScroll />
-        <Hero />
-        <Platform />
-        <Features />
-        <Devices />
-        <Audience />
-        <Differentials />
-        <Plans />
-        <Faq />
-        <ClosingBanner />
-      </main>
-      <Footer />
+      <ContentScroll />
+      <Hero />
+      <Platform />
+      <Features />
+      <Devices />
+      <Audience />
+      <Differentials />
+      <Plans />
+      <Faq />
+      <ClosingBanner />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

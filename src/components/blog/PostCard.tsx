@@ -1,9 +1,9 @@
-import Link from "next/link";
-import type { BlogPost } from "@/content/blog";
+import { SiteLink } from "@/components/ui/SiteLink";
+import type { PostSummary } from "@/content/blog";
 import { PostCover } from "./PostCover";
 
 /** Ano e categoria, como nos cards da AbacatePay. */
-export function PostMeta({ post, className = "" }: { post: BlogPost; className?: string }) {
+export function PostMeta({ post, className = "" }: { post: PostSummary; className?: string }) {
   return (
     <div className={`flex items-center gap-2.5 text-[12.5px] ${className}`}>
       <span className="tabular-nums text-ink-mute">{post.date.slice(0, 4)}</span>
@@ -12,7 +12,7 @@ export function PostMeta({ post, className = "" }: { post: BlogPost; className?:
   );
 }
 
-function Byline({ post, className = "" }: { post: BlogPost; className?: string }) {
+function Byline({ post, className = "" }: { post: PostSummary; className?: string }) {
   return <p className={`text-[13.5px] text-ink-mute ${className}`}>Por {post.author}</p>;
 }
 
@@ -22,7 +22,7 @@ const shell =
 /** Link esticado: o card inteiro é clicável, mas só o título é o link para leitores de tela. */
 const stretched = "transition-colors after:absolute after:inset-0 group-hover:text-brand-700";
 
-export function PostCard({ post, variant }: { post: BlogPost; variant: "featured" | "compact" | "grid" }) {
+export function PostCard({ post, variant }: { post: PostSummary; variant: "featured" | "compact" | "grid" }) {
   const href = `/blog/${post.slug}`;
 
   if (variant === "featured") {
@@ -37,9 +37,9 @@ export function PostCard({ post, variant }: { post: BlogPost; variant: "featured
         <div className="px-1 pt-5 sm:pt-6">
           <PostMeta post={post} />
           <h2 className="font-blog mt-3 text-xl font-semibold leading-snug sm:text-[1.45rem]">
-            <Link href={href} className={stretched}>
+            <SiteLink href={href} className={stretched}>
               {post.title}
-            </Link>
+            </SiteLink>
           </h2>
           <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-ink-soft">{post.excerpt}</p>
           <Byline post={post} className="mt-4" />
@@ -59,9 +59,9 @@ export function PostCard({ post, variant }: { post: BlogPost; variant: "featured
         <div className="flex flex-col justify-center px-1 pb-1 sm:py-2">
           <PostMeta post={post} />
           <h2 className="font-blog mt-3 text-[1.08rem] font-semibold leading-snug">
-            <Link href={href} className={stretched}>
+            <SiteLink href={href} className={stretched}>
               {post.title}
-            </Link>
+            </SiteLink>
           </h2>
           <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-ink-soft">{post.excerpt}</p>
           <Byline post={post} className="mt-3" />
@@ -80,9 +80,9 @@ export function PostCard({ post, variant }: { post: BlogPost; variant: "featured
       <div className="flex flex-1 flex-col px-1 pt-5">
         <PostMeta post={post} />
         <h2 className="font-blog mt-4 text-xl font-semibold leading-snug">
-          <Link href={href} className={stretched}>
+          <SiteLink href={href} className={stretched}>
             {post.title}
-          </Link>
+          </SiteLink>
         </h2>
         <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-ink-soft">{post.excerpt}</p>
         <Byline post={post} className="mt-auto pt-5" />

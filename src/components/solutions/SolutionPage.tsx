@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { Check, FileCheck2, Package, WalletCards } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Solution } from "@/content/solutions";
@@ -10,13 +11,15 @@ import { site } from "@/config/site";
 
 function PhotoSlot({ solution }: { solution: Solution }) {
   return (
-    <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-mist lg:aspect-auto lg:min-h-[380px]">
+    <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-mist">
+      {/* Os rótulos fazem parte da foto. Mantemos o enquadramento e mais resolução em monitores de baixa densidade. */}
       <Image
         src={`/images/solucoes/${solution.imageFile}`}
         alt={solution.imageAlt}
         fill
         priority
-        sizes="(min-width: 1024px) 52vw, 100vw"
+        quality={92}
+        sizes="(min-width: 1024px) and (max-resolution: 1.5dppx) 900px, (min-width: 1024px) 568px, 100vw"
         className="object-cover"
       />
     </div>
@@ -31,7 +34,7 @@ export function SolutionPage({ solution }: { solution: Solution }) {
     { label: "Fiscal", icon: FileCheck2 },
   ];
   return (
-    <main id="conteudo">
+    <>
       <section className="-mt-[var(--header-h)] overflow-hidden bg-mist pb-16 pt-[calc(var(--header-h)+48px)] lg:pb-24 lg:pt-[calc(var(--header-h)+64px)]">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-16">
@@ -81,7 +84,7 @@ export function SolutionPage({ solution }: { solution: Solution }) {
       <section id="integracao" className="bg-ink py-24 text-white lg:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div><p className="text-[15px] font-medium text-white/60">Uma plataforma conectada</p><h2 className="mt-3 font-hero text-3xl font-semibold sm:text-4xl">A operação inteira, vista como um só negócio</h2><p className="mt-5 leading-relaxed text-white/70">Atendimento, produção e caixa alimentam a gestão. E a mesma base ajuda a acompanhar estoque, financeiro e obrigações fiscais, sem depender de controles desconectados.</p></div>
-          <div className="grid gap-3 sm:grid-cols-2">{connectedAreas.map(({ slug, label, icon: AreaIcon }) => slug ? <a key={slug} href={`/solucoes/${slug}`} className={`flex items-center gap-4 rounded-xl border p-5 transition-colors duration-150 hover:bg-white/10 ${slug === solution.slug ? "border-white/40 bg-white/10" : "border-white/15"}`}><span className="grid size-10 place-items-center rounded-lg bg-white/10 text-white/70"><AreaIcon className="size-5" strokeWidth={1.5} /></span><span className="font-medium">{label}</span></a> : <div key={label} className="flex items-center gap-4 rounded-xl border border-white/15 p-5"><span className="grid size-10 place-items-center rounded-lg bg-white/10 text-white/70"><AreaIcon className="size-5" strokeWidth={1.5} /></span><span className="font-medium">{label}</span></div>)}</div>
+          <div className="grid gap-3 sm:grid-cols-2">{connectedAreas.map(({ slug, label, icon: AreaIcon }) => slug ? <SiteLink key={slug} href={`/solucoes/${slug}`} className={`flex items-center gap-4 rounded-xl border p-5 transition-colors duration-150 hover:bg-white/10 ${slug === solution.slug ? "border-white/40 bg-white/10" : "border-white/15"}`}><span className="grid size-10 place-items-center rounded-lg bg-white/10 text-white/70"><AreaIcon className="size-5" strokeWidth={1.5} /></span><span className="font-medium">{label}</span></SiteLink> : <div key={label} className="flex items-center gap-4 rounded-xl border border-white/15 p-5"><span className="grid size-10 place-items-center rounded-lg bg-white/10 text-white/70"><AreaIcon className="size-5" strokeWidth={1.5} /></span><span className="font-medium">{label}</span></div>)}</div>
         </Container>
       </section>
 
@@ -90,6 +93,6 @@ export function SolutionPage({ solution }: { solution: Solution }) {
       </section>
 
       <section className="bg-gradient-to-b from-white via-brand-50 to-brand-100 pb-28 pt-20 lg:pb-36 lg:pt-24"><Container className="text-center"><p className="text-[15px] font-medium text-ink-mute">Conheça a Velozt na prática</p><h2 className="mx-auto mt-3 max-w-2xl font-hero text-3xl font-semibold text-ink sm:text-4xl">Veja como essa solução pode se encaixar <em className="not-italic text-brand-600">na rotina do seu restaurante</em></h2><ButtonLink href={site.contact.whatsapp.href} arrow className="mt-8">Solicitar demonstração</ButtonLink></Container></section>
-    </main>
+    </>
   );
 }

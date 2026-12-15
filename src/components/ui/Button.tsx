@@ -1,3 +1,4 @@
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -21,14 +22,15 @@ export function ButtonLink({
 }: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; pill?: boolean; className?: string }) {
   // Links externos (ex.: WhatsApp) abrem em nova aba.
   const external = /^https?:\/\//.test(href);
+  const Anchor = external ? "a" : SiteLink;
   return (
-    <a
+    <Anchor
       href={href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
       className={`inline-flex items-center justify-center gap-2 ${pill ? "rounded-full" : "rounded-[10px]"} font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]} ${className}`}
     >
       {children}
       {arrow && <ArrowRight className={size === "lg" ? "size-5" : "size-4"} aria-hidden />}
-    </a>
+    </Anchor>
   );
 }

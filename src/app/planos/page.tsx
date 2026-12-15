@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { MarketingRoute } from "@/components/layout/MarketingRoute";
 import { Plans } from "@/components/sections/Plans";
 
 export const metadata: Metadata = {
@@ -8,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function PlanosPage() {
-  return <MarketingRoute><Plans /></MarketingRoute>;
+  return <Plans />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
@@ -16,7 +17,8 @@ const isActive = (pathname: string, href: string) =>
 
 export function Header() {
   const pathname = usePathname() ?? "/";
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [solutionsMenu, setSolutionsMenu] = useState<"hover" | "click" | null>(null);
+  const solutionsOpen = solutionsMenu !== null;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSolutions, setMobileSolutions] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -24,31 +26,35 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   /* ---------- Mega menu (desktop) ---------- */
-  const openSolutions = useCallback(() => {
-    clearTimeout(closeTimer.current);
-    setSolutionsOpen(true);
-  }, []);
   const closeSolutions = useCallback(() => {
     clearTimeout(closeTimer.current);
-    setSolutionsOpen(false);
+    setSolutionsMenu(null);
   }, []);
   const scheduleClose = useCallback(() => {
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setSolutionsOpen(false), CLOSE_DELAY);
-  }, []);
+    closeTimer.current = setTimeout(closeSolutions, CLOSE_DELAY);
+  }, [closeSolutions]);
   const cancelClose = useCallback(() => clearTimeout(closeTimer.current), []);
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   /* ---------- Card suspenso (mobile) ---------- */
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const closeMobile = useCallback(() => {
+    setMobileOpen(false);
+    setMobileSolutions(false);
+  }, []);
+
+  useEffect(() => {
+    closeSolutions();
+    closeMobile();
+  }, [pathname, closeSolutions, closeMobile]);
 
   // No layout de desktop o card não existe.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
-    const onChange = () => mq.matches && setMobileOpen(false);
+    const onChange = () => (mq.matches ? closeMobile() : closeSolutions());
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [closeMobile, closeSolutions]);
 
   /* ---------- Comum ---------- */
   useEffect(() => {
@@ -102,17 +108,21 @@ export function Header() {
               }`}
             >
               <div className="flex min-w-0 items-center gap-10">
-                <a href="/" aria-label="Velozt, ir para o início" className="shrink-0 rounded-md">
+                <SiteLink
+                  href="/"
+                  onClick={() => {
+                    closeSolutions();
+                    closeMobile();
+                  }}
+                  aria-label="Velozt, ir para o início"
+                  className="shrink-0 rounded-md"
+                >
                   <Logo height={22} priority />
-                </a>
+                </SiteLink>
                 <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
                   {site.nav.map((n) =>
                     n.label === "Soluções" ? (
-                      <div
-                        key={n.href}
-                        className="flex items-center"
-                        onMouseEnter={openSolutions}
-                      >
+                      <div key={n.href} className="flex items-center">
                         <button
                           ref={triggerRef}
                           type="button"
@@ -121,7 +131,14 @@ export function Header() {
                           }`}
                           aria-expanded={solutionsOpen}
                           aria-controls="menu-solucoes"
-                          onClick={() => (solutionsOpen ? closeSolutions() : openSolutions())}
+                          onPointerEnter={(event) => {
+                            if (event.pointerType === "mouse") setSolutionsMenu((current) => current ?? "hover");
+                          }}
+                          onClick={() => {
+                            // O primeiro clique depois de passar o mouse mantém o painel aberto.
+                            cancelClose();
+                            setSolutionsMenu((current) => current === "click" ? null : "click");
+                          }}
                         >
                           Soluções
                           <ChevronDown
@@ -154,7 +171,7 @@ export function Header() {
                                 <ul className="mt-5 space-y-5">
                                   {col.items.map((item) => (
                                     <li key={item.href}>
-                                      <a href={item.href} onClick={closeSolutions} className="group block rounded-[4px]">
+                                      <SiteLink href={item.href} onClick={closeSolutions} className="group block rounded-[4px]">
                                         <span className="flex items-center gap-1.5 text-[16px] text-ink">
                                           {item.label}
                                           <ArrowRight
@@ -166,14 +183,14 @@ export function Header() {
                                         <span className="mt-1 block text-[14px] leading-snug text-ink-mute transition-colors duration-150 group-hover:text-ink group-focus-visible:text-ink">
                                           {item.description}
                                         </span>
-                                      </a>
+                                      </SiteLink>
                                     </li>
                                   ))}
                                 </ul>
                               </div>
                             ))}
                           </div>
-                          <a
+                          <SiteLink
                             href={footer.href}
                             onClick={closeSolutions}
                             className={`group flex items-center justify-between border-t border-line/80 px-8 py-5 transition-colors duration-150 ${
@@ -185,13 +202,13 @@ export function Header() {
                               <span className="ml-2 text-ink-mute">{footer.description}</span>
                             </span>
                             <ArrowRight className="size-4 text-ink-soft" strokeWidth={1.75} aria-hidden />
-                          </a>
+                          </SiteLink>
                         </div>
                       </div>
                     ) : (
-                      <a key={n.href} href={n.href} onMouseEnter={closeSolutions} className={linkClass(n.href)}>
+                      <SiteLink key={n.href} href={n.href} onMouseEnter={closeSolutions} onClick={closeSolutions} className={linkClass(n.href)}>
                         {n.label}
-                      </a>
+                      </SiteLink>
                     ),
                   )}
                 </nav>
@@ -223,7 +240,7 @@ export function Header() {
                   aria-expanded={mobileOpen}
                   aria-controls="menu-mobile"
                   aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-                  onClick={() => setMobileOpen((v) => !v)}
+                  onClick={() => mobileOpen ? closeMobile() : setMobileOpen(true)}
                 >
                   {mobileOpen ? (
                     <X className="size-5" strokeWidth={1.75} aria-hidden />
@@ -239,8 +256,8 @@ export function Header() {
             <div
               id="menu-mobile"
               inert={!mobileOpen}
-              className={`absolute left-5 right-0 top-[calc(100%+8px)] max-h-[calc(100dvh-var(--header-h)-16px)] origin-top-right overflow-y-auto overscroll-contain rounded-[20px] border border-line/80 bg-white p-2 shadow-[0_24px_60px_-20px_rgb(17_24_39/0.28)] transition-[opacity,translate,scale,visibility] duration-200 ease-[var(--ease-out)] lg:hidden ${
-                mobileOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
+              className={`absolute left-5 right-0 top-[calc(100%+8px)] max-h-[calc(100dvh-var(--header-h)-16px)] overflow-y-auto overscroll-contain rounded-[20px] border border-line/80 bg-white p-2 shadow-[0_24px_60px_-20px_rgb(17_24_39/0.28)] transition-opacity duration-150 lg:hidden ${
+                mobileOpen ? "visible opacity-100" : "invisible opacity-0"
               }`}
             >
               <nav aria-label="Principal (mobile)">
@@ -271,7 +288,7 @@ export function Header() {
                               <ul className="mt-1 border-l border-line pl-3">
                                 {col.items.map((item) => (
                                   <li key={item.href}>
-                                    <a
+                                    <SiteLink
                                       href={item.href}
                                       onClick={closeMobile}
                                       aria-current={pathname === item.href ? "page" : undefined}
@@ -280,7 +297,7 @@ export function Header() {
                                       }`}
                                     >
                                       {item.label}
-                                    </a>
+                                    </SiteLink>
                                   </li>
                                 ))}
                               </ul>
@@ -290,7 +307,7 @@ export function Header() {
                       </li>
                     ) : (
                       <li key={n.href}>
-                        <a
+                        <SiteLink
                           href={n.href}
                           onClick={closeMobile}
                           aria-current={isActive(pathname, n.href) ? "page" : undefined}
@@ -299,7 +316,7 @@ export function Header() {
                           }`}
                         >
                           {n.label}
-                        </a>
+                        </SiteLink>
                       </li>
                     ),
                   )}

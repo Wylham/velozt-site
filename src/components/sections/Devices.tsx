@@ -17,17 +17,11 @@ export function Devices() {
           Acompanhe e registre pedidos utilizando diferentes dispositivos, com uma experiência pensada para a rotina de atendimento.
         </SectionHeading>
 
-        {/* Composição: desktop sobreposta; mobile empilhada */}
-        <div className="mx-auto mt-16 hidden max-w-[1180px] items-end justify-center gap-[2%] md:flex">
-          <LaptopFrame className="w-[58%] shrink-0" />
-          <TabletFrame className="w-[24%] shrink-0" />
-          <PhoneFrame className="w-[11%] shrink-0" />
-        </div>
-        <div className="mt-12 grid gap-10 md:hidden">
-          <LaptopFrame />
-          <div className="flex items-end justify-center gap-2">
-            <TabletFrame className="w-[64%]" />
-            <PhoneFrame className="w-[34%]" />
+        <div className="mx-auto mt-12 grid max-w-[1180px] gap-10 md:mt-16 md:flex md:items-end md:justify-center md:gap-[2%]">
+          <LaptopFrame className="md:w-[58%] md:shrink-0" />
+          <div className="flex items-end justify-center gap-2 md:contents">
+            <TabletFrame className="w-[64%] md:w-[24%] md:shrink-0" />
+            <PhoneFrame className="w-[34%] md:w-[11%] md:shrink-0" />
           </div>
         </div>
 

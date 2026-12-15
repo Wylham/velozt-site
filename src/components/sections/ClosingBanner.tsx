@@ -15,7 +15,7 @@ export function ClosingBanner() {
           src="/images/cta-food-service.jpg"
           alt="Amigos conversando e rindo à mesa de um restaurante"
           fill
-          sizes="(max-width: 1024px) 100vw, 1100px"
+          unoptimized
           className="object-cover object-[62%_center] lg:object-[center_45%]"
         />
         <div
