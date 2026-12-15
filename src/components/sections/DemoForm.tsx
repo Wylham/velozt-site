@@ -1,16 +1,79 @@
 "use client";
 
-import { CheckCircle2, Loader2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { AlertCircle, Check, Loader2, MessageCircle } from "lucide-react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { site } from "@/config/site";
 
 type State = "idle" | "sending" | "done" | "error";
+type Sent = { name: string; company: string; email: string; phone: string };
 
-const field =
-  "mt-2 w-full rounded-[10px] border border-line bg-white px-4 text-[15px] text-ink placeholder:text-ink-mute/70 transition-[border-color,box-shadow] duration-150 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
+// Estrutura e medidas no padrão dos formulários do shadcn/ui, com as cores do site.
+const card = "rounded-xl border border-line bg-white text-ink shadow-sm";
+const control =
+  "w-full min-w-0 rounded-md border border-line bg-white px-3 text-base text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-gray-400 focus-visible:border-brand-500 focus-visible:ring-[3px] focus-visible:ring-brand-500/20 sm:text-sm";
+const button =
+  "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-[background-color,border-color,color] duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-brand-500/30 disabled:pointer-events-none disabled:opacity-60";
+
+function Field({ id, label, optional, children }: { id: string; label: string; optional?: boolean; children: ReactNode }) {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor={id} className="text-sm font-medium leading-none">
+        {label}
+        {optional && <span className="font-normal text-ink-mute"> (opcional)</span>}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function SuccessCard({ sent, onRestart }: { sent: Sent; onRestart: () => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const firstName = sent.name.split(/\s+/)[0];
+
+  // Leva o foco ao título: leitores de tela anunciam o resultado e a página não "pula" com a troca de altura.
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+
+  const action =
+    "inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-[background-color,border-color] duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-white/50";
+
+  return (
+    <div
+      role="status"
+      className="bg-brand-gradient rounded-xl p-8 text-white shadow-lift transition-[opacity,translate] duration-500 ease-out starting:opacity-0 motion-safe:starting:translate-y-2 sm:p-10"
+    >
+      <span className="grid size-16 place-items-center rounded-full bg-white text-brand-700 ring-8 ring-white/20 transition-[scale,opacity] delay-150 duration-500 ease-out starting:opacity-0 motion-safe:starting:scale-50">
+        <Check className="size-8" strokeWidth={2.75} aria-hidden />
+      </span>
+      <h3 ref={heading} tabIndex={-1} className="mt-7 text-2xl font-semibold leading-tight outline-none sm:text-3xl">
+        Solicitação enviada{firstName && `, ${firstName}`}!
+      </h3>
+      <p className="mt-3 max-w-md text-base leading-relaxed text-white/85">
+        Recebemos os dados{sent.company && <> de <strong className="font-semibold text-white">{sent.company}</strong></>}. Nossa
+        equipe vai entrar em contato pelo e-mail <strong className="break-all font-semibold text-white">{sent.email}</strong> para
+        combinar a demonstração.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={site.contact.whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${action} bg-white text-brand-700 hover:bg-brand-50`}
+        >
+          <MessageCircle className="size-4" strokeWidth={2} aria-hidden />
+          Adiantar pelo WhatsApp
+        </a>
+        <button type="button" onClick={onRestart} className={`${action} border border-white/40 text-white hover:bg-white/10`}>
+          Nova solicitação
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function DemoForm() {
   const [state, setState] = useState<State>("idle");
+  const [sent, setSent] = useState<Sent | null>(null);
+  const id = useId();
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,6 +92,8 @@ export function DemoForm() {
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.success) throw new Error(json?.message || String(res.status));
+      const text = (key: string) => String(data.get(key) ?? "").trim();
+      setSent({ name: text("name"), company: text("company"), email: text("email"), phone: text("phone") });
       form.reset();
       setState("done");
     } catch {
@@ -36,47 +101,48 @@ export function DemoForm() {
     }
   }
 
-  if (state === "done") {
+  if (state === "done" && sent) {
     return (
-      <div role="status" className="rounded-[20px] border border-line bg-white p-8 text-ink shadow-lift">
-        <CheckCircle2 className="size-8 text-ok" strokeWidth={1.5} aria-hidden />
-        <h3 className="mt-4 text-2xl font-medium">Solicitação enviada</h3>
-        <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">Recebemos seus dados e nossa equipe entrará em contato para combinar a demonstração.</p>
-      </div>
+      <SuccessCard
+        sent={sent}
+        onRestart={() => {
+          setSent(null);
+          setState("idle");
+        }}
+      />
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[20px] border border-line bg-white p-6 text-ink shadow-lift sm:p-8" aria-label="Solicitar demonstração">
-      <div className="grid gap-4">
-        <label className="block text-[14px] font-medium">Nome
-          <input name="name" required autoComplete="name" maxLength={120} className={`${field} h-12`} />
-        </label>
-        <label className="block text-[14px] font-medium">Restaurante
-          <input name="company" required autoComplete="organization" maxLength={120} className={`${field} h-12`} />
-        </label>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-[14px] font-medium">E-mail
-            <input name="email" type="email" required autoComplete="email" maxLength={160} className={`${field} h-12`} />
-          </label>
-          <label className="block text-[14px] font-medium">Telefone <span className="font-normal text-ink-mute">(opcional)</span>
-            <input name="phone" type="tel" autoComplete="tel" maxLength={40} className={`${field} h-12`} />
-          </label>
-        </div>
-        <label className="block text-[14px] font-medium">Mensagem <span className="font-normal text-ink-mute">(opcional)</span>
-          <textarea name="message" rows={3} maxLength={1000} className={`${field} py-3`} />
-        </label>
-        {/* Campo isca do Web3Forms contra robôs: se vier marcado, o envio é descartado. */}
-        <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+    <form onSubmit={onSubmit} className={`${card} grid gap-5 p-6 sm:p-8`} aria-label="Solicitar demonstração">
+      <Field id={`${id}-name`} label="Nome">
+        <input id={`${id}-name`} name="name" required placeholder="Seu nome" autoComplete="name" maxLength={120} className={`${control} h-10`} />
+      </Field>
+      <Field id={`${id}-company`} label="Restaurante">
+        <input id={`${id}-company`} name="company" required placeholder="Nome do restaurante" autoComplete="organization" maxLength={120} className={`${control} h-10`} />
+      </Field>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id={`${id}-email`} label="E-mail">
+          <input id={`${id}-email`} name="email" type="email" required placeholder="voce@restaurante.com.br" autoComplete="email" maxLength={160} className={`${control} h-10`} />
+        </Field>
+        <Field id={`${id}-phone`} label="Telefone" optional>
+          <input id={`${id}-phone`} name="phone" type="tel" placeholder="(00) 00000-0000" autoComplete="tel" maxLength={40} className={`${control} h-10`} />
+        </Field>
       </div>
+      <Field id={`${id}-message`} label="Mensagem" optional>
+        <textarea id={`${id}-message`} name="message" rows={4} placeholder="Conte um pouco sobre a sua operação" maxLength={1000} className={`${control} resize-none py-2.5`} />
+      </Field>
+      {/* Campo isca do Web3Forms contra robôs: se vier marcado, o envio é descartado. */}
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+
       {state === "error" && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-[14px] text-red-700">Não foi possível enviar sua solicitação agora. Confira os dados e tente novamente.</p>
+        <p role="alert" className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+          <AlertCircle className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+          Não foi possível enviar. Tente novamente.
+        </p>
       )}
-      <button
-        type="submit"
-        disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-[16px] font-medium text-white transition-[background-color,scale] duration-150 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70"
-      >
+
+      <button type="submit" disabled={state === "sending"} className={`${button} mt-1 w-full bg-brand-600 text-white shadow-xs hover:bg-brand-700`}>
         {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
         Solicitar demonstração
       </button>

@@ -70,10 +70,13 @@ p {
     text-wrap: pretty;
 }
 
-:focus-visible {
-    outline: 2px solid var(--color-brand-500);
-    outline-offset: 3px;
-    border-radius: 6px;
+/* Em @layer base para que utilitários de foco dos componentes (outline-none, ring, rounded) prevaleçam. */
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
 }
 
 .bg-brand-gradient {
