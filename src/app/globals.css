@@ -70,10 +70,13 @@ p {
     text-wrap: pretty;
 }
 
-:focus-visible {
-    outline: 2px solid var(--color-brand-500);
-    outline-offset: 3px;
-    border-radius: 6px;
+/* Em @layer base para que utilitários de foco dos componentes (outline-none, ring, rounded) prevaleçam. */
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
 }
 
 .bg-brand-gradient {
@@ -236,22 +239,11 @@ p {
     overflow: hidden;
 }
 
-/* Entradas das seções: um fade curto com leve subida, só opacidade e transform. */
+/* Entrada das seções ao rolar, com a mesma subida de 12px da abertura. */
 @media (prefers-reduced-motion: no-preference) {
-    html[data-content-scroll="ready"] [data-scroll-reveal] {
-        opacity: 0;
-        transform: translateY(12px);
-        transition:
-            opacity 0.5s var(--ease-out),
-            transform 0.5s var(--ease-out);
+    [data-scroll-in-view] {
+        animation: rise 0.5s var(--ease-out);
     }
-
-    html[data-content-scroll="ready"] [data-scroll-reveal][data-scroll-in-view] {
-        opacity: 1;
-        filter: none;
-        transform: none;
-    }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -263,6 +255,7 @@ p {
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         animation-delay: 0ms !important;
         transition-duration: 0.01ms !important;
     }

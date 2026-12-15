@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { site } from "@/config/site";
 
 // Faixa de fechamento da landing: foto do salão cheio, com o azul da marca escurecendo
 // o lado do texto. O padding de baixo compensa o rodapé, que sobe por cima da seção.
@@ -14,7 +15,7 @@ export function ClosingBanner() {
           src="/images/cta-food-service.jpg"
           alt="Amigos conversando e rindo à mesa de um restaurante"
           fill
-          sizes="(max-width: 1024px) 100vw, 1100px"
+          unoptimized
           className="object-cover object-[62%_center] lg:object-[center_45%]"
         />
         <div
@@ -31,7 +32,7 @@ export function ClosingBanner() {
             Acelere agora mesmo <br className="hidden sm:block" />
             seu Food Service
           </h2>
-          <ButtonLink href="/contato" size="lg" arrow className="mt-7 lg:mt-8">
+          <ButtonLink href={site.contact.whatsapp.href} size="lg" arrow className="mt-7 lg:mt-8">
             Começar agora
           </ButtonLink>
         </div>

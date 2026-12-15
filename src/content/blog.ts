@@ -21,6 +21,8 @@ export type BlogPost = {
   sections: BlogSection[];
 };
 
+export type PostSummary = Pick<BlogPost, "slug" | "title" | "excerpt" | "category" | "date" | "author">;
+
 /**
  * Artigos de EXEMPLO: substitua pelos textos reais.
  * O primeiro (mais recente) vira o destaque; os dois seguintes formam a coluna empilhada;

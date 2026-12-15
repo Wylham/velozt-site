@@ -6,15 +6,13 @@ import { FiscalScreen } from "./FiscalScreen";
 import { MenuScreen } from "./MenuScreen";
 import { OrderScreen } from "./OrderScreen";
 import { PaymentScreen } from "./PaymentScreen";
+import { PhoneOrderScreen } from "./PhoneOrderScreen";
 import { ReportsScreen } from "./ReportsScreen";
 import { TableMapScreen } from "./TableMapScreen";
 
 export type ScreenKey = "dashboard" | "mesas" | "comandas" | "pedidos" | "caixa" | "relatorios" | "cardapio" | "pagamentos" | "fiscal";
 
-/** Tamanho de projeto comum a todas as telas de desktop. */
-export const SCREEN_SIZE = { width: 1000, height: 620 } as const;
-
-export const screens: Record<ScreenKey, ReactNode> = {
+const screens: Record<ScreenKey | "telefone", ReactNode> = {
   dashboard: <DashboardScreen />,
   mesas: <TableMapScreen />,
   comandas: <ComandasScreen />,
@@ -24,4 +22,9 @@ export const screens: Record<ScreenKey, ReactNode> = {
   cardapio: <MenuScreen />,
   pagamentos: <PaymentScreen />,
   fiscal: <FiscalScreen />,
+  telefone: <PhoneOrderScreen />,
 };
+
+export default function Screen({ screen }: { screen: ScreenKey | "telefone" }) {
+  return screens[screen];
+}

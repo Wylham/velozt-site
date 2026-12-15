@@ -33,7 +33,7 @@ const audiences: { icon: LucideIcon; title: string; text: string }[] = [
 export function Audience() {
   return (
     // Bloco escuro recuado das bordas, com cantos grandes: o momento de cor forte da página.
-    <section aria-labelledby="publico-titulo" className="px-2 py-2 sm:px-4 sm:py-4">
+    <section id="segmentos" aria-labelledby="publico-titulo" className="scroll-mt-[var(--header-h)] px-2 py-2 sm:px-4 sm:py-4">
       <div className="relative overflow-hidden rounded-[28px] bg-brand-900 py-20 text-white sm:rounded-[40px] lg:rounded-[48px] lg:py-28">
       <Container className="relative grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <SectionHeading id="publico-titulo" title={<>Tecnologia para quem vive <em>a rotina do Food Service</em></>} invert />

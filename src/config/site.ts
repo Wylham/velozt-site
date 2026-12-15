@@ -1,18 +1,34 @@
 export const site = {
   name: "Velozt",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  tagline: "Gestão inteligente para o seu restaurante.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
+  tagline: "Sua operação na velocidade certa.",
   title: "Velozt: PDV e gestão para food services",
   description:
     "Centralize atendimento, pedidos, produção, estoque, clientes e financeiro em uma plataforma de PDV e gestão desenvolvida para o Food Service.",
-  // Só aparece no site o que estiver preenchido (veja .env.example).
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+    email: "veloztapp@gmail.com",
+    whatsapp: {
+      display: "(64) 99288-0832",
+      href: `https://wa.me/5564992880832?text=${encodeURIComponent(
+        "Olá! Vim pelo site da Velozt e quero conhecer a plataforma para o meu Food Service. Pode me ajudar?",
+      )}`,
+    },
   },
+  // Formulário de contato (Web3Forms). A access key é pública por design: o envio sai do navegador
+  // e o Web3Forms entrega no e-mail cadastrado na conta dele.
+  forms: {
+    web3formsAccessKey: "3fed8bec-0cc7-415b-9ebc-5afdf9e4ea1d",
+    // Liga/desliga do hCaptcha. Vazio = desligado. Para ligar, use a sitekey compartilhada do Web3Forms
+    // (plano gratuito): "50b2fe65-b00b-4b9e-ad62-3ba471098be2".
+    // Mude junto com o painel do Web3Forms (Security Settings > Captcha Protection): se um lado exigir
+    // o captcha e o outro não, os envios falham.
+    hcaptchaSitekey: "",
+  },
+  // Redes sem link ficam ocultas: basta preencher o href quando o perfil existir.
   social: [
-    { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "" },
-    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL || "" },
+    { label: "Instagram", handle: "@velozt.app", href: "https://www.instagram.com/velozt.app/" },
+    { label: "LinkedIn", handle: "", href: "" },
+    { label: "YouTube", handle: "", href: "" },
   ].filter((s) => s.href),
   // Navegação principal (header). "Soluções" abre o mega menu definido em `solutionsMenu`.
   nav: [
@@ -21,15 +37,38 @@ export const site = {
     { label: "Contato", href: "/contato" },
     { label: "Blog", href: "/blog" },
   ],
-  // O rodapé mantém o mapa completo do site.
-  footerNav: [
-    { label: "Início", href: "/" },
-    { label: "Soluções", href: "/solucoes/salao-e-comandas" },
-    { label: "Plataforma", href: "/plataforma" },
-    { label: "Diferenciais", href: "/diferenciais" },
-    { label: "Preço", href: "/planos" },
-    { label: "Contato", href: "/contato" },
-    { label: "Blog", href: "/blog" },
+  // Colunas de links do rodapé. Segmentos ainda não têm página própria: apontam para a seção da home.
+  footerColumns: [
+    {
+      title: "Soluções",
+      links: [
+        { label: "Salão e comandas", href: "/solucoes/salao-e-comandas" },
+        { label: "Pedidos e produção", href: "/solucoes/pedidos-e-producao" },
+        { label: "Caixa e pagamentos", href: "/solucoes/caixa-e-pagamentos" },
+        { label: "Gestão e relatórios", href: "/solucoes/gestao-e-relatorios" },
+        { label: "Conheça a plataforma", href: "/plataforma" },
+      ],
+    },
+    {
+      title: "Segmentos",
+      links: [
+        { label: "Restaurantes e self-service", href: "/#segmentos" },
+        { label: "Bares e pubs", href: "/#segmentos" },
+        { label: "Hamburguerias e lanchonetes", href: "/#segmentos" },
+        { label: "Padarias e cafeterias", href: "/#segmentos" },
+        { label: "Pizzarias", href: "/#segmentos" },
+        { label: "Churrascarias", href: "/#segmentos" },
+      ],
+    },
+    {
+      title: "A Velozt",
+      links: [
+        { label: "Por que a Velozt?", href: "/diferenciais" },
+        { label: "Planos e preços", href: "/planos" },
+        { label: "Blog", href: "/blog" },
+        { label: "Contato", href: "/contato" },
+      ],
+    },
   ],
   solutionsMenu: {
     columns: [

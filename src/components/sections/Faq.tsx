@@ -20,7 +20,8 @@ export function Faq() {
               src="/images/solucoes/chef-faq.jpg"
               alt="Chef pensando em uma dúvida"
               fill
-              sizes="(max-width: 1024px) min(100vw - 3rem, 28rem), 30vw"
+              quality={92}
+              sizes="(min-width: 1024px) and (max-resolution: 1.5dppx) 900px, (min-width: 1024px) 568px, (min-width: 640px) calc(112.5vw - 72px), calc(112.5vw - 45px)"
               className="object-cover object-center"
             />
           </div>

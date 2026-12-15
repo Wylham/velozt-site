@@ -7,28 +7,41 @@ Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Lucide Icons
 ```bash
 npm install
 cp .env.example .env.local   # opcional: contato, redes, URL do site, webhook
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3001
 npm run build && npm start   # produção
 npm run typecheck
 ```
+
+O comando `npm run dev` usa a porta 3001. Se ela já estiver ocupada, o comando encerra sem abrir outra porta. Os arquivos de desenvolvimento ficam em `.next-dev` e os de produção em `.next`.
+
+## Testes de navegação
+
+Os testes usam o Chromium e abrem um servidor de produção local na porta 3399. Rode o build antes dos testes para incluir as alterações mais recentes.
+
+```bash
+npx playwright install chromium  # apenas na primeira execução
+npm run build
+npm run test:e2e
+```
+
+## Imagens
+
+As fotos das soluções e da seção de dúvidas usam os JPGs originais de `public/images/solucoes`. O Next.js gera os tamanhos para cada tela diretamente desses arquivos, com qualidade 92. As molduras dos dispositivos usam os PNGs originais e o banner final usa o JPG original. Ambos carregam sob demanda.
 
 ## Configuração (.env.local)
 
 | Variável | Uso |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL pública (SEO, sitemap, Open Graph) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_CONTACT_PHONE` | Contato comercial no rodapé. Vazio = oculto |
-| `NEXT_PUBLIC_INSTAGRAM_URL` / `NEXT_PUBLIC_LINKEDIN_URL` | Redes sociais no rodapé. Vazio = oculto |
-| `DEMO_WEBHOOK_URL` | Recebe um `POST` JSON com cada solicitação de demonstração |
 
-Sem `DEMO_WEBHOOK_URL`, o formulário só funciona em desenvolvimento (registra no terminal). Em produção ele responde erro até o destino ser configurado.
+O formulário de demonstração (`DemoForm`) envia direto do navegador para o [Web3Forms](https://web3forms.com), que entrega no e-mail cadastrado na conta. A access key fica em `src/config/site.ts` (`forms.web3formsAccessKey`) e é pública por design.
 
 ## Estrutura
 
 ```
 src/
-  app/                 layout, página, SEO (robots, sitemap), API do formulário, páginas legais
-  config/site.ts       nome, descrição, navegação, contatos (só aparece o que estiver preenchido)
+  app/                 layout, página, SEO (robots, sitemap), páginas legais
+  config/site.ts       nome, descrição, navegação, e-mail, WhatsApp, chave do Web3Forms e redes sociais (rede sem link fica oculta)
   content.ts           funcionalidades e FAQ
   lib/demo-data.ts     dados demonstrativos: todos os totais dos mockups saem daqui
   components/
@@ -54,4 +67,4 @@ O site só apresenta o que está no escopo: sem preços, planos, clientes, depoi
 ## Antes de publicar
 
 - Substituir o texto das páginas `/politica-de-privacidade` e `/termos-de-uso` pelo texto jurídico oficial.
-- Definir `DEMO_WEBHOOK_URL`, `NEXT_PUBLIC_SITE_URL` e, se houver, contatos e redes sociais.
+- Definir `NEXT_PUBLIC_SITE_URL`.

@@ -12,6 +12,7 @@ import {
   plan as planById, type Frequency, type Plan, type PlanId,
 } from "@/content/pricing";
 import { brlShort, pct } from "@/lib/format";
+import { site } from "@/config/site";
 
 const planName = (id: PlanId) => planById(id).name;
 
@@ -40,7 +41,9 @@ export function Plans() {
         <Conditions />
 
         <div id="comparar" className="mt-24 scroll-mt-[var(--header-h)]">
-          <h3 className="font-hero text-2xl font-semibold text-ink sm:text-[1.75rem]">Compare os planos lado a lado</h3>
+          <h3 className="font-hero text-2xl font-semibold text-ink sm:text-[1.75rem]">
+            Compare os planos<span className="hidden md:inline"> lado a lado</span>
+          </h3>
           <p className="mt-3 max-w-2xl text-ink-soft">O que vem em cada plano e quanto custa o que é contratado à parte.</p>
           <div className="mt-8">
             <PlanComparisonTable frequency={frequency} />
@@ -155,7 +158,7 @@ function PricingCard({ plan, frequency }: { plan: Plan; frequency: Frequency }) 
 
       <PlanPrice plan={plan} frequency={frequency} />
 
-      <ButtonLink href="/contato" variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
+      <ButtonLink href={site.contact.whatsapp.href} variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
         {plan.price ? "Solicitar demonstração" : "Falar com um especialista"}
       </ButtonLink>
 

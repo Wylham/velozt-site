@@ -40,7 +40,7 @@ export function AppShell({ active, title, subtitle, children }: { active?: Scree
             <span className="grid size-7 place-items-center rounded-full bg-brand-600 text-[11px] font-semibold text-white">M</span>
           </div>
         </header>
-        <main className="min-h-0 flex-1 p-4">{children}</main>
+        <div className="min-h-0 flex-1 p-4">{children}</div>
       </div>
     </div>
   );

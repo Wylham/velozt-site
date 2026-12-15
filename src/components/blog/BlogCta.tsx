@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { site } from "@/config/site";
 
 export function BlogCta() {
   return (
@@ -11,7 +12,7 @@ export function BlogCta() {
         <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-white/85">
           Conte como funciona a rotina do seu Food Service e nossa equipe mostra como a Velozt pode se encaixar nela.
         </p>
-        <ButtonLink href="/contato" variant="light" arrow className="mt-8">
+        <ButtonLink href={site.contact.whatsapp.href} variant="light" arrow className="mt-8">
           Solicitar demonstração
         </ButtonLink>
       </Container>

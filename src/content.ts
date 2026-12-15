@@ -93,6 +93,6 @@ export const faqs = [
   },
   {
     q: "Como recebo uma proposta?",
-    a: "Clique em Solicitar demonstração e preencha o formulário. Nossa equipe entra em contato para conhecer a sua operação e enviar a proposta.",
+    a: "Clique em Solicitar demonstração e fale com a nossa equipe pelo WhatsApp. Conhecemos a sua operação e enviamos a proposta.",
   },
 ];

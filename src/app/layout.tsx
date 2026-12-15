@@ -3,16 +3,16 @@ import { Instrument_Sans, Sora } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 
 // Sora fica só nos títulos do blog.
-const blog = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+const blog = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap", preload: false });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const hero = localFont({
-  // SemiBold nos títulos (presença sem pesar); Medium fica para usos mais leves.
-  src: [
-    { path: "../font/LeniaSans-Medium.ttf", weight: "500" },
-    { path: "../font/LeniaSans-SemiBold.ttf", weight: "600" },
-  ],
+  src: "../font/LeniaSans-SemiBold.ttf",
+  weight: "600",
+  preload: false,
   variable: "--font-lenia",
   display: "swap",
 });
@@ -49,8 +49,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${blog.variable} ${body.variable} ${hero.variable}`}>
-      <body>{children}</body>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${blog.variable} ${body.variable} ${hero.variable}`}>
+      <body>
+        <Header />
+        <main id="conteudo">{children}</main>
+        <Footer year={new Date().getFullYear()} />
+      </body>
     </html>
   );
 }

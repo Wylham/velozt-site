@@ -12,13 +12,15 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
  */
 export function AnimatedPrice({ value, from, duration = 650, className = "" }: { value: number; from?: number; duration?: number; className?: string }) {
   const [shown, setShown] = React.useState(from ?? value);
+  const ref = React.useRef<HTMLSpanElement>(null);
   // Valor exato do último quadro: se o usuário alternar no meio, a contagem continua dali.
   const current = React.useRef(from ?? value);
 
   React.useEffect(() => {
     const start = current.current;
     if (start === value) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect || rect.bottom <= 0 || rect.top >= window.innerHeight || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       current.current = value;
       setShown(value);
       return;
@@ -39,7 +41,7 @@ export function AnimatedPrice({ value, from, duration = 650, className = "" }: {
   }, [value, duration]);
 
   return (
-    <span className={`tabular-nums ${className}`}>
+    <span ref={ref} className={`tabular-nums ${className}`}>
       <span aria-hidden>{brlShort(shown)}</span>
       <span className="sr-only">{brlShort(value)}</span>
     </span>

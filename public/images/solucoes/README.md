@@ -1,10 +1,11 @@
 # Fotos das páginas de soluções
 
-Adicione aqui as fotos finais, com estes nomes:
+As páginas usam os JPGs originais. O Next.js gera as versões responsivas diretamente a partir deles.
 
-- `salao-e-comandas.webp`
-- `pedidos-e-producao.webp`
-- `caixa-e-pagamentos.webp`
-- `gestao-e-relatorios.webp`
+- `salao-e-comandas.jpg`
+- `pedidos-e-producao.jpg`
+- `caixa-e-pagamentos.jpg`
+- `gestao-e-relatorios.jpg`
+- `chef-faq.jpg` na seção de dúvidas da página inicial
 
-Cada página já informa o caminho do seu arquivo enquanto a foto não estiver disponível. Ao importar as imagens, o componente pode ser atualizado para exibi-las diretamente nesse mesmo espaço visual.
+Ao trocar uma foto de solução, mantenha a proporção 3:2 para preservar os rótulos nas bordas. A foto da seção de dúvidas usa um recorte central de 4:3.
