@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { Icon3D, type Icon3DName } from "@/components/ui/Icon3D";
 
 /*
  * Painel de vendas do sistema Velozt (o mesmo da tela de login). Os números fecham entre si:
- * a soma dos dias e dos setores dá o faturamento, e faturamento ÷ pedidos dá o ticket médio.
+ * a soma dos dias e dos setores dá o faturamento, e o ticket médio é o faturamento dividido por 400 pedidos.
  */
 
 const days = [
@@ -55,6 +56,27 @@ function Bar({ share, color }: { share: number; color: string }) {
   );
 }
 
+type KpiProps = { label: string; value: string; delta: string; icon: Icon3DName; delay: number; className?: string };
+
+/**
+ * Um número do painel. A partir de 1024px ganha um ícone 3D no canto direito da coluna, como no painel da AbacatePay:
+ * longe do número, para não disputar com ele. O ícone é enfeite do site (o sistema não o mostra) e entra por último, num "pop".
+ */
+function Kpi({ label, value, delta, icon, delay, className = "" }: KpiProps) {
+  return (
+    <div className={`flex items-center justify-between gap-6 ${className}`}>
+      <div className="flex flex-col gap-1 whitespace-nowrap">
+        <span className="text-[13px] text-ink-mute">{label}</span>
+        <span className="text-[26px] font-semibold leading-tight tabular-nums sm:text-[30px]">{value}</span>
+        <span className="text-[12px] font-medium text-ok">{delta}</span>
+      </div>
+      <div className="anim-pop hidden lg:block" style={{ "--d": `${delay}ms` } as CSSProperties}>
+        <Icon3D name={icon} size="kpi" align="center" />
+      </div>
+    </div>
+  );
+}
+
 function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`min-w-0 flex-col gap-3 rounded-2xl border border-line p-4 ${className}`}>
@@ -92,21 +114,10 @@ export function SalesPanel() {
           <span className="hidden whitespace-nowrap rounded-full border border-line px-3.5 py-1.5 text-ink-soft sm:inline">Personalizar</span>
         </div>
 
-        <div className="flex flex-wrap items-start gap-x-9 gap-y-4">
-          <div className="flex flex-col gap-1 whitespace-nowrap">
-            <span className="text-[13px] text-ink-mute">Faturamento</span>
-            <span className="text-[26px] font-semibold leading-tight tabular-nums sm:text-[30px]">R$ 24.400,00</span>
-            <span className="text-[12px] font-medium text-ok">+8% vs. 7 dias anteriores</span>
-          </div>
-          <div className="flex flex-col gap-1 whitespace-nowrap">
-            <span className="text-[13px] text-ink-mute">Ticket médio</span>
-            <span className="text-[26px] font-semibold leading-tight tabular-nums sm:text-[30px]">R$ 61,00</span>
-            <span className="text-[12px] font-medium text-ok">+3% vs. 7 dias anteriores</span>
-          </div>
-          <div className="hidden flex-col gap-1 whitespace-nowrap md:flex">
-            <span className="text-[13px] text-ink-mute">Pedidos</span>
-            <span className="text-[22px] font-semibold leading-tight tabular-nums">400</span>
-          </div>
+        {/* Uma coluna por número, separadas por um fio. O painel termina de subir aos 750ms; os ícones vêm logo depois. */}
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-0">
+          <Kpi label="Faturamento" value="R$ 24.400,00" delta="+8% vs. 7 dias anteriores" icon="financeiro" delay={800} className="sm:pr-8" />
+          <Kpi label="Ticket médio" value="R$ 61,00" delta="+3% vs. 7 dias anteriores" icon="nfce" delay={950} className="sm:border-l sm:border-line sm:pl-8" />
         </div>
 
         <Card title="Vendas por dia" className="flex">
