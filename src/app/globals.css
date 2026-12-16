@@ -210,19 +210,6 @@ p {
     }
 }
 
-/* Ecossistema (seção Plataforma): os módulos boiam devagar, como na tela de login do sistema. */
-@media (prefers-reduced-motion: no-preference) {
-    .eco-float {
-        animation: eco-float 6s ease-in-out infinite;
-    }
-}
-
-@keyframes eco-float {
-    50% {
-        translate: 0 -8px;
-    }
-}
-
 @media (prefers-reduced-motion: no-preference) {
     .chart-bar-enter {
         transform-origin: bottom;

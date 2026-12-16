@@ -19,7 +19,17 @@ const fourColumns = { lg: "lg:grid-cols-4", xl: "xl:grid-cols-4" } as const;
  * A partir de 640px o card é vertical, com o ícone acima do título. No celular vira uma linha, com o
  * ícone pequeno ao lado do texto (como a lista do checkout deles), para os passos não tomarem duas telas.
  */
-export function StepCards({ steps, wideFrom = "xl", className = "" }: { steps: Step[]; wideFrom?: keyof typeof fourColumns; className?: string }) {
+export function StepCards({
+  steps, wideFrom = "xl", hover = false, borderless = false, className = "",
+}: {
+  steps: Step[];
+  wideFrom?: keyof typeof fourColumns;
+  /** Dá o hover dos cards com link também aos cards sem link (faixa de passos da home). */
+  hover?: boolean;
+  /** Sem a borda fina: para fundos cinza, onde o card branco já se destaca sozinho. */
+  borderless?: boolean;
+  className?: string;
+}) {
   return (
     <ol className={`grid gap-3 sm:grid-cols-2 sm:gap-5 ${fourColumns[wideFrom]} ${className}`}>
       {steps.map(({ icon, title, text, href, current }, i) => {
@@ -37,20 +47,17 @@ export function StepCards({ steps, wideFrom = "xl", className = "" }: { steps: S
             </div>
           </>
         );
-        const card = `relative flex h-full items-start gap-4 rounded-[20px] bg-white p-5 ring-1 ring-inset sm:block sm:rounded-3xl sm:px-8 sm:py-9 ${
-          current ? "ring-brand-200" : "ring-line"
-        }`;
+        const ring = current ? "ring-1 ring-inset ring-brand-200" : borderless ? "" : "ring-1 ring-inset ring-line";
+        const card = `relative flex h-full items-start gap-4 rounded-[20px] bg-white p-5 sm:block sm:rounded-3xl sm:px-8 sm:py-9 ${ring}`;
+        const lift = `group ${card} transition-[translate,box-shadow] duration-500 ease-out hover:shadow-[0_16px_32px_-16px_rgb(17_24_39/0.25)] motion-safe:hover:-translate-y-2`;
         return (
           <li key={title}>
             {href ? (
-              <SiteLink
-                href={href}
-                className={`group ${card} transition-[translate,box-shadow] duration-500 ease-out hover:shadow-[0_16px_32px_-16px_rgb(17_24_39/0.25)] motion-safe:hover:-translate-y-2`}
-              >
+              <SiteLink href={href} className={lift}>
                 {body}
               </SiteLink>
             ) : (
-              <div className={card}>{body}</div>
+              <div className={hover ? lift : card}>{body}</div>
             )}
           </li>
         );
