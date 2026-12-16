@@ -1,8 +1,5 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { SiteLink } from "@/components/ui/SiteLink";
-import { Check, FileCheck2, Package, WalletCards } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { Solution, SolutionDetail } from "@/content/solutions";
 import { getSolution } from "@/content/solutions";
 import { ScreenPanel } from "@/components/mockups/DeviceFrames";
@@ -11,6 +8,8 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JourneyVisual } from "@/components/solutions/visuals";
+import { StepCards, type Step } from "@/components/ui/StepCards";
+import { FileCheck2, Package, WalletCards, type LucideIcon } from "lucide-react";
 import { site } from "@/config/site";
 
 function PhotoSlot({ solution }: { solution: Solution }) {
@@ -91,13 +90,13 @@ function Journey({ journey }: { journey: SolutionDetail["journey"] }) {
     <section aria-labelledby="jornada" className="border-t border-line py-24 lg:py-32">
       <Container>
         <SectionHeading id="jornada" title={<Emphasis {...journey} />}>{journey.text}</SectionHeading>
-        <ol className="mt-16 space-y-20 lg:mt-20 lg:space-y-28">
+        <ol className="mt-14 space-y-16 lg:mt-16 lg:space-y-20">
           {journey.steps.map(({ title, text, visual }, i) => (
             <li key={title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
               <div className={i % 2 ? "lg:order-2" : ""}>
                 <span className="text-[15px] font-medium text-brand-600">Etapa {i + 1} de {journey.steps.length}</span>
                 <h3 className="mt-3 font-hero text-2xl font-semibold leading-snug sm:text-[1.75rem]">{title}</h3>
-                <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-ink-soft">{text}</p>
+                <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-soft">{text}</p>
               </div>
               <div className={i % 2 ? "lg:order-1" : ""}><JourneyVisual visual={visual} /></div>
             </li>
@@ -108,125 +107,35 @@ function Journey({ journey }: { journey: SolutionDetail["journey"] }) {
   );
 }
 
-function Scenarios({ scenarios }: { scenarios: SolutionDetail["scenarios"] }) {
-  return (
-    <section aria-labelledby="situacoes" className="bg-mist py-24 lg:py-32">
-      <Container>
-        <SectionHeading id="situacoes" title={<Emphasis {...scenarios} />}>{scenarios.text}</SectionHeading>
-        <div className="mt-14 rounded-2xl border border-line bg-white px-6 sm:px-10">
-          <div className="hidden grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 border-b border-line py-4 text-[13px] font-medium text-ink-mute md:grid">
-            <span>A situação</span>
-            <span>Na Velozt</span>
-          </div>
-          <ul className="divide-y divide-line">
-            {scenarios.items.map(({ situation, answer }) => (
-              <li key={situation} className="grid gap-2 py-7 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
-                <p className="text-[17px] font-medium leading-snug">{situation}</p>
-                <p className="leading-relaxed text-ink-soft">{answer}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-    </section>
-  );
-}
+const extras: { label: string; icon: LucideIcon }[] = [
+  { label: "Estoque", icon: Package },
+  { label: "Financeiro", icon: WalletCards },
+  { label: "Fiscal", icon: FileCheck2 },
+];
 
-function Roles({ roles }: { roles: SolutionDetail["roles"] }) {
-  return (
-    <section aria-labelledby="funcoes" className="py-24 lg:py-32">
-      <Container>
-        <SectionHeading id="funcoes" title={<Emphasis {...roles} />}>{roles.text}</SectionHeading>
-        <ul className="mt-14 grid gap-5 md:grid-cols-3">
-          {roles.items.map(({ role, icon: Icon, summary, points }) => (
-            <li key={role} className="flex flex-col rounded-2xl border border-line bg-white p-7">
-              <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
-                <Icon className="size-[22px]" strokeWidth={1.5} aria-hidden />
-              </span>
-              <h3 className="mt-6 text-xl font-medium">{role}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{summary}</p>
-              <ul className="mt-6 space-y-3 border-t border-line pt-6">
-                {points.map((p) => (
-                  <li key={p} className="flex gap-3 text-[15px] text-ink-soft">
-                    <Check className="mt-0.5 size-[18px] shrink-0 text-brand-600" strokeWidth={1.75} aria-hidden />{p}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
-
+/** As quatro soluções em sequência, com a desta página marcada; as outras levam à sua página. */
 function Flow({ flow, current }: { flow: SolutionDetail["flow"]; current: string }) {
-  const extras: { label: string; icon: LucideIcon }[] = [
-    { label: "Estoque", icon: Package },
-    { label: "Financeiro", icon: WalletCards },
-    { label: "Fiscal", icon: FileCheck2 },
-  ];
+  const steps = flow.steps.flatMap(({ slug, text }): Step[] => {
+    const solution = getSolution(slug);
+    if (!solution) return [];
+    const here = slug === current;
+    return [{ icon: solution.icon3d, title: solution.navLabel, text, current: here, href: here ? undefined : `/solucoes/${slug}` }];
+  });
   return (
-    <section aria-labelledby="fluxo" className="bg-ink py-24 text-white lg:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHeading id="fluxo" invert title={<Emphasis {...flow} />}>{flow.text}</SectionHeading>
-        <div>
-          <ol className="relative">
-            {flow.steps.map(({ slug, text }, i) => {
-              const step = getSolution(slug);
-              if (!step) return null;
-              const here = slug === current;
-              const StepIcon = step.icon;
-              const body = (
-                <>
-                  <span className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-xl ${here ? "bg-white text-ink" : "bg-white/10 text-white/80"}`}>
-                    <StepIcon className="size-5" strokeWidth={1.5} aria-hidden />
-                  </span>
-                  <span className="min-w-0 pt-0.5">
-                    <span className="flex flex-wrap items-center gap-x-2 font-medium">
-                      {step.navLabel}
-                      {here && <span className="text-[13px] font-normal text-aqua">Você está aqui</span>}
-                    </span>
-                    <span className="mt-1 block text-[15px] leading-relaxed text-white/70">{text}</span>
-                  </span>
-                </>
-              );
-              return (
-                <li key={slug} className="relative pb-3 last:pb-0">
-                  {/* Linha que liga as etapas, do centro de um ícone ao próximo. */}
-                  {i < flow.steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[38px] top-[38px] w-px bg-white/15" />}
-                  {here ? (
-                    <div className="flex gap-4 rounded-xl border border-white/30 bg-white/10 p-4">{body}</div>
-                  ) : (
-                    <SiteLink href={`/solucoes/${slug}`} className="flex gap-4 rounded-xl border border-transparent p-4 transition-colors duration-150 hover:border-white/15 hover:bg-white/5">{body}</SiteLink>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-[15px] text-white/70">
-            <span className="w-full">{flow.also}</span>
-            {extras.map(({ label, icon: Icon }) => (
-              <span key={label} className="flex items-center gap-2 font-medium text-white/85">
-                <Icon className="size-[18px] text-white/60" strokeWidth={1.5} aria-hidden />{label}
-              </span>
-            ))}
-          </div>
+    <section aria-labelledby="fluxo" className="border-t border-line py-24 lg:py-28">
+      <Container>
+        <SectionHeading id="fluxo" title={<Emphasis {...flow} />}>{flow.text}</SectionHeading>
+        <StepCards steps={steps} className="mt-14" />
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] text-ink-soft">
+          <span className="w-full sm:w-auto">{flow.also}:</span>
+          {extras.map(({ label, icon: Icon }) => (
+            <span key={label} className="flex items-center gap-2 font-medium text-ink">
+              <Icon className="size-[18px] text-brand-600" strokeWidth={1.5} aria-hidden />{label}
+            </span>
+          ))}
         </div>
       </Container>
     </section>
-  );
-}
-
-function DetailSections({ solution, detail }: { solution: Solution; detail: SolutionDetail }) {
-  return (
-    <>
-      <Overview overview={detail.overview} screen={solution.screen} />
-      <Journey journey={detail.journey} />
-      <Scenarios scenarios={detail.scenarios} />
-      <Roles roles={detail.roles} />
-      <Flow flow={detail.flow} current={solution.slug} />
-    </>
   );
 }
 
@@ -248,9 +157,11 @@ export function SolutionPage({ solution }: { solution: Solution }) {
         </Container>
       </section>
 
-      <DetailSections solution={solution} detail={solution.detail} />
+      <Overview overview={solution.detail.overview} screen={solution.screen} />
+      <Journey journey={solution.detail.journey} />
+      <Flow flow={solution.detail.flow} current={solution.slug} />
 
-      <section id="faq" className="py-24 lg:py-32">
+      <section id="faq" className="border-t border-line py-24 lg:py-32">
         <Container className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><h2 className="font-hero text-3xl font-semibold">Dúvidas sobre {solution.navLabel.toLowerCase()}?</h2></div><div className="divide-y divide-line border-y border-line">{solution.faqs.map(({ q, a }) => <details key={q} className="group py-5"><summary className="cursor-pointer list-none pr-8 font-display text-[17px] font-medium marker:content-none">{q}<span className="float-right text-ink-mute transition-transform duration-200 group-open:rotate-45">+</span></summary><p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">{a}</p></details>)}</div></Container>
       </section>
 

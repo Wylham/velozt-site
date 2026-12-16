@@ -1,22 +1,15 @@
 import type { CSSProperties } from "react";
-import { Check, Send } from "lucide-react";
+import Image from "next/image";
 import { BusinessName } from "./BusinessName";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SalesPanel } from "@/components/mockups/SalesPanel";
-import { SectorChip } from "@/components/mockups/mock-ui";
-import { tabsOf, tabTotal, tableTotal, tabs } from "@/lib/demo-data";
-import { brl } from "@/lib/format";
 import { site } from "@/config/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
-  const mesa9 = tabs.find((t) => t.table === 9)!;
-  const comanda = tabsOf(4)[1];
-
   return (
-    <section id="inicio" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-12">
+    <section id="inicio" className="relative overflow-hidden pt-10 sm:pt-14 lg:pt-12">
       <Container className="hero-content relative">
         <div className="hero-copy max-w-[46rem]">
           <h1 className="hero-title font-hero text-[2.35rem] font-semibold leading-[1.05] sm:text-[2.75rem] lg:text-[3.6rem]">
@@ -33,36 +26,23 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-product relative isolate mx-auto mt-14 w-full max-w-[1280px] pb-10 pt-3 sm:mt-16 lg:mt-20 lg:pt-5">
-          {/* Painel real do sistema numa moldura em tom da marca, como a vitrine do produto. */}
-          <div className="anim-rise relative rounded-[28px] border border-brand-100 bg-brand-50 p-2 shadow-lift sm:p-3" style={delay(250)}>
-            <SalesPanel />
-          </div>
-
-          <div className="anim-rise absolute -right-4 -top-20 hidden w-[232px] rounded-2xl border border-line bg-white p-4 shadow-lift lg:block" style={delay(400)}>
-            <div className="flex items-center gap-2 text-[13px] font-medium">
-              <span className="grid size-6 place-items-center rounded-full bg-mist text-ink-soft"><Send className="size-3.5" strokeWidth={1.75} /></span>
-              Pedido enviado
-            </div>
-            <div className="mt-1 text-[12px] text-ink-mute">Mesa 4 · Comanda 2</div>
-            <div className="mt-3 flex gap-1.5">
-              <SectorChip sector="Chapa" /><SectorChip sector="Bar" />
-            </div>
-            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3 text-[12px]">
-              <span className="text-ink-mute">{comanda.lines.reduce((s, l) => s + l.qty, 0)} itens</span>
-              <span className="font-medium tabular-nums text-ink">{brl(tabTotal(comanda))}</span>
-            </div>
-          </div>
-
-          <div className="anim-rise absolute -bottom-10 -left-6 hidden w-[240px] rounded-2xl border border-line bg-white p-4 shadow-lift lg:block" style={delay(460)}>
-            <div className="flex items-center justify-between text-[13px] font-medium">
-              Mesa 9
-              <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">Pré-conta</span>
-            </div>
-            <div className="mt-1 text-[12px] text-ink-mute">{mesa9.lines.reduce((s, l) => s + l.qty, 0)} itens · conferência</div>
-            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3">
-              <span className="flex items-center gap-1.5 text-[12px] text-ink-mute"><Check className="size-3.5 text-ok" strokeWidth={1.75} />Dividir em 3</span>
-              <span className="text-[16px] font-medium tabular-nums">{brl(tableTotal(9))}</span>
+        {/* Painel real do sistema numa moldura aberta embaixo: a seção termina e corta o painel, como na vitrine da AbacatePay. */}
+        <div className="hero-product mx-auto mt-14 w-full max-w-[1280px] sm:mt-16 lg:mt-20">
+          <div
+            className="anim-rise rounded-t-[20px] bg-ink/[0.04] p-1.5 pb-0 sm:rounded-t-[32px] sm:p-3 sm:pb-0"
+            style={delay(250)}
+          >
+            <div className="overflow-hidden rounded-t-[14px] bg-white shadow-[0_0_0_1px_rgb(17_24_39/0.05)] sm:rounded-t-[22px]">
+              <Image
+                src="/images/dashboard-velozt.png"
+                alt="Dashboard da Velozt com faturamento, ticket médio, vendas por horário e evolução do mês"
+                width={1920}
+                height={1044}
+                priority
+                quality={92}
+                sizes="(min-width: 1280px) 1280px, 100vw"
+                className="block h-auto w-full"
+              />
             </div>
           </div>
         </div>

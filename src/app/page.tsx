@@ -3,7 +3,7 @@ import { Audience } from "@/components/sections/Audience";
 import { Devices } from "@/components/sections/Devices";
 import { Differentials } from "@/components/sections/Differentials";
 import { Faq } from "@/components/sections/Faq";
-import { Features } from "@/components/sections/Features";
+// Features (Tudo para a rotina do salão) está desligada por ora: excesso de telas na home. Para voltar, reimporte e recoloque abaixo de <Platform />.
 import { ClosingBanner } from "@/components/sections/ClosingBanner";
 import { Hero } from "@/components/sections/Hero";
 import { Platform } from "@/components/sections/Platform";
@@ -45,7 +45,6 @@ export default function Home() {
       <ContentScroll />
       <Hero />
       <Platform />
-      <Features />
       <Devices />
       <Audience />
       <Differentials />
