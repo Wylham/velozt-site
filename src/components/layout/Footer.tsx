@@ -8,7 +8,7 @@ import { Logo } from "@/components/ui/Logo";
 
 const socialIcons: Record<string, LucideIcon> = { Instagram, LinkedIn: Linkedin, YouTube: Youtube };
 
-const heading = "font-display text-[14px] font-semibold text-aqua";
+const heading = "font-display text-[14px] font-medium text-aqua";
 
 const focus =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-4 focus-visible:ring-offset-brand-900";
@@ -16,9 +16,8 @@ const focus =
 export function Footer({ year }: { year: number }) {
   const { email, whatsapp } = site.contact;
   return (
-    // Rodapé escuro com o topo arredondado, encaixado sobre o fim da seção anterior.
-    <footer className="relative -mt-8 rounded-t-[32px] bg-brand-900 text-white lg:-mt-12 lg:rounded-t-[48px]">
-      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 pb-14 pt-16 md:grid-cols-4 lg:grid-cols-[1.35fr_1fr_1.15fr_0.85fr_1.1fr] lg:gap-x-8 lg:pt-20">
+    <footer className="border-t border-white/10 bg-brand-900 text-white">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-10 md:grid-cols-4 lg:grid-cols-[1.35fr_1fr_1.15fr_0.85fr_1.1fr] lg:gap-x-8 lg:pt-12">
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <SiteLink href="/" aria-label="Voltar ao início" className={`inline-block ${focus}`}>
             <Logo variant="white" height={20} />
@@ -80,7 +79,7 @@ export function Footer({ year }: { year: number }) {
               </a>
             </li>
             <li>
-              <a href={`mailto:${email}`} className="text-white transition-colors duration-150 hover:text-white/75">
+              <a href={`mailto:${email}`} className="wrap-anywhere text-white transition-colors duration-150 hover:text-white/75">
                 {email}
               </a>
             </li>
