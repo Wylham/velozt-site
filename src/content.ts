@@ -3,14 +3,13 @@ import type { ScreenKey } from "@/components/vitrine/sizes";
 import { plan } from "@/content/pricing";
 import { brlShort } from "@/lib/format";
 
-export type Feature = {
+type Feature = {
   id: string;
   label: string;
   icon: LucideIcon;
   headline: string;
   highlights: string[];
-  screen: ScreenKey;
-};
+} & ({ screen: ScreenKey; preview?: never } | { preview: "cardapio"; screen?: never });
 
 export const features: Feature[] = [
   {
@@ -19,9 +18,9 @@ export const features: Feature[] = [
     highlights: ["Abertura da mesa pelo número", "Uma conta por mesa, com responsável e pessoas", "Transferência de mesa e de itens", "Acompanhamento do status das mesas", "Pré-conta para conferência"],
   },
   {
-    id: "cardapio", label: "Cardápio e produtos", icon: UtensilsCrossed, screen: "cardapio",
-    headline: "Tenha seus produtos organizados e facilite o gerenciamento do cardápio",
-    highlights: ["Categorias e produtos", "Preços e variações", "Adicionais e modificadores", "Combos", "Organização por setores de produção"],
+    id: "cardapio", label: "Cardápio e produtos", icon: UtensilsCrossed, preview: "cardapio",
+    headline: "Apresente seus produtos em um cardápio online",
+    highlights: ["Produtos organizados por categoria", "Fotos e descrições dos pratos", "Preços e opções de porção", "Visualização no celular"],
   },
   {
     id: "pedidos", label: "Pedidos e produção", icon: ChefHat, screen: "pedidos",
@@ -40,13 +39,13 @@ export const features: Feature[] = [
   },
   {
     id: "fiscal", label: "Emissão fiscal", icon: FileText, screen: "fiscal",
-    headline: "Organize a emissão dos documentos fiscais da operação",
-    highlights: ["Emissão de NFC-e", "Consulta de documentos", "Cancelamento de documentos fiscais", "Organização das informações fiscais dos produtos"],
+    headline: "Acompanhe os cupons e o fluxo fiscal pelo PDV",
+    highlights: ["Opção NFC-e ao finalizar a venda", "Consulta de cupons em Vendas", "Autorização e cancelamento de NFC-e planejados", "Cadastro fiscal de produtos"],
   },
   {
-    id: "relatorios", label: "Relatórios e acompanhamento", icon: BarChart3, screen: "relatorios",
-    headline: "Tenha informações importantes para acompanhar o desempenho do seu estabelecimento",
-    highlights: ["Vendas por período", "Vendas por produto", "Vendas por operador", "Formas de pagamento", "Relatórios de cancelamentos e descontos", "Acompanhamento das movimentações de caixa"],
+    id: "relatorios", label: "Relatórios e acompanhamento", icon: BarChart3, screen: "relatorio-pdv",
+    headline: "Acompanhe as vendas e confira o caixa direto no PDV",
+    highlights: ["Vendas dos últimos 7 dias operacionais", "Vendas por forma de pagamento", "Vendas por operador", "Conferência do dinheiro em caixa", "Sangrias e suprimentos"],
   },
 ];
 
@@ -77,7 +76,7 @@ export const faqs = [
   },
   {
     q: "A Velozt faz emissão fiscal?",
-    a: "Sim. A Velozt emite NFC-e e NF-e e também atende o MEI. O emissor fiscal é contratado à parte, com valor conforme o volume de notas do mês.",
+    a: "O PDV tem o fluxo de NFC-e e a opção MEI para gerar cupom sem valor fiscal. A autorização da NFC-e e a emissão de NF-e estão planejadas. O emissor fiscal é contratado à parte, com valor conforme o volume de notas do mês.",
   },
   {
     q: "Já uso outro sistema. Como fica a troca?",

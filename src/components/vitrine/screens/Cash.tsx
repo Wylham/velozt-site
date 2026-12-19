@@ -9,17 +9,15 @@ import { Button } from "@/components/vitrine/ui/button";
 import { ChartContainer, type ChartConfig } from "@/components/vitrine/ui/chart";
 import { Field, FieldLabel } from "@/components/vitrine/ui/field";
 import { Input } from "@/components/vitrine/ui/input";
-import { cashDays, cashDrawer, cashMethods, cashOperators } from "../lib/data";
+import { cashDays, cashDrawer, cashExpectedCents, cashMethods, cashOperators, OPERATOR, operatorMethods } from "../lib/data";
 import { formatBrl } from "../lib/format";
 import { PdvShell, StaticDialog } from "../parts";
+import { Card, Row } from "./cash-parts";
 
-/*
- * Cópia do Relatório do PDV (veloztPdv, components/pdv/cash-report-screen.tsx e components/sales-chart.tsx) na
- * conferência cega (RN-CXA-003): sem as vendas em dinheiro, o troco e o esperado. Por cima, o Fechar caixa
- * (cash-session.tsx) pedindo o dinheiro contado, antes de mostrar a diferença.
- */
+/* Relatório do PDV (cash-report-screen.tsx). Controle de caixa mostra a conferência cega com o diálogo de fechamento. */
 
 const salesChart = { cents: { label: "Vendas", color: "var(--primary)" } } satisfies ChartConfig;
+const salesTotal = cashMethods.reduce((total, method) => total + method.cents, 0);
 const wholeReais = (cents: number) => Math.floor(cents / 100).toLocaleString("pt-BR");
 const signed = (cents: number, sign: "+" | "−") => `${cents === 0 ? "" : `${sign} `}${formatBrl(cents)}`;
 
@@ -67,37 +65,8 @@ function SalesChart() {
   );
 }
 
-function Card({ title, aside, brand, className, children }: { title: string; aside?: string; brand?: boolean; className?: string; children: ReactNode }) {
-  return (
-    <section
-      className={cn(
-        "flex flex-col gap-2 rounded-xl p-4",
-        brand ? "bg-vz-gradient-text text-white shadow-sm [&_.text-muted-foreground]:text-white/90 [&_ul]:divide-white/20" : "border bg-card",
-        className,
-      )}
-    >
-      <header className="flex items-baseline justify-between gap-3">
-        <h2 className="text-sm font-medium">{title}</h2>
-        {aside ? <span className="text-xs text-muted-foreground tabular-nums">{aside}</span> : null}
-      </header>
-      {children}
-    </section>
-  );
-}
-
-function Row({ label, detail, value, muted }: { label: string; detail?: string; value: string; muted?: boolean }) {
-  return (
-    <li className="flex items-center justify-between gap-3 py-2.5">
-      <div className="min-w-0">
-        <p className="truncate text-sm">{label}</p>
-        {detail ? <p className="truncate text-xs text-muted-foreground">{detail}</p> : null}
-      </div>
-      <span className={cn("shrink-0 text-sm font-semibold tabular-nums", muted && "font-normal text-muted-foreground")}>{value}</span>
-    </li>
-  );
-}
-
-export function CaixaScreen() {
+function CashReport({ blind = false, children }: { blind?: boolean; children?: ReactNode }) {
+  const visibleMethods = blind ? cashMethods.filter((method) => method.label !== "Dinheiro") : cashMethods;
   return (
     <PdvShell screen="report" rail>
       <div className="min-h-0 flex-1 overflow-hidden">
@@ -120,40 +89,54 @@ export function CaixaScreen() {
             </Card>
             <Card title="Conferência" brand>
               <ul className="divide-y">
+                {!blind ? <Row label="Esperado agora" value={formatBrl(cashExpectedCents)} /> : null}
                 <Row label="Contado" value="—" muted />
               </ul>
             </Card>
-            <Card title="Vendas por forma">
+            <Card title="Vendas por forma" aside={blind ? undefined : formatBrl(salesTotal)}>
               <ul className="divide-y">
-                {cashMethods
-                  .filter((method) => method.label !== "Dinheiro")
-                  .map((method) => (
-                    <Row key={method.label} label={method.label} value={formatBrl(method.cents)} />
-                  ))}
+                {visibleMethods.map((method) => (
+                  <Row key={method.label} label={method.label} value={formatBrl(method.cents)} />
+                ))}
               </ul>
             </Card>
             <div className="grid content-start gap-4">
-              <Card title="Dinheiro do caixa">
+              <Card title="Dinheiro do caixa" aside={blind ? undefined : `Esperado ${formatBrl(cashExpectedCents)}`}>
                 <ul className="divide-y">
-                  <Row label="Fundo de troco" detail={`Marina Costa · ${cashDrawer.openedAt}`} value={formatBrl(cashDrawer.floatCents)} />
+                  <Row label="Fundo de troco" detail={`${OPERATOR.name} · ${cashDrawer.openedAt}`} value={formatBrl(cashDrawer.floatCents)} />
+                  {!blind ? <Row label="Vendas em dinheiro" value={signed(cashDrawer.cashSalesCents, "+")} /> : null}
                   <Row label="Suprimentos" detail="Nenhum lançamento" value={signed(cashDrawer.depositsCents, "+")} />
                   <Row label="Sangrias" detail="1 lançamento" value={signed(cashDrawer.withdrawalsCents, "−")} />
+                  {!blind ? <Row label="Troco" value={signed(cashDrawer.changeCents, "−")} /> : null}
                 </ul>
               </Card>
               <Card title="Sangrias e suprimentos">
                 <ul className="divide-y">
-                  <Row label="Sangria · Depósito no cofre" detail="14:20 · Marina Costa · autorizada por Ana Souza" value={signed(cashDrawer.withdrawalsCents, "−")} />
+                  <Row label="Sangria · Depósito no cofre" detail={`14:20 · ${OPERATOR.name} · autorizada por Ana Souza`} value={signed(cashDrawer.withdrawalsCents, "−")} />
                 </ul>
               </Card>
             </div>
-            <Card title="Por operador">
+            <Card title="Por operador" aside={blind ? undefined : "Vendas"}>
               <ul className="divide-y">
                 {cashOperators.map((operator) => (
                   <li key={operator.name} className="grid gap-1.5 py-2.5">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm">{operator.name}</p>
-                      <p className="truncate text-xs text-muted-foreground">{operator.role}</p>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm">{operator.name}</p>
+                        <p className="truncate text-xs text-muted-foreground">{operator.role}</p>
+                      </div>
+                      {!blind ? <span className="shrink-0 text-sm font-semibold tabular-nums">{formatBrl(operator.cents)}</span> : null}
                     </div>
+                    {!blind ? (
+                      <dl className="grid gap-0.5 text-xs text-muted-foreground">
+                        {operatorMethods[operator.name]?.map((method) => (
+                          <div key={method.label} className="flex justify-between gap-3">
+                            <dt>{method.label}</dt>
+                            <dd className="tabular-nums">{formatBrl(method.cents)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -161,6 +144,18 @@ export function CaixaScreen() {
           </div>
         </div>
       </div>
+      {children}
+    </PdvShell>
+  );
+}
+
+export function PdvReportScreen() {
+  return <CashReport />;
+}
+
+export function CaixaScreen() {
+  return (
+    <CashReport blind>
       <StaticDialog title="Fechar caixa" className="max-w-md">
         <div className="grid gap-4">
           <Field>
@@ -177,6 +172,6 @@ export function CaixaScreen() {
           </Button>
         </div>
       </StaticDialog>
-    </PdvShell>
+    </CashReport>
   );
 }

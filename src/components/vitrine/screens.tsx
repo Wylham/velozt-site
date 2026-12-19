@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
-import { CardapioScreen, FiscalScreen } from "./screens/Backoffice";
-import { CaixaScreen } from "./screens/Cash";
+import { CaixaScreen, PdvReportScreen } from "./screens/Cash";
 import { DashboardScreen } from "./screens/Dashboard";
 import { MesasScreen, NotebookScreen, PagamentosScreen, PedidosScreen, TabletScreen, TelefoneScreen } from "./screens/Pdv";
+import { VendasScreen } from "./screens/Sales";
 import type { ScreenKey } from "./sizes";
 
 /** As telas da vitrine por chave; o Scaled carrega este arquivo só quando a tela vai aparecer. */
 const screens: Record<ScreenKey, ReactNode> = {
   dashboard: <DashboardScreen />,
   relatorios: <DashboardScreen />,
+  "relatorio-pdv": <PdvReportScreen />,
   mesas: <MesasScreen />,
   pedidos: <PedidosScreen />,
   pagamentos: <PagamentosScreen />,
   caixa: <CaixaScreen />,
-  cardapio: <CardapioScreen />,
-  fiscal: <FiscalScreen />,
+  // A tela Vendas do PDV reúne o tipo de documento e os cupons da venda.
+  fiscal: <VendasScreen />,
   notebook: <NotebookScreen />,
   tablet: <TabletScreen />,
   telefone: <TelefoneScreen />,

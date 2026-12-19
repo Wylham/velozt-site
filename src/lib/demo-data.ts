@@ -16,6 +16,7 @@ export type Product = {
   extras?: string[];
 };
 
+export const ESTABLISHMENT = { name: "Cantina Bella", code: "240799" };
 export const categories = ["Entradas", "Pratos", "Chapa", "Bebidas", "Sobremesas"] as const;
 
 export const products: Product[] = [

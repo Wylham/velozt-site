@@ -4,6 +4,7 @@ import type { Solution, SolutionDetail } from "@/content/solutions";
 import { getSolution } from "@/content/solutions";
 import { ScreenPanel } from "@/components/mockups/DeviceFrames";
 import type { ScreenKey } from "@/components/vitrine/sizes";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -91,7 +92,7 @@ function Journey({ journey }: { journey: SolutionDetail["journey"] }) {
         <SectionHeading id="jornada" title={<Emphasis {...journey} />}>{journey.text}</SectionHeading>
         <ol className="mt-14 space-y-16 lg:mt-16 lg:space-y-20">
           {journey.steps.map(({ title, text, visual }, i) => (
-            <li key={title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
+            <li key={title} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-20">
               <div className={i % 2 ? "lg:order-2" : ""}>
                 <span className="text-[15px] font-medium text-brand-600">Etapa {i + 1} de {journey.steps.length}</span>
                 <h3 className="mt-3 font-hero text-2xl font-semibold leading-snug sm:text-[1.75rem]">{title}</h3>
@@ -160,8 +161,18 @@ export function SolutionPage({ solution }: { solution: Solution }) {
       <Journey journey={solution.detail.journey} />
       <Flow flow={solution.detail.flow} current={solution.slug} />
 
-      <section id="faq" className="border-t border-line py-24 lg:py-32">
-        <Container className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><h2 className="font-hero text-3xl font-semibold">Dúvidas sobre {solution.navLabel.toLowerCase()}?</h2></div><div className="divide-y divide-line border-y border-line">{solution.faqs.map(({ q, a }) => <details key={q} className="group py-5"><summary className="cursor-pointer list-none pr-8 font-display text-[17px] font-medium marker:content-none">{q}<span className="float-right text-ink-mute transition-transform duration-200 group-open:rotate-45">+</span></summary><p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">{a}</p></details>)}</div></Container>
+      <section id="faq" aria-labelledby="faq-titulo" className="border-t border-line py-24 lg:py-32">
+        <Container className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+          <h2 id="faq-titulo" className="font-hero text-3xl font-semibold">Dúvidas sobre {solution.navLabel.toLowerCase()}?</h2>
+          <Accordion defaultValue={[solution.faqs[0].q]} className="border-y border-line">
+            {solution.faqs.map(({ q, a }) => (
+              <AccordionItem key={q} value={q}>
+                <AccordionTrigger>{q}</AccordionTrigger>
+                <AccordionContent>{a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Container>
       </section>
 
       <section className="bg-gradient-to-b from-white via-brand-50 to-brand-100 pb-28 pt-20 lg:pb-36 lg:pt-24"><Container className="text-center"><p className="text-[15px] font-medium text-ink-mute">Conheça a Velozt na prática</p><h2 className="mx-auto mt-3 max-w-2xl font-hero text-3xl font-semibold text-ink sm:text-4xl">Veja como essa solução pode se encaixar <em className="not-italic text-brand-600">na rotina do seu restaurante</em></h2><ButtonLink href={site.contact.whatsapp.href} arrow className="mt-8">Solicitar demonstração</ButtonLink></Container></section>

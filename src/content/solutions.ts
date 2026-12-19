@@ -68,7 +68,7 @@ export const solutions: Solution[] = [
           },
           {
             title: "Mudanças sem refazer o pedido",
-            text: "Rafael encontra amigos na mesa 7 e leva um dos chopes. O item muda de mesa em poucos toques, com registro de quem fez a troca.",
+            text: "Rafael encontra amigos na mesa 7 e leva o chope dele. O garçom marca o item, digita a mesa, e o chope chega lá dizendo de onde veio.",
             visual: "transferencia",
           },
           {
@@ -150,7 +150,7 @@ export const solutions: Solution[] = [
           },
           {
             title: "Mudanças ficam registradas",
-            text: "Rafael desiste de um chope. O cancelamento pode exigir o gerente e fica registrado com quem pediu e quem autorizou.",
+            text: "Rafael desiste de um dos chopes. O cancelamento pede o motivo, pode exigir o PIN do gerente, e o bar recebe o ticket de cancelado.",
             visual: "cancelamento",
           },
         ],
@@ -213,21 +213,21 @@ export const solutions: Solution[] = [
       journey: {
         title: "Uma conta, da pré-conta ao fechamento do turno",
         emphasis: "ao fechamento do turno",
-        text: "A mesa 9: três amigos, uma conta de R$ 206,00 e três formas de pagamento.",
+        text: "A mesa 9: três amigos, uma conta de R$ 226,60 com a taxa de serviço e três formas de pagamento.",
         steps: [
           {
             title: "A divisão que a mesa pedir",
-            text: "O grupo confere a pré-conta e o caixa divide o total em três partes iguais.",
+            text: "O grupo confere a pré-conta e o caixa divide o total em três. Cada parte já vem preenchida: é só tocar na forma de pagamento.",
             visual: "divisao",
           },
           {
             title: "Cada parte com a sua forma de pagamento",
-            text: "PIX, dinheiro e crédito. No dinheiro, o troco aparece na hora, e a tela mostra quanto falta.",
+            text: "PIX, dinheiro e crédito. No dinheiro, o troco aparece na hora. Com a conta quitada, o caixa pode finalizar a venda pela opção NFC-e.",
             visual: "pagamento-fracionado",
           },
           {
             title: "Tudo cai no caixa do turno",
-            text: "Recebimentos, sangrias e suprimentos entram no turno. No fechamento, o operador conta o dinheiro antes de ver o esperado.",
+            text: "Recebimentos, sangrias e suprimentos entram no turno. No fechamento, o operador informa o dinheiro contado e só depois vê o esperado.",
             visual: "fechamento-turno",
           },
         ],
@@ -260,7 +260,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Consigo emitir nota fiscal?",
-        a: "Sim. A Velozt emite NFC-e e NF-e e também atende o MEI. O emissor fiscal é contratado à parte, conforme o volume de notas do mês.",
+        a: "Com a conta quitada, um terminal habilitado mostra a opção NFC-e. Hoje o cupom registra a NFC-e como pendente. Você pode consultá-lo em Vendas, na opção Cupons. A autorização da NFC-e e a emissão de NF-e estão planejadas. O emissor fiscal é contratado à parte, conforme o volume de notas do mês.",
       },
     ],
   },
@@ -281,10 +281,10 @@ export const solutions: Solution[] = [
         emphasis: "sem montar planilha",
         text: "Escolha o período e leia o resultado do que a operação registrou ao longo do dia.",
         points: [
-          { title: "Vendas por período", text: "Hoje, sete dias ou o mês, para ver a tendência." },
+          { title: "Vendas por período", text: "Hoje, o mês, os últimos 30 dias ou o período que você escolher." },
           { title: "Formas de pagamento", text: "Quanto entrou em PIX, cartão e dinheiro." },
-          { title: "Produtos e operadores", text: "O que mais vende e quanto cada operador vendeu." },
-          { title: "Cancelamentos e descontos", text: "As exceções do dia, com valor e autorização." },
+          { title: "Mais vendidos", text: "Os produtos que puxam o faturamento, em unidades e em valor." },
+          { title: "Cancelamentos e descontos", text: "Quanto saiu em descontos e quantos itens foram cancelados." },
         ],
       },
       journey: {
@@ -294,17 +294,17 @@ export const solutions: Solution[] = [
         steps: [
           {
             title: "O dia inteiro em um painel",
-            text: "Vendas, pessoas atendidas, ticket médio e o que está em aberto, com a semana ao lado para comparar.",
+            text: "Faturamento, vendas, pessoas atendidas, descontos e cancelamentos do dia, comparados ao dia anterior.",
             visual: "painel-do-dia",
           },
           {
             title: "O que vendeu e quem vendeu",
-            text: "As vendas por produto mostram o que puxa o faturamento; as vendas por operador, o turno de cada pessoa.",
+            text: "Os mais vendidos mostram o que puxa o faturamento; o relatório do caixa, quanto cada operador recebeu, forma por forma.",
             visual: "produtos-e-operadores",
           },
           {
             title: "Exceções com nome e horário",
-            text: "Cada cancelamento e desconto aparece com horário, valor, quem fez e quem autorizou.",
+            text: "Um estorno ou uma sangria ficam com horário, valor, motivo, quem fez e quem autorizou.",
             visual: "excecoes",
           },
         ],

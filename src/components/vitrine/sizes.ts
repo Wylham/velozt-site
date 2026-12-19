@@ -5,7 +5,7 @@ export type ScreenKey =
   | "pedidos"
   | "caixa"
   | "relatorios"
-  | "cardapio"
+  | "relatorio-pdv"
   | "pagamentos"
   | "fiscal"
   | "notebook"
@@ -18,7 +18,7 @@ export const SCREEN_SIZES: Record<ScreenKey, readonly [number, number]> = {
   pedidos: [1280, 800],
   caixa: [1280, 800],
   relatorios: [1280, 1180],
-  cardapio: [1280, 800],
+  "relatorio-pdv": [1280, 900],
   pagamentos: [1280, 800],
   fiscal: [1280, 800],
   // Telas dos aparelhos: o vão de cada moldura em public/dispositivos (MacBook 1449 × 946, iPad deitado 966 × 722,

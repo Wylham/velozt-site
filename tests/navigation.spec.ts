@@ -65,7 +65,7 @@ test("uma falha de rede na ilustração preserva a página e permite recuperar a
   await panel.scrollIntoViewIfNeeded();
   await failed;
   await page.getByRole("tab", { name: "Cardápio e produtos" }).click();
-  await expect(panel.getByRole("heading")).toContainText("produtos");
+  await expect(panel.getByRole("heading", { level: 3 })).toContainText("produtos");
   await context.setOffline(false);
   await page.getByRole("tab", { name: "Mesas", exact: true }).click();
   await expect(panel.getByText("Mesas abertas").first()).toBeVisible();

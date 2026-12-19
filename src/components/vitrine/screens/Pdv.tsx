@@ -46,7 +46,7 @@ import { PdvBottomNav, PdvHeader, PdvShell, PreBillIcon, ProductionIcon, StaticD
  * prop `layout`: a vitrine não depende da largura da janela de quem visita o site.
  */
 
-type Layout = "computer" | "tablet" | "phone";
+export type Layout = "computer" | "tablet" | "phone";
 const touch = (layout: Layout) => layout !== "computer";
 
 /* ---------- Salão ---------- */
@@ -123,7 +123,7 @@ function TabHeader({ layout }: { layout: Layout }) {
         </Button>
         <dl
           className={cn(
-            "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-4 text-sm font-medium tabular-nums [&_dt]:text-xs [&_dt]:font-normal [&_dt]:text-muted-foreground",
+            "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-4 text-sm font-medium tabular-nums @max-[22rem]:grid-cols-2 @max-[22rem]:gap-y-2 [&_dt]:text-xs [&_dt]:font-normal [&_dt]:text-muted-foreground",
             layout === "phone" && "gap-x-2",
           )}
         >
@@ -149,31 +149,46 @@ function TabHeader({ layout }: { layout: Layout }) {
   );
 }
 
-function ItemRow({ item, layout }: { item: TabItem; layout: Layout }) {
+/** Uma linha da conta (ItemList de tab-items.tsx): o transferido diz de onde veio; o cancelado fica riscado. */
+export function ItemRow({ item, layout }: { item: TabItem; layout: Layout }) {
+  const struck = item.cancelled && "text-muted-foreground line-through decoration-destructive";
   return (
     <li className="flex items-start gap-1 pr-1">
-      <div className="flex min-w-0 flex-1 items-start gap-3 px-3 py-2.5 text-sm">
-        <span className="w-6 shrink-0 font-semibold tabular-nums">{item.quantity}</span>
+      <div className="flex min-w-0 flex-1 items-start gap-3 px-3 py-2.5 text-sm @max-[22rem]:gap-1.5 @max-[22rem]:px-2">
+        <span className={cn("w-6 shrink-0 font-semibold tabular-nums @max-[22rem]:w-auto", struck)}>{item.quantity}</span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="line-clamp-2 font-medium break-words">{item.name}</span>
+          <span className={cn("line-clamp-2 font-medium break-words @max-[22rem]:line-clamp-none", struck, item.cancelled && "decoration-2")}>{item.name}</span>
           {item.details ? <span className="text-xs text-muted-foreground">{item.details}</span> : null}
           {item.note ? <span className="text-xs text-muted-foreground">{item.note}</span> : null}
+          {item.from ? (
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+              <ArrowRightLeftIcon className="size-3" />
+              Veio da mesa {item.from}
+            </span>
+          ) : null}
+          {item.cancelled ? (
+            <Badge variant="destructive" className="w-fit">
+              Cancelado
+            </Badge>
+          ) : null}
         </span>
-        <span className="shrink-0 tabular-nums">{formatBrl(item.totalCents)}</span>
+        <span className={cn("shrink-0 tabular-nums", struck)}>{formatBrl(item.totalCents)}</span>
       </div>
-      <span className={cn("flex shrink-0 gap-0.5 py-1.5", touch(layout) && "gap-2 py-0.5")}>
-        <Button type="button" variant="ghost" size="icon" className={cn(touch(layout) && "size-11")} tabIndex={-1}>
-          <ArrowRightLeftIcon />
-        </Button>
-        <Button type="button" variant="ghost" size="icon" className={cn(touch(layout) && "size-11")} tabIndex={-1}>
-          {item.sent ? <XIcon className="text-destructive" /> : <Trash2Icon />}
-        </Button>
-      </span>
+      {item.cancelled ? null : (
+        <span className={cn("flex shrink-0 gap-0.5 py-1.5", touch(layout) && "gap-2 py-0.5")}>
+          <Button type="button" variant="ghost" size="icon" className={cn("@max-[22rem]:size-6", touch(layout) && "size-11")} tabIndex={-1}>
+            <ArrowRightLeftIcon />
+          </Button>
+          <Button type="button" variant="ghost" size="icon" className={cn("@max-[22rem]:size-6", touch(layout) && "size-11")} tabIndex={-1}>
+            {item.sent ? <XIcon className="text-destructive" /> : <Trash2Icon />}
+          </Button>
+        </span>
+      )}
     </li>
   );
 }
 
-function ItemList({ layout, items }: { layout: Layout; items: TabItem[] }) {
+export function ItemList({ layout, items }: { layout: Layout; items: TabItem[] }) {
   const sent = items.filter((item) => item.sent);
   const drafts = items.filter((item) => !item.sent);
   return (
@@ -187,19 +202,21 @@ function ItemList({ layout, items }: { layout: Layout; items: TabItem[] }) {
           </Button>
         </div>
         <ul className="flex flex-col divide-y rounded-lg border bg-muted/40">
-          {sent.map((item) => (
-            <ItemRow key={item.name} item={item} layout={layout} />
+          {sent.map((item, i) => (
+            <ItemRow key={i} item={item} layout={layout} />
           ))}
         </ul>
       </section>
-      <section className="flex flex-col gap-1.5">
-        <h3 className="px-1 text-xs font-medium text-muted-foreground">A enviar</h3>
-        <ul className="flex flex-col divide-y rounded-lg border">
-          {drafts.map((item) => (
-            <ItemRow key={item.name} item={item} layout={layout} />
-          ))}
-        </ul>
-      </section>
+      {drafts.length > 0 ? (
+        <section className="flex flex-col gap-1.5">
+          <h3 className="px-1 text-xs font-medium text-muted-foreground">A enviar</h3>
+          <ul className="flex flex-col divide-y rounded-lg border">
+            {drafts.map((item, i) => (
+              <ItemRow key={i} item={item} layout={layout} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -214,7 +231,7 @@ function FooterAction({ icon, label }: { icon: ReactNode; label: string }) {
 }
 
 /** O painel da mesa (TabPanel): identificação, itens, o total e as ações. */
-function TabPanel({ layout, items = table4.items }: { layout: Layout; items?: TabItem[] }) {
+export function TabPanel({ layout, items = table4.items }: { layout: Layout; items?: TabItem[] }) {
   const drafts = items.filter((item) => !item.sent).length;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -231,13 +248,13 @@ function TabPanel({ layout, items = table4.items }: { layout: Layout; items?: Ta
           </div>
         </div>
         <div className="grid grid-cols-[auto_1fr] gap-2">
-          <Button type="button" size="lg" variant="outline" className="h-12 px-5" tabIndex={-1}>
+          <Button type="button" size="lg" variant={drafts > 0 ? "outline" : "default"} className="h-12 px-5" tabIndex={-1}>
             <PlusIcon data-icon="inline-start" />
             Lançar
           </Button>
-          <Button type="button" size="lg" className="h-12 min-w-0" tabIndex={-1}>
+          <Button type="button" size="lg" variant={drafts > 0 ? "default" : "outline"} className="h-12 min-w-0" disabled={drafts === 0} tabIndex={-1}>
             <span className="truncate">Enviar pedido</span>
-            <span className="relative shrink-0 rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs tabular-nums">{drafts}</span>
+            {drafts > 0 ? <span className="relative shrink-0 rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs tabular-nums">{drafts}</span> : null}
             <ProductionIcon className="size-5" />
           </Button>
         </div>
@@ -431,8 +448,8 @@ export function PagamentosScreen() {
           </header>
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-4">
             <ul className="flex flex-col divide-y">
-              {lines.map((line) => (
-                <li key={line.name} className="flex items-baseline gap-3 py-2 text-sm">
+              {lines.map((line, i) => (
+                <li key={i} className="flex items-baseline gap-3 py-2 text-sm">
                   <span className="shrink-0 text-muted-foreground tabular-nums">{line.quantity}x</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{line.name}</span>

@@ -230,21 +230,6 @@ p {
     }
 }
 
-/* Accordion: altura animada sem JS de medição. */
-.acc-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.28s var(--ease-out);
-}
-
-.acc-panel[data-open="true"] {
-    grid-template-rows: 1fr;
-}
-
-.acc-panel>div {
-    overflow: hidden;
-}
-
 /* Entrada das seções ao rolar, com a mesma subida de 12px da abertura. */
 @media (prefers-reduced-motion: no-preference) {
     [data-scroll-in-view] {
