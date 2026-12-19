@@ -1,7 +1,7 @@
 export const site = {
   name: "Velozt",
   operator: {
-    name: "68.688.002 Enairon Willams Lima da Silva",
+    name: "VELOZT TECNOLOGIA",
     cnpj: "68.688.002/0001-59",
     address: "Rua JH 4, nº 0, Quadra 15, Lote 29, Residencial Jardim Helena, Rio Verde, GO, CEP 75912-282",
   },
