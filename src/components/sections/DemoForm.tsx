@@ -3,6 +3,7 @@
 import { AlertCircle, Check, Loader2, MessageCircle } from "lucide-react";
 import { lazy, Suspense, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type CaptchaWidget from "@hcaptcha/react-hcaptcha";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { site } from "@/config/site";
 
 type State = "idle" | "sending" | "done" | "error" | "captcha";
@@ -186,10 +187,25 @@ export function DemoForm() {
         </p>
       )}
 
-      <button type="submit" disabled={state === "sending"} className={`${button} mt-1 w-full bg-brand-600 text-white shadow-xs hover:bg-brand-700`}>
-        {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
-        Solicitar demonstração
-      </button>
+      <div className="grid gap-3">
+        <p className="text-sm leading-relaxed text-ink-soft">
+          Usamos seus dados para responder ao pedido de demonstração. Consulte a{" "}
+          <SiteLink
+            href="/politica-de-privacidade"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Política de Privacidade (abre em nova aba)"
+            className="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700"
+          >
+            Política de Privacidade
+          </SiteLink>
+          .
+        </p>
+        <button type="submit" disabled={state === "sending"} className={`${button} w-full bg-brand-600 text-white shadow-xs hover:bg-brand-700`}>
+          {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
+          Solicitar demonstração
+        </button>
+      </div>
     </form>
   );
 }

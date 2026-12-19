@@ -1,5 +1,10 @@
 export const site = {
   name: "Velozt",
+  operator: {
+    name: "68.688.002 Enairon Willams Lima da Silva",
+    cnpj: "68.688.002/0001-59",
+    address: "Rua JH 4, nº 0, Quadra 15, Lote 29, Residencial Jardim Helena, Rio Verde, GO, CEP 75912-282",
+  },
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
   tagline: "Sua operação na velocidade certa.",
   title: "Velozt: PDV e gestão para food services",
