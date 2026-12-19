@@ -11,8 +11,9 @@ import { dashboardSample } from "../lib/dashboard-sample";
  */
 
 const TODAY = "2026-12-19";
-export const data = dashboardSample({ from: "2026-12-01", to: TODAY }, TODAY);
-export const { current, previous } = data;
+const month = { from: "2026-12-01", to: TODAY };
+export const data = dashboardSample(month, TODAY);
+export const homeData = dashboardSample(month, TODAY, "home");
 export const versus = "vs. período anterior";
 /** O mesmo dia no período "Hoje": R$ 1.947,20, o total do relatório do caixa. */
 export const today = dashboardSample({ from: TODAY, to: TODAY }, TODAY);

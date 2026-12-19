@@ -1,5 +1,5 @@
 // Cópia de veloztPdv/apps/web/src/lib/dashboard-sample.ts (a amostra do Dashboard do sistema), para a vitrine
-// do site mostrar os mesmos números. Só o rótulo das formas, que lá vem de @velozt/contracts, está aqui.
+// do site manter os mesmos números nas soluções e usar uma amostra própria na home.
 type PaymentMethodType = "CASH" | "PIX" | "CREDIT_CARD" | "DEBIT_CARD";
 const PAYMENT_METHOD_TYPE_LABELS: Record<PaymentMethodType, string> = {
   CASH: "Dinheiro",
@@ -57,12 +57,28 @@ const PAYMENT_SHARES: readonly [PaymentMethodType, number][] = [
 ];
 
 /** Cardápio da amostra: preço e quantas unidades saem, em média, por conta fechada. */
-const PRODUCTS: readonly { name: string; priceCents: number; perBill: number }[] = [
+type SampleProduct = { name: string; priceCents: number; perBill: number };
+const PRODUCTS: readonly SampleProduct[] = [
   { name: "Chopp 300 ml", priceCents: 1_290, perBill: 1.6 },
   { name: "Refrigerante lata", priceCents: 690, perBill: 0.9 },
   { name: "Batata frita", priceCents: 3_290, perBill: 0.45 },
   { name: "Picanha na chapa", priceCents: 8_990, perBill: 0.38 },
   { name: "Filé à parmegiana", priceCents: 6_490, perBill: 0.33 },
+];
+
+const HOME_HOUR_WEIGHTS = [4, 8, 10, 7, 3, 2, 1, 2, 7, 14, 13, 9, 3];
+const HOME_PAYMENT_SHARES: readonly [PaymentMethodType, number][] = [
+  ["CREDIT_CARD", 52],
+  ["PIX", 24],
+  ["DEBIT_CARD", 19],
+  ["CASH", 5],
+];
+const HOME_PRODUCTS: readonly SampleProduct[] = [
+  { name: "Chopp artesanal 300 ml", priceCents: 1_690, perBill: 1.2 },
+  { name: "Filé à parmegiana", priceCents: 8_990, perBill: 0.62 },
+  { name: "Risoto de cogumelos", priceCents: 7_890, perBill: 0.46 },
+  { name: "Picanha na brasa", priceCents: 12_990, perBill: 0.37 },
+  { name: "Tiramisù da casa", priceCents: 3_290, perBill: 0.35 },
 ];
 
 const DAY_MS = 86_400_000;
@@ -116,6 +132,24 @@ function dayNumbers(date: string, today: string): DayNumbers {
   };
 }
 
+/** A home apresenta um restaurante de alto movimento, com mais vendas e consumo no mês atual. */
+function homeDayNumbers(date: string, today: string): DayNumbers {
+  if (date > today) return { revenueCents: 0, bills: 0, guests: 0, discountsCents: 0, cancellations: 0 };
+  const currentMonth = date.slice(0, 7) === today.slice(0, 7);
+  const weekday = new Date(toMs(date)).getUTCDay();
+  const bills = Math.round(((currentMonth ? 148 : 131) + 22 * noise(`${date}b`)) * WEEKDAY_FACTOR[weekday]!);
+  const ticketCents = (currentMonth ? 22_500 : 21_400) + Math.round(3_800 * noise(`${date}t`));
+  const revenueCents = bills * ticketCents + Math.round(900 * noise(`${date}c`));
+
+  return {
+    revenueCents,
+    bills,
+    guests: Math.round(bills * (2.6 + 0.6 * noise(`${date}g`))),
+    discountsCents: Math.round(revenueCents * ((currentMonth ? 0.009 : 0.014) + 0.006 * noise(`${date}d`))),
+    cancellations: Math.round(bills * ((currentMonth ? 0.005 : 0.01) + 0.008 * noise(`${date}x`))),
+  };
+}
+
 /** Ticket médio: faturamento ÷ contas fechadas, por conta e não por cota (seção 14), em centavos inteiros. */
 const averageTicket = (revenueCents: number, bills: number) => (bills === 0 ? 0 : Math.round(revenueCents / bills));
 
@@ -136,21 +170,25 @@ function totalsOf(days: readonly DayNumbers[]): Totals {
 const hourLabel = (hour: number) => `${hour}h`;
 const dayMonth = (date: string) => date.slice(8, 10) + "/" + date.slice(5, 7);
 
-export function dashboardSample(period: Period, today: string): DashboardData {
+const systemSample = { numbersForDay: dayNumbers, hourWeights: HOUR_WEIGHTS, paymentShares: PAYMENT_SHARES, products: PRODUCTS };
+const homeSample = { numbersForDay: homeDayNumbers, hourWeights: HOME_HOUR_WEIGHTS, paymentShares: HOME_PAYMENT_SHARES, products: HOME_PRODUCTS };
+
+export function dashboardSample(period: Period, today: string, variant: "system" | "home" = "system"): DashboardData {
+  const { numbersForDay, hourWeights, paymentShares, products } = variant === "home" ? homeSample : systemSample;
   const dates = daysOf(period);
-  const days = dates.map((date) => dayNumbers(date, today));
+  const days = dates.map((date) => numbersForDay(date, today));
   const length = dates.length;
-  const previousDays = daysOf({ from: addDays(period.from, -length), to: addDays(period.from, -1) }).map((date) => dayNumbers(date, today));
+  const previousDays = daysOf({ from: addDays(period.from, -length), to: addDays(period.from, -1) }).map((date) => numbersForDay(date, today));
   const current = totalsOf(days);
 
-  const hourRevenue = split(current.revenueCents, HOUR_WEIGHTS);
+  const hourRevenue = split(current.revenueCents, hourWeights);
   const hours = hourRevenue.map((revenueCents, i) => ({ hour: FIRST_HOUR + i, label: hourLabel(FIRST_HOUR + i), revenueCents }));
 
   const byHour = length === 1;
   let evolution: EvolutionPoint[];
   if (byHour) {
     // Num dia só: o faturamento e o ticket médio acumulados até cada hora.
-    const hourBills = split(current.bills, HOUR_WEIGHTS);
+    const hourBills = split(current.bills, hourWeights);
     let revenue = 0;
     let bills = 0;
     evolution = hours.map((h, i) => {
@@ -170,12 +208,12 @@ export function dashboardSample(period: Period, today: string): DashboardData {
 
   const paymentParts = split(
     current.revenueCents,
-    PAYMENT_SHARES.map(([, share]) => share),
+    paymentShares.map(([, share]) => share),
   );
-  const payments = PAYMENT_SHARES.map(([type], i) => ({ label: PAYMENT_METHOD_TYPE_LABELS[type], cents: paymentParts[i]! }));
+  const payments = paymentShares.map(([type], i) => ({ label: PAYMENT_METHOD_TYPE_LABELS[type], cents: paymentParts[i]! }));
 
   const key = `${period.from}${period.to}`;
-  const topProducts = PRODUCTS.map((product) => {
+  const topProducts = products.map((product) => {
     const quantity = Math.round(current.bills * product.perBill * (0.9 + 0.2 * noise(key + product.name)));
     return { name: product.name, quantity, cents: quantity * product.priceCents };
   })

@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("o dashboard da home exibe o painel de Sua empresa", async ({ page }) => {
+  await page.goto("/");
+  const dashboard = page.locator("#inicio .vitrine");
+  await expect(dashboard.getByText("Sua empresa", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("Faturamento", { exact: true }).first()).toBeVisible();
+  await expect(dashboard.getByText("738.467", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("Pico às 20h", { exact: true })).toBeVisible();
+  await expect(dashboard.locator('[data-slot="sidebar"]')).toHaveCount(0);
+  await expect(dashboard.getByText("Cantina Bella", { exact: true })).toHaveCount(0);
+});
+
 test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ page }) => {
   const documents: string[] = [];
   page.on("request", (request) => {
