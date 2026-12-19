@@ -8,7 +8,7 @@ const audiences: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Utensils,
     title: "Restaurantes, bistrôs e self-service",
-    text: "Mesas, comandas, pedidos e pagamentos organizados do salão ao caixa",
+    text: "Mesas, pedidos e pagamentos organizados do salão ao caixa",
   },
   {
     icon: Beer,

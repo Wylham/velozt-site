@@ -3,23 +3,22 @@ import type { ReactNode } from "react";
 import { SectorChip } from "@/components/mockups/mock-ui";
 import {
   avgTicket, byMethod, byOperator, byProduct, cancellations, cancellationsTotal, cash, discounts, discountsTotal,
-  linesTotal, openTotal, product, revenue, sales, tableTotal, tabsOf, tabTotal, weekLabels, weekValues,
-  type Line, type Method, type Sector, type Tab,
+  linesTotal, openTotal, peopleServed, product, revenue, tabOf, tabTotal, weekLabels, weekValues,
+  type Line, type Method, type Sector,
 } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 
 /*
  * Ilustrações das etapas da jornada nas páginas de solução. São HTML de verdade, em
  * tamanho real, para continuarem legíveis no celular (as telas escaladas não ficam).
- * Todas partem dos dados demonstrativos da mesa 4: Carla e Rafael.
+ * Todas partem dos dados demonstrativos da mesa 4: Carla e Rafael, na mesma conta, como no PDV.
  */
 
-const [carla, rafael] = tabsOf(4) as [Tab, Tab];
+const mesa4 = tabOf(4);
 const CHOPP = "chopp";
 
-/** Comandas depois de um dos chopes do Rafael passar para a Carla. */
-const moved: Line = { id: CHOPP, qty: 1 };
-const carlaAfter: Line[] = [...carla.lines, moved];
+/** A conta da mesa 4 depois de um dos chopes ir para a mesa 7. */
+const mesa4After: Line[] = mesa4.lines.map((l) => (l.id === CHOPP ? { ...l, qty: l.qty - 1 } : l));
 
 function Stage({ children }: { children: ReactNode }) {
   return <div className="rounded-2xl bg-mist p-5 sm:p-8" aria-hidden>{children}</div>;
@@ -40,38 +39,32 @@ function ItemRow({ line, highlight = false }: { line: Line; highlight?: boolean 
   );
 }
 
-function TabCard({ tab, lines = tab.lines, highlight }: { tab: Tab; lines?: Line[]; highlight?: Line }) {
-  return (
-    <div className="flex flex-col rounded-xl border border-line bg-white p-4 text-[13px]">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="font-medium">{tab.label} · {tab.owner}</span>
-        <span className="text-[12px] text-ink-mute">há {tab.minutes} min</span>
-      </div>
-      <ul className="mt-2 flex-1 divide-y divide-line">
-        {lines.map((l) => <ItemRow key={`${l.id}-${l.qty}`} line={l} highlight={l === highlight} />)}
-      </ul>
-      <div className="mt-1 flex items-baseline justify-between border-t border-line pt-2.5">
-        <span className="text-[12px] text-ink-mute">Subtotal</span>
-        <span className="font-medium tabular-nums">{brl(linesTotal(lines))}</span>
-      </div>
-    </div>
-  );
-}
-
-function IndividualTabs() {
+/** Mesa 4 aberta pelo número: os pedidos dos dois na mesma conta. */
+function TableBill() {
+  const info = [
+    { label: "Responsável", value: mesa4.waiter },
+    { label: "Pessoas", value: String(mesa4.people) },
+    { label: "Ocupação", value: `${mesa4.minutes} min` },
+  ];
   return (
     <Stage>
-      <div className="mb-3 flex items-center justify-between text-[13px]">
-        <span className="font-medium">Mesa 4</span>
-        <span className="rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[12px] font-medium text-brand-700">2 comandas</span>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <TabCard tab={carla} />
-        <TabCard tab={rafael} />
+      <div className="rounded-xl border border-line bg-white p-4 text-[13px]">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[15px] font-medium">Mesa 4</span>
+          <span className="rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[12px] font-medium text-brand-700">Ocupada</span>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2 text-[12px] text-ink-mute">
+          {info.map((i) => (
+            <span key={i.label}>{i.label}<span className="block text-[13px] text-ink">{i.value}</span></span>
+          ))}
+        </div>
+        <ul className="mt-3 divide-y divide-line border-t border-line">
+          {mesa4.lines.map((l) => <ItemRow key={l.id} line={l} />)}
+        </ul>
       </div>
       <div className="mt-3 flex items-baseline justify-between rounded-xl border border-brand-200 bg-brand-50 px-4 py-3">
         <span className="text-[13px] text-brand-700">Total da mesa</span>
-        <span className="text-[18px] font-semibold tabular-nums text-brand-700">{brl(tableTotal(4))}</span>
+        <span className="text-[18px] font-semibold tabular-nums text-brand-700">{brl(tabTotal(mesa4))}</span>
       </div>
     </Stage>
   );
@@ -79,12 +72,12 @@ function IndividualTabs() {
 
 function Transfer() {
   const log = [
-    { time: "13:12", what: `Transferiu 1× ${product(CHOPP).name}`, detail: `${rafael.label} → ${carla.label} · Mesa 4` },
-    { time: "12:58", what: `Lançou 2× ${product(CHOPP).name}`, detail: `${rafael.label} · Mesa 4` },
+    { time: "13:12", what: `Transferiu 1× ${product(CHOPP).name}`, detail: "Mesa 4 → Mesa 7" },
+    { time: "12:58", what: `Lançou 2× ${product(CHOPP).name}`, detail: "Mesa 4" },
   ];
   const ends = [
-    { label: "De", tab: rafael, qty: "2× → 1×" },
-    { label: "Para", tab: carla, qty: "+ 1×" },
+    { label: "De", table: 4, qty: "2× → 1×" },
+    { label: "Para", table: 7, qty: "+ 1×" },
   ];
   return (
     <Stage>
@@ -95,12 +88,12 @@ function Transfer() {
         </div>
         <div className="mt-1 text-[15px]">1× {product(CHOPP).name}</div>
         <div className="mt-4 grid gap-1">
-          {ends.map(({ label, tab, qty }, i) => (
+          {ends.map(({ label, table, qty }, i) => (
             <div key={label}>
               {i > 0 && <ArrowDown className="mx-auto my-1 size-4 text-ink-mute" strokeWidth={1.75} />}
               <div className={`flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 ${i ? "border-brand-200 bg-brand-50 text-brand-700" : "border-line"}`}>
                 <span className="min-w-0 truncate">
-                  <span className={i ? "" : "text-ink-mute"}>{label}</span> · Mesa 4 · {tab.label} · {tab.owner}
+                  <span className={i ? "" : "text-ink-mute"}>{label}</span> · Mesa {table}
                 </span>
                 <span className="shrink-0 tabular-nums">{qty}</span>
               </div>
@@ -110,7 +103,7 @@ function Transfer() {
       </div>
       <div className="mt-3 rounded-xl border border-line bg-white p-4 text-[13px]">
         <div className="flex items-center gap-2 font-medium">
-          <History className="size-4 text-brand-600" strokeWidth={1.75} />Registro da comanda
+          <History className="size-4 text-brand-600" strokeWidth={1.75} />Registro da mesa
         </div>
         <ul className="mt-2 divide-y divide-line">
           {log.map((r) => (
@@ -128,18 +121,19 @@ function Transfer() {
   );
 }
 
-/* Pré-conta impressa, como papel térmico, já com o chope transferido. */
+/* Pré-conta impressa, como papel térmico, já sem o chope transferido. */
 function PreBill() {
+  const total = linesTotal(mesa4After);
   return (
     <Stage>
       <div className="mx-auto max-w-[300px] drop-shadow-[0_1px_1px_rgb(17_24_39/0.08)]">
         <div className="ticket-edge bg-white px-5 pb-8 pt-5 font-mono text-[12px] text-ink">
           <div className="text-center">
             <div className="text-[13px] font-medium tracking-wide">PRÉ-CONTA</div>
-            <div className="mt-1 text-ink-mute">Mesa 4 · {carla.label} · {carla.owner}</div>
+            <div className="mt-1 text-ink-mute">Mesa 4 · {mesa4.people} pessoas</div>
           </div>
           <ul className="mt-4 space-y-1.5 border-t border-dashed border-ink-mute/40 pt-3">
-            {carlaAfter.map((l) => (
+            {mesa4After.map((l) => (
               <li key={l.id} className="flex justify-between gap-3">
                 <span className="min-w-0 truncate">{l.qty} {product(l.id).name}</span>
                 <span className="tabular-nums">{(product(l.id).price * l.qty / 100).toFixed(2).replace(".", ",")}</span>
@@ -148,10 +142,14 @@ function PreBill() {
           </ul>
           <div className="mt-3 flex justify-between border-t border-dashed border-ink-mute/40 pt-3 text-[13px] font-medium">
             <span>TOTAL</span>
-            <span className="tabular-nums">{brl(linesTotal(carlaAfter))}</span>
+            <span className="tabular-nums">{brl(total)}</span>
+          </div>
+          <div className="mt-1 flex justify-between text-ink-mute">
+            <span>Por pessoa ({mesa4.people})</span>
+            <span className="tabular-nums">{brl(Math.round(total / mesa4.people))}</span>
           </div>
           <div className="mt-4 text-center text-[11px] leading-relaxed text-ink-mute">
-            Atendente: Diego<br />Conferência. Não é documento fiscal.
+            Atendente: {mesa4.waiter}<br />Conferência. Não é documento fiscal.
           </div>
         </div>
       </div>
@@ -163,7 +161,9 @@ function PreBill() {
 
 const BURGER = "hamburguer";
 const FRIES = "batata";
-const burgerLine = rafael.lines.find((l) => l.id === BURGER)!;
+/** O pedido do Rafael: o lote enviado à produção com o hambúrguer, a batata e os chopes. */
+const rafaelLines = mesa4.lines.filter((l) => [BURGER, FRIES, CHOPP].includes(l.id));
+const burgerLine = rafaelLines.find((l) => l.id === BURGER)!;
 
 /** Pedido montado no salão: adicionais, observação e variação escolhidos no item. */
 function ItemBuilder() {
@@ -220,7 +220,7 @@ function Ticket({ sector, lines, className = "" }: { sector: Sector; lines: Line
           <SectorChip sector={sector} />
           <span className="text-[11px] text-ink-mute">13:04</span>
         </div>
-        <div className="mt-3 text-[13px] font-medium">Mesa 4 · {rafael.label}</div>
+        <div className="mt-3 text-[13px] font-medium">Mesa 4</div>
         <div className="text-[11px] text-ink-mute">Garçom: Diego</div>
         <div className="mt-3 space-y-2 border-t border-dashed border-ink-mute/40 pt-3">
           {lines.map((l) => (
@@ -237,8 +237,8 @@ function Ticket({ sector, lines, className = "" }: { sector: Sector; lines: Line
 
 /** Um envio, dois tickets: cada setor recebe só os seus itens. */
 function SectorTickets() {
-  const bySector = (s: Sector) => rafael.lines.filter((l) => product(l.id).sector === s);
-  const count = rafael.lines.reduce((s, l) => s + l.qty, 0);
+  const bySector = (s: Sector) => rafaelLines.filter((l) => product(l.id).sector === s);
+  const count = rafaelLines.reduce((s, l) => s + l.qty, 0);
   return (
     <Stage>
       <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 text-[13px]">
@@ -246,7 +246,7 @@ function SectorTickets() {
           <Send className="size-4 shrink-0 text-brand-600" strokeWidth={1.75} />
           <span>
             <span className="block font-medium">Pedido enviado</span>
-            <span className="block text-[12px] text-ink-mute">Mesa 4 · {rafael.label}</span>
+            <span className="block text-[12px] text-ink-mute">Mesa 4 · Diego, garçom</span>
           </span>
         </span>
         <span className="shrink-0 text-ink-mute">{count} itens</span>
@@ -261,7 +261,7 @@ function SectorTickets() {
 
 /** Um chope cancelado depois de enviado, com autorização e registro. */
 function Cancellation() {
-  const kept: Line[] = rafael.lines.map((l) => (l.id === CHOPP ? { ...l, qty: l.qty - 1 } : l));
+  const kept: Line[] = mesa4After;
   const log = [
     { time: "13:21", what: `Cancelou 1× ${product(CHOPP).name}`, detail: "Diego, garçom · Autorizado pelo gerente" },
     { time: "13:04", what: "Enviou 4 itens para chapa e bar", detail: "Diego, garçom" },
@@ -270,7 +270,7 @@ function Cancellation() {
     <Stage>
       <div className="rounded-xl border border-line bg-white p-4 text-[13px]">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="font-medium">Mesa 4 · {rafael.label} · {rafael.owner}</span>
+          <span className="font-medium">Mesa 4</span>
         </div>
         <ul className="mt-2 divide-y divide-line">
           {kept.map((l) => <ItemRow key={l.id} line={{ id: l.id, qty: l.qty }} />)}
@@ -289,7 +289,7 @@ function Cancellation() {
       </div>
       <div className="mt-3 rounded-xl border border-line bg-white p-4 text-[13px]">
         <div className="flex items-center gap-2 font-medium">
-          <ShieldCheck className="size-4 text-brand-600" strokeWidth={1.75} />Registro da comanda
+          <ShieldCheck className="size-4 text-brand-600" strokeWidth={1.75} />Registro da mesa
         </div>
         <ul className="mt-2 divide-y divide-line">
           {log.map((r) => (
@@ -309,13 +309,13 @@ function Cancellation() {
 
 /* ---------- Caixa e pagamentos: a mesa 9 dividida em três ---------- */
 
-const mesa9 = tabsOf(9)[0];
+const mesa9 = tabOf(9);
 const billTotal = tabTotal(mesa9);
 const third = Math.floor(billTotal / 3);
 const billParts: { method: Method; value: number }[] = [
-  { method: "Crédito", value: third },
+  { method: "PIX", value: third },
   { method: "Dinheiro", value: third },
-  { method: "Débito", value: billTotal - third * 2 },
+  { method: "Crédito", value: billTotal - third * 2 },
 ];
 const CASH_GIVEN = 10000;
 
@@ -338,9 +338,9 @@ function SplitBill() {
       </div>
       <div className="mt-3 rounded-xl border border-line bg-white p-4 text-[13px]">
         <div className="grid grid-cols-2 gap-1 rounded-lg bg-mist p-1">
-          {["Por comanda", "Em partes iguais"].map((v, i) => (
-            <span key={v} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 ${i === 1 ? "bg-white font-medium shadow-soft" : "text-ink-mute"}`}>
-              {i === 1 && <Check className="size-3.5 text-brand-600" strokeWidth={2} />}{v}
+          {["Em partes iguais", "Valores livres"].map((v, i) => (
+            <span key={v} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 ${i === 0 ? "bg-white font-medium shadow-soft" : "text-ink-mute"}`}>
+              {i === 0 && <Check className="size-3.5 text-brand-600" strokeWidth={2} />}{v}
             </span>
           ))}
         </div>
@@ -402,7 +402,7 @@ function SplitPayment() {
   );
 }
 
-/** Fechamento do turno: o dinheiro esperado bate com o contado. */
+/** Fechamento do turno com contagem cega: primeiro o dinheiro contado, depois o esperado e a diferença. */
 function ShiftClose() {
   const rows = [
     { label: "Fundo de troco", value: cash.opening },
@@ -417,7 +417,12 @@ function ShiftClose() {
           <span className="font-medium">Fechamento do turno</span>
           <span className="text-[12px] text-ink-mute">Marina · 11:00 às 15:30</span>
         </div>
-        <ul className="mt-2 divide-y divide-line">
+        <div className="mt-3 flex items-baseline justify-between rounded-lg bg-brand-50 px-3 py-2.5 text-brand-700">
+          <span><span className="mr-1.5 tabular-nums">1</span>Dinheiro contado</span>
+          <span className="text-[16px] font-semibold tabular-nums">{brl(cash.expected)}</span>
+        </div>
+        <div className="mt-3 text-[12px] text-ink-mute"><span className="mr-1.5 tabular-nums">2</span>Esperado, mostrado depois da contagem</div>
+        <ul className="mt-1 divide-y divide-line">
           {rows.map((r) => (
             <li key={r.label} className="flex justify-between py-2">
               <span className="text-ink-soft">{r.label}</span>
@@ -425,13 +430,9 @@ function ShiftClose() {
             </li>
           ))}
         </ul>
-        <div className="mt-1 flex items-baseline justify-between rounded-lg bg-brand-50 px-3 py-2.5 text-brand-700">
-          <span>Saldo esperado em dinheiro</span>
-          <span className="text-[16px] font-semibold tabular-nums">{brl(cash.expected)}</span>
-        </div>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-1 grid grid-cols-2 gap-2">
           <div className="rounded-lg border border-line px-3 py-2">
-            <span className="block text-[12px] text-ink-mute">Valor contado</span>
+            <span className="block text-[12px] text-ink-mute">Esperado</span>
             <span className="tabular-nums">{brl(cash.expected)}</span>
           </div>
           <div className="rounded-lg border border-line px-3 py-2">
@@ -464,7 +465,7 @@ function ShiftClose() {
 function DayPanel() {
   const kpis = [
     { label: "Vendas de hoje", value: brl(revenue) },
-    { label: "Comandas fechadas", value: String(sales.length) },
+    { label: "Pessoas atendidas", value: String(peopleServed) },
     { label: "Ticket médio", value: brl(avgTicket) },
     { label: "Em aberto agora", value: brl(openTotal) },
   ];
@@ -579,7 +580,7 @@ const visuals = {
   divisao: <SplitBill />,
   "pagamento-fracionado": <SplitPayment />,
   "fechamento-turno": <ShiftClose />,
-  "comandas-individuais": <IndividualTabs />,
+  "conta-da-mesa": <TableBill />,
   transferencia: <Transfer />,
   "pre-conta": <PreBill />,
   "item-completo": <ItemBuilder />,

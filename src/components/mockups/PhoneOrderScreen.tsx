@@ -1,17 +1,17 @@
 import { Plus, Send } from "lucide-react";
-import { categories, products, tabsOf, tabTotal } from "@/lib/demo-data";
+import { categories, products, tabOf, tabTotal } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 import { SectorChip } from "./mock-ui";
 
-/** Tela de celular (360 × 740): lançamento de pedido na Mesa 4 · Comanda 2. */
+/** Tela de celular (360 × 740): o garçom lança na conta da Mesa 4. */
 export function PhoneOrderScreen() {
-  const tab = tabsOf(4)[1];
+  const tab = tabOf(4);
   const count = tab.lines.reduce((s, l) => s + l.qty, 0);
   return (
     <div className="flex h-full w-full flex-col bg-mist text-[13px] text-ink">
       <header className="shrink-0 bg-white px-4 pb-3 pt-9">
-        <div className="font-display text-[17px] font-semibold">Mesa 4 · Comanda 2</div>
-        <div className="text-[11.5px] text-ink-mute">Rafael · Marina (Caixa)</div>
+        <div className="font-display text-[17px] font-semibold">Mesa 4</div>
+        <div className="text-[11.5px] text-ink-mute">{tab.people} pessoas · {tab.waiter} (Garçom)</div>
       </header>
       <div className="flex shrink-0 gap-1.5 overflow-hidden px-4 py-3">
         {categories.slice(1, 5).map((c) => (

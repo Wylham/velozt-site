@@ -1,14 +1,14 @@
 import { Printer, Search, Send } from "lucide-react";
 import { AppShell } from "./AppShell";
 import { Btn, Row, SectorChip } from "./mock-ui";
-import { categories, product, products, tabsOf, tabTotal, type Sector } from "@/lib/demo-data";
+import { categories, product, products, tabOf, tabTotal, type Sector } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 
 export function OrderScreen() {
-  const tab = tabsOf(4)[1]; // Comanda 2 · Rafael
+  const tab = tabOf(4);
   const sectors = [...new Set(tab.lines.map((l) => product(l.id).sector))] as Sector[];
   return (
-    <AppShell active="pedidos" title="Lançamento de pedidos" subtitle="Mesa 4 · Comanda 2 · Rafael">
+    <AppShell active="pedidos" title="Lançamento de pedidos" subtitle={`Mesa 4 · ${tab.people} pessoas · ${tab.waiter}`}>
       <div className="flex h-full gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export function OrderScreen() {
           </div>
         </div>
         <aside className="flex w-[290px] shrink-0 flex-col rounded-xl border border-line bg-white p-4">
-          <div className="font-display text-[14px] font-semibold">Pedido atual</div>
+          <div className="font-display text-[14px] font-semibold">Mesa 4</div>
           <div className="mt-2 flex-1">
             {tab.lines.map((l) => (
               <Row
@@ -46,7 +46,7 @@ export function OrderScreen() {
             ))}
           </div>
           <div className="flex items-baseline justify-between border-t border-line pt-3">
-            <span className="text-[11px] text-ink-mute">Subtotal</span>
+            <span className="text-[11px] text-ink-mute">Total da mesa</span>
             <span className="font-display text-[19px] font-semibold tabular-nums">{brl(tabTotal(tab))}</span>
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[10.5px] text-ink-mute">

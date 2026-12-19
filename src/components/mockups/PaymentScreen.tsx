@@ -8,9 +8,9 @@ export function PaymentScreen() {
   const total = tabTotal(tab);
   const part = Math.floor(total / 3);
   const parts = [
-    { who: "Pessoa 1", method: "Crédito", value: part },
-    { who: "Pessoa 2", method: "Dinheiro", value: part },
-    { who: "Pessoa 3", method: "Débito", value: total - part * 2 },
+    { who: "Parte 1", method: "PIX", value: part },
+    { who: "Parte 2", method: "Dinheiro", value: part },
+    { who: "Parte 3", method: "Crédito", value: total - part * 2 },
   ];
   const received = 10000;
   return (
@@ -30,18 +30,18 @@ export function PaymentScreen() {
           </div>
         </Card>
         <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <Card title="Divisão em 3 pagamentos" aside="Pagamento fracionado" className="flex-1">
+          <Card title="Divisão em 3 partes iguais" aside="Partes iguais ou valores livres" className="flex-1">
             {parts.map((p) => (
               <Row key={p.who} left={p.who} sub={p.method} right={brl(p.value)} />
             ))}
           </Card>
-          <Card title="Pagamento em dinheiro · Pessoa 2">
+          <Card title="Pagamento em dinheiro · Parte 2">
             <Row left="Valor recebido" right={brl(received)} />
             <Row left="Valor da parte" right={brl(part)} />
             <Row left={<span className="font-semibold">Troco</span>} right={<span className="font-semibold text-brand-700">{brl(received - part)}</span>} />
           </Card>
           <div className="flex gap-2">
-            <Btn className="flex-1">Aplicar desconto (autorização)</Btn>
+            <Btn className="flex-1">Desconto na conta</Btn>
             <Btn primary className="flex-1">Concluir pagamento</Btn>
           </div>
         </div>

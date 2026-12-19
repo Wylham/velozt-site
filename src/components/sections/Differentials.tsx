@@ -2,7 +2,7 @@ import { ArrowDownLeft, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectorChip } from "@/components/mockups/mock-ui";
-import { cancellations, product, sales, tableTotal, tabsOf, type Line, type Method, type Sector } from "@/lib/demo-data";
+import { cancellations, product, sales, tableTotal, tabOf, type Line, type Method, type Sector } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 
 /* Ticket de produção, como sai na impressora de cada setor. */
@@ -14,7 +14,7 @@ function ProductionTicket({ sector, lines, minutes, className = "" }: { sector: 
           <SectorChip sector={sector} />
           <span className="text-[11px] text-ink-mute">há {minutes} min</span>
         </div>
-        <div className="mt-3 text-[13px] font-medium">Mesa 4 · Comanda 2</div>
+        <div className="mt-3 text-[13px] font-medium">Mesa 4</div>
         <div className="mt-3 space-y-2 border-t border-dashed border-ink-mute/40 pt-3">
           {lines.map((l) => (
             <div key={l.id}>
@@ -31,7 +31,7 @@ function ProductionTicket({ sector, lines, minutes, className = "" }: { sector: 
 }
 
 function TicketsVisual() {
-  const lines = tabsOf(4).find((t) => t.label === "Comanda 2")!.lines;
+  const lines = tabOf(4).lines.filter((l) => product(l.id).sector !== "Cozinha");
   const bySector = (s: Sector) => lines.filter((l) => product(l.id).sector === s);
   return (
     <div className="flex items-start justify-center gap-4 rounded-xl bg-mist px-6 pb-8 pt-6" aria-hidden>
@@ -46,8 +46,8 @@ function SplitVisual() {
   const total = tableTotal(9);
   const part = Math.round(total / 3);
   const parts: { method: Method; value: number; paid: boolean }[] = [
+    { method: "PIX", value: part, paid: true },
     { method: "Crédito", value: part, paid: true },
-    { method: "Débito", value: part, paid: true },
     { method: "Dinheiro", value: total - part * 2, paid: false },
   ];
   const paid = parts.filter((p) => p.paid).reduce((s, p) => s + p.value, 0);
@@ -176,8 +176,8 @@ const featured = [
     visual: <TicketsVisual />,
   },
   {
-    title: "Comandas e pagamentos flexíveis",
-    text: "Divida contas, fracione pagamentos e gerencie várias comandas por mesa",
+    title: "Contas e pagamentos flexíveis",
+    text: "Divida a conta em partes iguais ou em valores livres e receba em PIX, cartão, dinheiro ou cortesia",
     visual: <SplitVisual />,
   },
   {

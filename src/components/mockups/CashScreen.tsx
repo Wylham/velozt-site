@@ -1,13 +1,13 @@
-import { ArrowDownToLine, ArrowUpFromLine, Lock } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, EyeOff, Lock } from "lucide-react";
 import { AppShell } from "./AppShell";
 import { Btn, Card, Row } from "./mock-ui";
-import { byMethod, cash, revenue } from "@/lib/demo-data";
+import { cash } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 
+/** Fechamento com contagem cega: o operador informa o dinheiro contado antes de ver o esperado. */
 export function CashScreen() {
   const stats = [
     { label: "Fundo de troco", value: cash.opening },
-    { label: "Vendas em dinheiro", value: cash.cashSales },
     { label: "Suprimentos", value: cash.supplies },
     { label: "Sangrias", value: -cash.withdrawals },
   ];
@@ -19,38 +19,24 @@ export function CashScreen() {
           <Btn><ArrowDownToLine className="size-3.5" />Suprimento</Btn>
           <Btn primary><Lock className="size-3.5" />Fechar turno</Btn>
         </div>
-        <div className="grid min-h-0 flex-1 grid-cols-[1fr_1.1fr] gap-3">
-          <div className="flex flex-col gap-3">
-            <Card title="Dinheiro em caixa" className="flex-1">
-              {stats.map((s) => (
-                <Row key={s.label} left={s.label} right={<span className={s.value < 0 ? "text-ink-soft" : ""}>{brl(s.value)}</span>} />
-              ))}
-              <div className="mt-2 flex items-baseline justify-between rounded-lg bg-brand-50 px-3 py-2.5">
-                <span className="text-[11.5px] text-brand-700">Saldo esperado</span>
-                <span className="font-display text-[19px] font-semibold tabular-nums text-brand-700">{brl(cash.expected)}</span>
-              </div>
-              <div className="mt-2 flex items-center justify-between rounded-lg border border-dashed border-line px-3 py-2 text-[11.5px] text-ink-mute">
-                Valor conferido <span className="tabular-nums">R$ 0,00</span>
-              </div>
-            </Card>
-          </div>
-          <div className="flex flex-col gap-3">
-            <Card title="Recebimentos do turno" aside={brl(revenue)}>
-              {byMethod.map((m) => (
-                <div key={m.name} className="py-1.5">
-                  <div className="flex justify-between text-[12px]"><span>{m.name}</span><span className="tabular-nums">{brl(m.total)}</span></div>
-                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-brand-600" style={{ width: `${(m.total / revenue) * 100}%` }} />
-                  </div>
-                </div>
-              ))}
-            </Card>
-            <Card title="Histórico de movimentações" className="flex-1">
-              {cash.movements.map((m) => (
-                <Row key={m.time} left={m.type} sub={`${m.time} · ${m.detail} · ${m.operator}`} right={<span className={m.value < 0 ? "text-ink-soft" : ""}>{brl(m.value)}</span>} />
-              ))}
-            </Card>
-          </div>
+        <div className="grid min-h-0 flex-1 grid-cols-[1fr_1.1fr] items-start gap-3">
+          <Card title="Contagem do caixa" aside="Contagem cega">
+            {stats.map((s) => (
+              <Row key={s.label} left={s.label} right={<span className={s.value < 0 ? "text-ink-soft" : ""}>{brl(s.value)}</span>} />
+            ))}
+            <div className="mt-3 rounded-lg border border-brand-500 px-3 py-2.5 ring-2 ring-brand-500/15">
+              <span className="block text-[11px] text-ink-mute">Dinheiro contado</span>
+              <span className="font-display text-[19px] font-semibold tabular-nums">R$ 0,00</span>
+            </div>
+            <div className="mt-2 flex items-center gap-2 rounded-lg border border-dashed border-line px-3 py-2.5 text-[11.5px] text-ink-mute">
+              <EyeOff className="size-3.5 shrink-0" />O esperado e a diferença aparecem depois da contagem
+            </div>
+          </Card>
+          <Card title="Histórico de movimentações">
+            {cash.movements.map((m) => (
+              <Row key={m.time} left={m.type} sub={`${m.time} · ${m.detail} · ${m.operator}`} right={<span className={m.value < 0 ? "text-ink-soft" : ""}>{brl(m.value)}</span>} />
+            ))}
+          </Card>
         </div>
       </div>
     </AppShell>

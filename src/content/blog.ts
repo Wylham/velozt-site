@@ -33,7 +33,7 @@ const posts: BlogPost[] = [
     slug: "como-organizar-o-salao-nos-horarios-de-pico",
     title: "Como organizar o salão nos horários de pico",
     excerpt:
-      "Mesas, comandas e transferências em um só lugar ajudam a equipe a manter o ritmo quando o movimento aumenta.",
+      "Mesas, contas e transferências em um só lugar ajudam a equipe a manter o ritmo quando o movimento aumenta.",
     category: "Operação",
     date: "2026-11-18",
     author: "Equipe Velozt",
@@ -42,19 +42,19 @@ const posts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "Nos horários de maior movimento, o que mais atrapalha o atendimento raramente é a falta de gente. Em geral, é a falta de informação: qual mesa está livre, o que já foi pedido e quem está esperando a conta.",
+          "Nos horários de maior movimento, o que mais atrapalha o atendimento raramente é a falta de gente. Em geral, é a falta de informação: quais mesas estão abertas, o que já foi pedido e quem está esperando a conta.",
         ],
       },
       {
         heading: "Deixe o status das mesas visível para todos",
         paragraphs: [
-          "Quando garçons e gestores olham para o mesmo mapa de mesas, a equipe decide mais rápido quem atende quem. Mesas livres, ocupadas e em pré-conta ficam claras logo de início, sem precisar perguntar no salão.",
+          "Quando garçons e gestores olham para o mesmo salão, a equipe decide mais rápido quem atende quem. Mesas ocupadas e em pré-conta ficam claras logo de início, com o responsável e o tempo de cada uma, sem precisar perguntar no salão.",
         ],
       },
       {
-        heading: "Use comandas individuais quando o grupo for grande",
+        heading: "Deixe a divisão para a hora de pagar",
         paragraphs: [
-          "Separar o consumo por pessoa desde o início reduz a conversa na hora de fechar a conta. Se alguém mudar de lugar ou o grupo se dividir, a transferência de itens e comandas evita refazer o pedido.",
+          "Com uma conta por mesa, o garçom lança tudo no mesmo lugar e não perde tempo separando o consumo durante o pico. Na hora de pagar, a conta se divide em partes iguais ou no valor de cada um. Se alguém mudar de mesa, a transferência leva o item ou a mesa inteira, sem refazer o pedido.",
         ],
       },
     ],
@@ -63,7 +63,7 @@ const posts: BlogPost[] = [
     slug: "divisao-de-conta-sem-confusao",
     title: "Divisão de conta sem confusão: como fechar mesas com vários pagamentos",
     excerpt:
-      "Pré-conta, pagamento fracionado e troco calculado: o passo a passo para fechar a conta sem fila no caixa.",
+      "Pré-conta, partes iguais ou valores livres e troco calculado: o passo a passo para fechar a conta sem fila no caixa.",
     category: "Operação",
     date: "2026-11-12",
     author: "Equipe Velozt",
@@ -84,7 +84,7 @@ const posts: BlogPost[] = [
       {
         heading: "Registre cada pagamento separadamente",
         paragraphs: [
-          "Com o pagamento fracionado, cada parte é recebida na forma escolhida: dinheiro, débito ou crédito. Em pagamentos em dinheiro, o troco é calculado na própria tela, o que evita erro de conta no balcão.",
+          "Divida a conta em partes iguais ou receba valores livres até quitar. Cada parte é recebida na forma escolhida: PIX, crédito, débito ou dinheiro. Em pagamentos em dinheiro, o troco é calculado na própria tela, o que evita erro de conta no balcão.",
         ],
       },
     ],
@@ -106,9 +106,9 @@ const posts: BlogPost[] = [
         ],
       },
       {
-        heading: "Compare o saldo esperado com o valor conferido",
+        heading: "Conte o dinheiro antes de ver o esperado",
         paragraphs: [
-          "O saldo esperado considera o fundo de troco, as vendas em dinheiro, os suprimentos e as sangrias. Quando o valor contado no caixa é diferente, o histórico de movimentações ajuda a encontrar a origem da diferença.",
+          "Na contagem cega, o operador informa o dinheiro contado sem saber quanto o sistema espera. Só depois aparecem o saldo esperado (fundo de troco, vendas em dinheiro, suprimentos e sangrias) e a diferença. Assim a contagem é honesta, e o histórico de movimentações ajuda a encontrar a origem de qualquer diferença.",
         ],
       },
       {

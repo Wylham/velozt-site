@@ -46,7 +46,7 @@ function Marker({ n, className = "", style }: { n: number; className?: string; s
 
 /** Posição (% da largura e da altura) de cada marcador sobre a tela; a ordem segue a dos pontos. */
 const markerSpots: Partial<Record<ScreenKey, [number, number][]>> = {
-  mesas: [[30.6, 12.8], [31.9, 41.6], [73.6, 29.1], [73.6, 87]],
+  mesas: [[24.5, 12.8], [28.6, 28], [70.9, 36], [70.9, 87]],
   pedidos: [[47.8, 21.8], [19.4, 37.6], [69.6, 23.5], [69.6, 84.6]],
   pagamentos: [[24.5, 11.7], [70, 11.7], [42.2, 85.8], [42.2, 94.7]],
   // O 3 fica no vão entre "Vendas por produto" e "Vendas por operador", que ele cobre.

@@ -12,8 +12,8 @@ test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ pa
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await page.locator("#menu-solucoes").getByRole("link", { name: /Salão e comandas/ }).click();
-  await expect(page).toHaveURL("/solucoes/salao-e-comandas");
+  await page.locator("#menu-solucoes").getByRole("link", { name: /Salão e mesas/ }).click();
+  await expect(page).toHaveURL("/solucoes/salao-e-mesas");
   await expect(page.locator("#como-funciona")).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
@@ -45,7 +45,7 @@ test("as ilustrações só carregam ao se aproximar da seção de dispositivos",
 
 test("a foto da solução preserva os rótulos nas bordas em uma tela de 1024px", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto("/solucoes/salao-e-comandas");
+  await page.goto("/solucoes/salao-e-mesas");
   const photo = page.getByRole("img", { name: "Equipe atendendo mesas em restaurante" });
   await photo.evaluate((img: HTMLImageElement) => img.decode());
   const { ratio, src } = await photo.evaluate((img: HTMLImageElement) => ({
@@ -69,8 +69,13 @@ test("uma falha de rede na ilustração preserva a página e permite recuperar a
   await page.getByRole("tab", { name: "Cardápio e produtos" }).click();
   await expect(panel.getByRole("heading")).toContainText("produtos");
   await context.setOffline(false);
-  await page.getByRole("tab", { name: "Mesas e comandas" }).click();
-  await expect(panel.getByText("Mapa de mesas", { exact: true })).toBeVisible();
+  await page.getByRole("tab", { name: "Mesas", exact: true }).click();
+  await expect(panel.getByText("Salão", { exact: true })).toBeVisible();
+});
+
+test("o endereço antigo de Salão e comandas leva a Salão e mesas", async ({ page }) => {
+  await page.goto("/solucoes/salao-e-comandas");
+  await expect(page).toHaveURL("/solucoes/salao-e-mesas");
 });
 
 test("em conexão lenta a página atual permanece disponível até a próxima abrir", async ({ page }) => {

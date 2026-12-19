@@ -1,8 +1,8 @@
 "use client";
 
 import { AppShell } from "./AppShell";
-import { BarChart, Card, Row, SectorChip } from "./mock-ui";
-import { avgTicket, byMethod, occupiedTables, openTotal, production, revenue, sales, tableNumbers, tableStatus, tableTotal, weekLabels, weekValues } from "@/lib/demo-data";
+import { BarChart, Card, Row } from "./mock-ui";
+import { avgTicket, byMethod, byProduct, openTables, openTotal, peopleServed, revenue, sales, tableStatus, tableTotal, weekLabels, weekValues } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 import { useEffect, useState } from "react";
 
@@ -40,10 +40,10 @@ function CountUp({ value, format, animate }: { value: number; format: (value: nu
 
 export function DashboardScreen({ animate = false }: { animate?: boolean }) {
   const kpis = [
-    { label: "Vendas de hoje", value: revenue, format: brl, hint: `${sales.length} comandas fechadas` },
-    { label: "Ticket médio", value: avgTicket, format: brl, hint: "por comanda fechada" },
-    { label: "Em aberto", value: openTotal, format: brl, hint: `${occupiedTables} de ${tableNumbers.length} mesas ocupadas` },
-    { label: "Na produção", value: production.length, format: String, hint: "pedidos em andamento" },
+    { label: "Vendas de hoje", value: revenue, format: brl, hint: `${sales.length} vendas` },
+    { label: "Ticket médio", value: avgTicket, format: brl, hint: "por venda" },
+    { label: "Em aberto", value: openTotal, format: brl, hint: `${openTables.length} mesas abertas` },
+    { label: "Pessoas atendidas", value: peopleServed, format: String, hint: "nas vendas de hoje" },
   ];
   return (
     <AppShell active="dashboard" title="Painel" subtitle="Resumo da operação de hoje">
@@ -62,21 +62,21 @@ export function DashboardScreen({ animate = false }: { animate?: boolean }) {
             <Card title="Vendas dos últimos 7 dias" aside="R$">
               <BarChart labels={weekLabels} values={weekValues} height={150} money={short} animate={animate} />
             </Card>
-            <Card title="Na produção" aside="Por setor" className="flex-1">
-              {production.slice(0, 3).map((p) => (
-                <Row key={p.item} left={<span className="flex items-center gap-2"><SectorChip sector={p.sector} />Mesa {p.table} · {p.item}</span>} right={p.status} sub={`há ${p.minutes} min`} />
+            <Card title="Mais vendidos" aside="Hoje" className="flex-1">
+              {byProduct.slice(0, 3).map((p) => (
+                <Row key={p.name} left={p.name} sub={`${p.qty} un.`} right={brl(p.total)} />
               ))}
             </Card>
           </div>
           <div className="flex min-h-0 flex-col gap-3">
-            <Card title="Mesas" aside={`${occupiedTables} ocupadas`}>
-              <div className="grid grid-cols-4 gap-1.5">
-                {tableNumbers.map((n) => {
+            <Card title="Mesas abertas" aside={`${openTables.length} mesas`}>
+              <div className="grid grid-cols-3 gap-1.5">
+                {openTables.map((n) => {
                   const s = tableStatus(n);
                   return (
-                    <div key={n} className={`rounded-lg border px-1.5 py-1.5 text-center ${s === "livre" ? "border-line bg-white text-ink-mute" : s === "ocupada" ? "border-brand-200 bg-brand-50 text-brand-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}>
+                    <div key={n} className={`rounded-lg border px-1.5 py-1.5 text-center ${s === "ocupada" ? "border-brand-200 bg-brand-50 text-brand-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}>
                       <div className="font-display text-[13px] font-semibold leading-none">{n}</div>
-                      <div className="mt-1 text-[9px] tabular-nums">{s === "livre" ? "livre" : brl(tableTotal(n)).replace(",00", "")}</div>
+                      <div className="mt-1 text-[9px] tabular-nums">{brl(tableTotal(n)).replace(",00", "")}</div>
                     </div>
                   );
                 })}
@@ -109,8 +109,8 @@ export function DashboardCompact() {
       <div className="space-y-3 bg-mist/60 p-3">
         <div className="grid grid-cols-2 gap-3">
           {[
-            { label: "Vendas de hoje", value: brl(revenue), hint: `${sales.length} comandas fechadas` },
-            { label: "Em aberto", value: brl(openTotal), hint: `${occupiedTables} de ${tableNumbers.length} mesas` },
+            { label: "Vendas de hoje", value: brl(revenue), hint: `${sales.length} vendas` },
+            { label: "Em aberto", value: brl(openTotal), hint: `${openTables.length} mesas abertas` },
           ].map((k) => (
             <div key={k.label} className="rounded-xl border border-line bg-white p-3">
               <div className="text-[11px] text-ink-mute">{k.label}</div>
@@ -143,13 +143,10 @@ export function DashboardCompact() {
           </div>
         </div>
         <div className="rounded-xl border border-line bg-white px-3 py-1">
-          {production.slice(0, 3).map((p) => (
-            <div key={p.item} className="flex items-center justify-between gap-3 border-b border-line/70 py-2.5 last:border-0">
-              <span className="flex min-w-0 items-center gap-2 text-[12px]">
-                <SectorChip sector={p.sector} />
-                <span className="truncate">Mesa {p.table} · {p.item}</span>
-              </span>
-              <span className="shrink-0 text-[11px] text-ink-mute">{p.status}</span>
+          {byProduct.slice(0, 3).map((p) => (
+            <div key={p.name} className="flex items-center justify-between gap-3 border-b border-line/70 py-2.5 last:border-0">
+              <span className="min-w-0 truncate text-[12px]">{p.name} <span className="text-ink-mute">· {p.qty} un.</span></span>
+              <span className="shrink-0 text-[11px] tabular-nums text-ink-mute">{brl(p.total)}</span>
             </div>
           ))}
         </div>

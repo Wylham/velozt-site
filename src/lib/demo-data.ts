@@ -1,11 +1,11 @@
 /**
  * Dados demonstrativos usados nos mockups do site.
  * Todos os totais são calculados a partir das mesmas listas, então
- * dashboard, mesas, comandas, caixa e relatórios sempre ficam coerentes.
+ * dashboard, mesas, caixa e relatórios sempre ficam coerentes.
  * Valores em centavos.
  */
 export type Sector = "Cozinha" | "Bar" | "Chapa";
-export type Method = "Dinheiro" | "Débito" | "Crédito";
+export type Method = "PIX" | "Crédito" | "Débito" | "Dinheiro";
 export type Product = {
   id: string;
   name: string;
@@ -97,39 +97,25 @@ export const combo = {
   price: ["hamburguer", "batata", "refri"].reduce((s, id) => s + product(id).price, 0) - 400,
 };
 
-/* ---------- Mesas e comandas abertas ---------- */
-export type TableStatus = "livre" | "ocupada" | "pre-conta";
+/* ---------- Mesas abertas ----------
+ * Como no PDV: uma conta por mesa, aberta pelo número; o salão mostra só as mesas abertas.
+ * A divisão entre as pessoas acontece no pagamento.
+ */
+export type TableStatus = "ocupada" | "pre-conta";
 export type Tab = {
-  id: string;
   table: number;
-  label: string;
-  owner: string;
+  waiter: string;
+  people: number;
   minutes: number;
   status: "aberta" | "pre-conta";
   lines: Line[];
 };
 
-export const seats: Record<number, number> = {
-  1: 2,
-  2: 4,
-  3: 2,
-  4: 4,
-  5: 6,
-  6: 4,
-  7: 4,
-  8: 2,
-  9: 6,
-  10: 4,
-  11: 4,
-  12: 8,
-};
-
 export const tabs: Tab[] = [
   {
-    id: "2-1",
     table: 2,
-    label: "Comanda 1",
-    owner: "Mesa",
+    waiter: "Lucas",
+    people: 2,
     minutes: 14,
     status: "aberta",
     lines: [
@@ -138,35 +124,24 @@ export const tabs: Tab[] = [
     ],
   },
   {
-    id: "4-1",
+    // Carla e Rafael: a mesma conta, dividida no pagamento.
     table: 4,
-    label: "Comanda 1",
-    owner: "Carla",
+    waiter: "Diego",
+    people: 2,
     minutes: 41,
     status: "aberta",
     lines: [
       { id: "parmegiana", qty: 1 },
       { id: "suco", qty: 1 },
-    ],
-  },
-  {
-    id: "4-2",
-    table: 4,
-    label: "Comanda 2",
-    owner: "Rafael",
-    minutes: 36,
-    status: "aberta",
-    lines: [
       { id: "hamburguer", qty: 1, note: "Sem cebola · bem passado" },
       { id: "batata", qty: 1 },
       { id: "chopp", qty: 2 },
     ],
   },
   {
-    id: "7-1",
     table: 7,
-    label: "Comanda 1",
-    owner: "Mesa",
+    waiter: "Diego",
+    people: 3,
     minutes: 23,
     status: "aberta",
     lines: [
@@ -176,10 +151,9 @@ export const tabs: Tab[] = [
     ],
   },
   {
-    id: "9-1",
     table: 9,
-    label: "Comanda 1",
-    owner: "Mesa",
+    waiter: "Lucas",
+    people: 3,
     minutes: 74,
     status: "pre-conta",
     lines: [
@@ -189,10 +163,9 @@ export const tabs: Tab[] = [
     ],
   },
   {
-    id: "11-1",
     table: 11,
-    label: "Comanda 1",
-    owner: "Mesa",
+    waiter: "Diego",
+    people: 2,
     minutes: 9,
     status: "aberta",
     lines: [
@@ -203,32 +176,24 @@ export const tabs: Tab[] = [
 ];
 
 export const tabTotal = (t: Tab) => linesTotal(t.lines);
-export const tabsOf = (table: number) => tabs.filter((t) => t.table === table);
-export const tableTotal = (table: number) => tabsOf(table).reduce((s, t) => s + tabTotal(t), 0);
-export const tableStatus = (table: number): TableStatus => {
-  const ts = tabsOf(table);
-  if (!ts.length) return "livre";
-  return ts.every((t) => t.status === "pre-conta") ? "pre-conta" : "ocupada";
+export const tabOf = (table: number) => {
+  const t = tabs.find((x) => x.table === table);
+  if (!t) throw new Error(`Mesa sem conta aberta: ${table}`);
+  return t;
 };
-export const tableNumbers = Array.from({ length: 12 }, (_, i) => i + 1);
-export const occupiedTables = tableNumbers.filter((n) => tableStatus(n) !== "livre").length;
+export const tableTotal = (table: number) => tabTotal(tabOf(table));
+export const tableStatus = (table: number): TableStatus => (tabOf(table).status === "pre-conta" ? "pre-conta" : "ocupada");
+export const openTables = tabs.map((t) => t.table);
 export const openTotal = tabs.reduce((s, t) => s + tabTotal(t), 0);
 
-/** Pedidos em produção (derivados das comandas abertas). */
-export const production = [
-  { table: 4, item: "Hambúrguer da casa", sector: "Chapa" as Sector, status: "Em preparo", minutes: 6 },
-  { table: 7, item: "Risoto de cogumelos ×2", sector: "Cozinha" as Sector, status: "Em preparo", minutes: 12 },
-  { table: 4, item: "Chopp 300 ml ×2", sector: "Bar" as Sector, status: "Pronto", minutes: 3 },
-  { table: 11, item: "Salada Caesar", sector: "Cozinha" as Sector, status: "Em preparo", minutes: 4 },
-];
-
 /* ---------- Vendas fechadas do dia ---------- */
-export type Sale = { no: number; operator: string; method: Method; time: string; lines: Line[]; discountPct: number };
-const sale = (no: number, operator: string, method: Method, time: string, items: string, discountPct = 0): Sale => ({
+export type Sale = { no: number; operator: string; method: Method; time: string; people: number; lines: Line[]; discountPct: number };
+const sale = (no: number, operator: string, method: Method, time: string, people: number, items: string, discountPct = 0): Sale => ({
   no,
   operator,
   method,
   time,
+  people,
   discountPct,
   lines: items.split(",").map((s) => {
     const [id, q] = s.split(":");
@@ -237,20 +202,20 @@ const sale = (no: number, operator: string, method: Method, time: string, items:
 });
 
 export const sales: Sale[] = [
-  sale(1021, "Marina", "Crédito", "11:42", "parmegiana:2,suco:2,tiramisu:1"),
-  sale(1022, "Diego", "Dinheiro", "11:58", "hamburguer:2,batata:1,refri:2"),
-  sale(1023, "Marina", "Débito", "12:10", "risoto:1,salada:1,suco:1"),
-  sale(1024, "Lucas", "Crédito", "12:25", "parmegiana:3,chopp:4,tiramisu:2", 10),
-  sale(1025, "Diego", "Dinheiro", "12:37", "hamburguer:1,chopp:2"),
-  sale(1026, "Marina", "Crédito", "12:51", "risoto:2,suco:2"),
-  sale(1027, "Lucas", "Débito", "13:05", "salada:2,parmegiana:1,refri:3"),
-  sale(1028, "Diego", "Crédito", "13:18", "hamburguer:3,batata:2,chopp:3"),
-  sale(1029, "Marina", "Dinheiro", "13:30", "risoto:1,tiramisu:1,suco:1"),
-  sale(1030, "Lucas", "Crédito", "13:46", "parmegiana:2,salada:1,chopp:2"),
-  sale(1031, "Diego", "Débito", "14:02", "hamburguer:2,refri:2"),
-  sale(1032, "Marina", "Crédito", "14:20", "risoto:3,salada:2,suco:3,tiramisu:2"),
-  sale(1033, "Lucas", "Dinheiro", "14:41", "batata:1,chopp:2,hamburguer:1"),
-  sale(1034, "Diego", "Débito", "15:03", "parmegiana:1,suco:1"),
+  sale(1021, "Marina", "Crédito", "11:42", 3, "parmegiana:2,suco:2,tiramisu:1"),
+  sale(1022, "Diego", "Dinheiro", "11:58", 2, "hamburguer:2,batata:1,refri:2"),
+  sale(1023, "Marina", "PIX", "12:10", 2, "risoto:1,salada:1,suco:1"),
+  sale(1024, "Lucas", "Crédito", "12:25", 4, "parmegiana:3,chopp:4,tiramisu:2", 10),
+  sale(1025, "Diego", "Dinheiro", "12:37", 1, "hamburguer:1,chopp:2"),
+  sale(1026, "Marina", "PIX", "12:51", 2, "risoto:2,suco:2"),
+  sale(1027, "Lucas", "Débito", "13:05", 3, "salada:2,parmegiana:1,refri:3"),
+  sale(1028, "Diego", "Crédito", "13:18", 3, "hamburguer:3,batata:2,chopp:3"),
+  sale(1029, "Marina", "Dinheiro", "13:30", 1, "risoto:1,tiramisu:1,suco:1"),
+  sale(1030, "Lucas", "PIX", "13:46", 3, "parmegiana:2,salada:1,chopp:2"),
+  sale(1031, "Diego", "Débito", "14:02", 2, "hamburguer:2,refri:2"),
+  sale(1032, "Marina", "Crédito", "14:20", 5, "risoto:3,salada:2,suco:3,tiramisu:2"),
+  sale(1033, "Lucas", "Dinheiro", "14:41", 2, "batata:1,chopp:2,hamburguer:1"),
+  sale(1034, "Diego", "PIX", "15:03", 1, "parmegiana:1,suco:1"),
 ];
 
 export const saleGross = (s: Sale) => linesTotal(s.lines);
@@ -259,6 +224,7 @@ export const saleTotal = (s: Sale) => saleGross(s) - saleDiscount(s);
 
 export const revenue = sales.reduce((a, s) => a + saleTotal(s), 0);
 export const avgTicket = Math.round(revenue / sales.length);
+export const peopleServed = sales.reduce((a, s) => a + s.people, 0);
 
 const group = <K extends string>(key: (s: Sale) => K) => {
   const m = new Map<K, number>();

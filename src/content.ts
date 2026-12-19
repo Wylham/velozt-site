@@ -14,9 +14,9 @@ export type Feature = {
 
 export const features: Feature[] = [
   {
-    id: "mesas", label: "Mesas e comandas", icon: LayoutGrid, screen: "mesas",
-    headline: "Organize o salão, acompanhe as mesas e gerencie comandas de maneira centralizada",
-    highlights: ["Abertura e gerenciamento de mesas", "Múltiplas comandas por mesa", "Comandas individuais", "Transferência de itens e comandas", "Acompanhamento do status das mesas"],
+    id: "mesas", label: "Mesas", icon: LayoutGrid, screen: "mesas",
+    headline: "Organize o salão e acompanhe cada mesa, da abertura à conta",
+    highlights: ["Abertura da mesa pelo número", "Uma conta por mesa, com responsável e pessoas", "Transferência de mesa e de itens", "Acompanhamento do status das mesas", "Pré-conta para conferência"],
   },
   {
     id: "cardapio", label: "Cardápio e produtos", icon: UtensilsCrossed, screen: "cardapio",
@@ -31,12 +31,12 @@ export const features: Feature[] = [
   {
     id: "pagamentos", label: "Pagamentos e fechamento", icon: CreditCard, screen: "pagamentos",
     headline: "Tenha mais flexibilidade e controle no fechamento das contas",
-    highlights: ["Divisão de contas", "Pagamentos fracionados", "Registro de diferentes formas de pagamento", "Cálculo de troco", "Descontos com autorização", "Pré-conta para conferência"],
+    highlights: ["Divisão em partes iguais ou valores livres", "PIX, cartão, dinheiro e cortesia", "Cálculo de troco", "Desconto na conta, com limite por cargo", "Cortesia com autorização", "Pré-conta para conferência"],
   },
   {
     id: "caixa", label: "Controle de caixa", icon: Wallet, screen: "caixa",
     headline: "Organize a movimentação financeira da operação com mais transparência",
-    highlights: ["Abertura de caixa", "Fundo de troco", "Sangrias e suprimentos", "Fechamento de turno", "Conferência de valores", "Histórico de movimentações"],
+    highlights: ["Abertura de caixa", "Fundo de troco", "Sangrias e suprimentos", "Fechamento de turno", "Conferência cega de valores", "Histórico de movimentações"],
   },
   {
     id: "fiscal", label: "Emissão fiscal", icon: FileText, screen: "fiscal",

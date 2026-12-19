@@ -8,7 +8,7 @@ const steps: Step[] = [
   {
     icon: "mesa",
     title: "Atendimento",
-    text: "Mesas e comandas organizadas no salão",
+    text: "Mesas organizadas no salão, cada uma com a sua conta",
   },
   {
     icon: "comanda",

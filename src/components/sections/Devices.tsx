@@ -28,7 +28,7 @@ export function Devices() {
         {/* Foto dos três aparelhos com telas reais do PDV, já montadas na imagem (perspectiva do notebook inclusa). */}
         <Image
           src="/dispositivos/pdv-dispositivos.jpg"
-          alt="PDV da Velozt no tablet, no celular e no notebook: salão com as mesas abertas e a comanda da mesa ao lado"
+          alt="PDV da Velozt no tablet, no celular e no notebook: salão com as mesas abertas e a conta da mesa ao lado"
           width={2400}
           height={1117}
           quality={92}

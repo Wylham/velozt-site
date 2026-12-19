@@ -1,13 +1,12 @@
-import { BarChart3, ClipboardList, LayoutDashboard, LayoutGrid, Receipt, Wallet, type LucideIcon } from "lucide-react";
+import { BarChart3, ClipboardList, LayoutDashboard, LayoutGrid, Wallet, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/ui/BrandMark";
 
-export type ScreenId = "dashboard" | "mesas" | "comandas" | "pedidos" | "caixa" | "relatorios";
+export type ScreenId = "dashboard" | "mesas" | "pedidos" | "caixa" | "relatorios";
 
 const nav: { id: ScreenId; icon: LucideIcon }[] = [
   { id: "dashboard", icon: LayoutDashboard },
   { id: "mesas", icon: LayoutGrid },
-  { id: "comandas", icon: Receipt },
   { id: "pedidos", icon: ClipboardList },
   { id: "caixa", icon: Wallet },
   { id: "relatorios", icon: BarChart3 },
