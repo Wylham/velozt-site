@@ -1,5 +1,5 @@
-import { Scaled } from "./Scaled";
-import type { ScreenKey } from "./screens";
+import { Scaled } from "@/components/vitrine/Scaled";
+import type { ScreenKey } from "@/components/vitrine/sizes";
 
 export function ScreenPanel({ screen, className = "" }: { screen: ScreenKey; className?: string }) {
   return (

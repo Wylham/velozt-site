@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import type { Solution, SolutionDetail } from "@/content/solutions";
 import { getSolution } from "@/content/solutions";
 import { ScreenPanel } from "@/components/mockups/DeviceFrames";
-import type { ScreenKey } from "@/components/mockups/screens";
+import type { ScreenKey } from "@/components/vitrine/sizes";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -46,11 +46,10 @@ function Marker({ n, className = "", style }: { n: number; className?: string; s
 
 /** Posição (% da largura e da altura) de cada marcador sobre a tela; a ordem segue a dos pontos. */
 const markerSpots: Partial<Record<ScreenKey, [number, number][]>> = {
-  mesas: [[24.5, 12.8], [28.6, 28], [70.9, 36], [70.9, 87]],
-  pedidos: [[47.8, 21.8], [19.4, 37.6], [69.6, 23.5], [69.6, 84.6]],
-  pagamentos: [[24.5, 11.7], [70, 11.7], [42.2, 85.8], [42.2, 94.7]],
-  // O 3 fica no vão entre "Vendas por produto" e "Vendas por operador", que ele cobre.
-  relatorios: [[26.6, 14], [80.5, 18.4], [37.95, 51.2], [83.6, 51.2]],
+  mesas: [[20.7, 32.9], [58.8, 21.1], [65, 15], [65, 95]],
+  pedidos: [[60.9, 42.3], [19.3, 53.6], [66.4, 45.5], [93.5, 84.4]],
+  pagamentos: [[70.4, 30], [6.6, 44.2], [51.6, 21.8], [70.4, 59.5]],
+  relatorios: [[21.2, 40], [21.2, 70.6], [60.8, 70.6], [81.7, 27.5]],
 };
 
 function Overview({ overview, screen }: { overview: SolutionDetail["overview"]; screen: ScreenKey }) {

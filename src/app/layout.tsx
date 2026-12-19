@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Sora } from "next/font/google";
+import { Geist, Instrument_Sans, Sora } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/Header";
 
 // Sora fica só nos títulos do blog.
 const blog = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap", preload: false });
+// Geist é a fonte do sistema: só nas telas da vitrine (classe .vitrine).
+const app = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const hero = localFont({
   src: "../font/LeniaSans-SemiBold.ttf",
@@ -49,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${blog.variable} ${body.variable} ${hero.variable}`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${blog.variable} ${body.variable} ${hero.variable} ${app.variable}`}>
       <body>
         <Header />
         <main id="conteudo">{children}</main>

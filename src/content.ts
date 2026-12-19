@@ -1,5 +1,5 @@
 import { BarChart3, ChefHat, CreditCard, FileText, LayoutGrid, UtensilsCrossed, Wallet, type LucideIcon } from "lucide-react";
-import type { ScreenKey } from "@/components/mockups/screens";
+import type { ScreenKey } from "@/components/vitrine/sizes";
 import { plan } from "@/content/pricing";
 import { brlShort } from "@/lib/format";
 

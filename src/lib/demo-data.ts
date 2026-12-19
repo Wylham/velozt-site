@@ -90,13 +90,6 @@ export type Line = { id: string; qty: number; note?: string };
 export const lineTotal = (l: Line) => product(l.id).price * l.qty;
 export const linesTotal = (ls: Line[]) => ls.reduce((s, l) => s + lineTotal(l), 0);
 
-/** Combo demonstrativo: soma dos itens menos o desconto do combo. */
-export const combo = {
-  name: "Combo da casa",
-  items: ["hamburguer", "batata", "refri"],
-  price: ["hamburguer", "batata", "refri"].reduce((s, id) => s + product(id).price, 0) - 400,
-};
-
 /* ---------- Mesas abertas ----------
  * Como no PDV: uma conta por mesa, aberta pelo número; o salão mostra só as mesas abertas.
  * A divisão entre as pessoas acontece no pagamento.
@@ -182,8 +175,6 @@ export const tabOf = (table: number) => {
   return t;
 };
 export const tableTotal = (table: number) => tabTotal(tabOf(table));
-export const tableStatus = (table: number): TableStatus => (tabOf(table).status === "pre-conta" ? "pre-conta" : "ocupada");
-export const openTables = tabs.map((t) => t.table);
 export const openTotal = tabs.reduce((s, t) => s + tabTotal(t), 0);
 
 /* ---------- Vendas fechadas do dia ---------- */

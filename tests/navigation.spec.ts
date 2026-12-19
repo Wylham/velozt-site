@@ -14,7 +14,7 @@ test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ pa
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await page.locator("#menu-solucoes").getByRole("link", { name: /Salão e mesas/ }).click();
   await expect(page).toHaveURL("/solucoes/salao-e-mesas");
-  await expect(page.locator("#como-funciona")).toBeVisible();
+  await expect(page.locator("#visao-geral")).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
   await page.getByRole("link", { name: "Restaurantes e self-service" }).click();
@@ -23,22 +23,20 @@ test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ pa
   expect(documents).toHaveLength(1);
 });
 
-test("as ilustrações só carregam ao se aproximar da seção de dispositivos", async ({ page }) => {
+test("os dispositivos mostram as telas do PDV dentro das molduras, carregadas sob demanda", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  const images: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/dispositivos/")) images.push(request.url());
-  });
   await page.goto("/");
-  expect(images).toHaveLength(0);
   const section = page.locator('section[aria-labelledby="dispositivos-titulo"]');
+  const frames = section.locator('img[src*="dispositivos"]');
+  await expect(frames).toHaveCount(3);
+  expect(await frames.evaluateAll((elements) => elements.every((image) => (image as HTMLImageElement).loading === "lazy"))).toBe(true);
   await section.scrollIntoViewIfNeeded();
-  await expect(section.getByText("Mapa de mesas", { exact: true })).toBeVisible();
-  await expect(section.locator('img[src^="/dispositivos/"]')).toHaveCount(3);
-  await expect.poll(() => section.locator('img[src^="/dispositivos/"]').evaluateAll(
+  // As telas são desenhadas em HTML dentro das molduras: o texto do PDV aparece de verdade.
+  await expect(section.getByText("Mesas abertas").first()).toBeVisible();
+  await expect.poll(() => frames.evaluateAll(
     (elements) => elements.every((image) => {
       const img = image as HTMLImageElement;
-      return img.naturalWidth > 0 && img.currentSrc.endsWith(".png");
+      return img.naturalWidth > 0 && decodeURIComponent(img.currentSrc).includes("/dispositivos/");
     }),
   )).toBe(true);
 });
@@ -60,7 +58,7 @@ test("a foto da solução preserva os rótulos nas bordas em uma tela de 1024px"
 });
 
 test("uma falha de rede na ilustração preserva a página e permite recuperar a tela", async ({ page, context }) => {
-  await page.goto("/");
+  await page.goto("/plataforma");
   await context.setOffline(true);
   const failed = page.waitForEvent("requestfailed", (request) => request.resourceType() === "script");
   const panel = page.locator("#feat-panel");
@@ -70,7 +68,7 @@ test("uma falha de rede na ilustração preserva a página e permite recuperar a
   await expect(panel.getByRole("heading")).toContainText("produtos");
   await context.setOffline(false);
   await page.getByRole("tab", { name: "Mesas", exact: true }).click();
-  await expect(panel.getByText("Salão", { exact: true })).toBeVisible();
+  await expect(panel.getByText("Mesas abertas").first()).toBeVisible();
 });
 
 test("o endereço antigo de Salão e comandas leva a Salão e mesas", async ({ page }) => {
