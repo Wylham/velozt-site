@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { TabList } from "@/components/ui/Tabs";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/Tabs";
 import { categories, ESTABLISHMENT, products } from "@/lib/demo-data";
 import { brl } from "@/lib/format";
 
@@ -22,7 +22,6 @@ const descriptions: Record<string, string> = {
 
 export function OnlineMenuPreview() {
   const [category, setCategory] = useState("pratos");
-  const items = products.filter((product) => product.category.toLowerCase() === category);
 
   return (
     <section aria-labelledby="menu-preview-title" className="@container overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
@@ -42,32 +41,40 @@ export function OnlineMenuPreview() {
         </div>
       </header>
 
-      <TabList
-        items={tabs}
-        value={category}
-        onChange={setCategory}
-        label="Categorias do cardápio"
-        idPrefix="menu-preview"
-        className="flex flex-wrap gap-2 border-b border-line px-4 py-4 @min-[34rem]:px-6"
-        tabClassName={(active) => `min-h-10 rounded-full border px-3.5 text-sm font-semibold transition-colors ${active ? "border-brand-600 bg-brand-600 text-white" : "border-line text-ink-soft hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"}`}
-      />
-
-      <div role="tabpanel" id="menu-preview-panel" aria-labelledby={`menu-preview-tab-${category}`} tabIndex={0} className="bg-mist p-4 @min-[34rem]:p-6">
-        <ul className="grid gap-3 @min-[34rem]:grid-cols-2">
-          {items.map((item) => (
-            <li key={item.id} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="font-semibold text-ink">{item.name}</p>
-                <p className="text-sm font-semibold whitespace-nowrap text-brand-700 tabular-nums">
-                  {item.variants ? `A partir de ${brl(item.price)}` : brl(item.price)}
-                </p>
-              </div>
-              <p className="text-sm text-ink-soft">{descriptions[item.id]}</p>
-              {item.variants ? <p className="mt-auto pt-1 text-xs text-ink-mute">{item.variants.join(" · ")}</p> : null}
-            </li>
+      <Tabs value={category} onValueChange={(value) => setCategory(String(value))}>
+        <TabsList aria-label="Categorias do cardápio" className="flex flex-wrap gap-2 border-b border-line px-4 py-4 @min-[34rem]:px-6">
+          {tabs.map((tab) => (
+            <TabsTab
+              key={tab.id}
+              value={tab.id}
+              className="min-h-10 rounded-full border border-line px-3.5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 data-active:border-brand-600 data-active:bg-brand-600 data-active:text-white data-active:hover:text-white"
+            >
+              {tab.label}
+            </TabsTab>
           ))}
-        </ul>
-      </div>
+        </TabsList>
+
+        {tabs.map((tab) => (
+          <TabsPanel key={tab.id} value={tab.id} tabIndex={0} className="bg-mist p-4 @min-[34rem]:p-6">
+            <ul className="grid gap-3 @min-[34rem]:grid-cols-2">
+              {products
+                .filter((product) => product.category.toLowerCase() === tab.id)
+                .map((item) => (
+                  <li key={item.id} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <p className="font-semibold text-ink">{item.name}</p>
+                      <p className="text-sm font-semibold whitespace-nowrap text-brand-700 tabular-nums">
+                        {item.variants ? `A partir de ${brl(item.price)}` : brl(item.price)}
+                      </p>
+                    </div>
+                    <p className="text-sm text-ink-soft">{descriptions[item.id]}</p>
+                    {item.variants ? <p className="mt-auto pt-1 text-xs text-ink-mute">{item.variants.join(" · ")}</p> : null}
+                  </li>
+                ))}
+            </ul>
+          </TabsPanel>
+        ))}
+      </Tabs>
     </section>
   );
 }

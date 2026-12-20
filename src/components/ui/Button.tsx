@@ -2,9 +2,9 @@ import { SiteLink } from "@/components/ui/SiteLink";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "light";
+export type ButtonVariant = "primary" | "secondary" | "light";
 
-const styles: Record<Variant, string> = {
+const styles: Record<ButtonVariant, string> = {
   primary: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "border border-line bg-white text-ink hover:border-brand-200 hover:bg-brand-50",
   light: "bg-white text-brand-700 hover:bg-brand-50",
@@ -17,9 +17,17 @@ const sizes = {
   sm: "h-10 px-4 text-[14px]",
 } as const;
 
+export type ButtonSize = keyof typeof sizes;
+
+/** Classes do botão do site, para links (`ButtonLink`) e botões de verdade (ex.: o que abre a demonstração). */
+export const buttonClass = ({ variant = "primary", size = "md", pill = true }: { variant?: ButtonVariant; size?: ButtonSize; pill?: boolean } = {}) =>
+  `inline-flex items-center justify-center gap-2 ${pill ? "rounded-full" : "rounded-[10px]"} font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]}`;
+
+export const ButtonArrow = ({ size = "md" }: { size?: ButtonSize }) => <ArrowRight className={size === "lg" ? "size-5" : "size-4"} aria-hidden />;
+
 export function ButtonLink({
   href, children, variant = "primary", size = "md", arrow = false, pill = true, className = "",
-}: { href: string; children: ReactNode; variant?: Variant; size?: keyof typeof sizes; arrow?: boolean; pill?: boolean; className?: string }) {
+}: { href: string; children: ReactNode; variant?: ButtonVariant; size?: ButtonSize; arrow?: boolean; pill?: boolean; className?: string }) {
   // Links externos (ex.: WhatsApp) abrem em nova aba.
   const external = /^https?:\/\//.test(href);
   const Anchor = external ? "a" : SiteLink;
@@ -27,10 +35,10 @@ export function ButtonLink({
     <Anchor
       href={href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`inline-flex items-center justify-center gap-2 ${pill ? "rounded-full" : "rounded-[10px]"} font-medium transition-[background-color,border-color,color,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] ${sizes[size]} ${styles[variant]} ${className}`}
+      className={`${buttonClass({ variant, size, pill })} ${className}`}
     >
       {children}
-      {arrow && <ArrowRight className={size === "lg" ? "size-5" : "size-4"} aria-hidden />}
+      {arrow && <ButtonArrow size={size} />}
     </Anchor>
   );
 }

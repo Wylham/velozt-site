@@ -4,6 +4,8 @@ import React from "react";
 import { Check, FolderInput, Headset, Rocket, Sparkles } from "lucide-react";
 import { AnimatedPrice } from "@/components/ui/AnimatedPrice";
 import { ButtonLink } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/badge";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PlanComparisonTable } from "@/components/sections/PlanComparison";
@@ -66,30 +68,31 @@ export function Plans() {
 
 function FrequencyToggle({ frequency, setFrequency }: { frequency: Frequency; setFrequency: (f: Frequency) => void }) {
   const yearly = frequency === "yearly";
-  const button = "relative z-10 flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300";
+  const item = "relative z-10 flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300";
   return (
     // Duas colunas iguais: a pílula azul desliza de uma para a outra.
-    <div role="radiogroup" aria-label="Forma de pagamento" className="relative grid grid-cols-2 rounded-full border border-line bg-mist p-1">
+    <ToggleGroup
+      value={frequency}
+      onValueChange={setFrequency}
+      aria-label="Forma de pagamento"
+      className="relative grid grid-cols-2 rounded-full border border-line bg-mist p-1"
+    >
       <span
         aria-hidden
         className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-600 shadow-soft transition-transform duration-300 ease-[var(--ease-out)] motion-reduce:transition-none ${
           yearly ? "translate-x-full" : "translate-x-0"
         }`}
       />
-      <button type="button" role="radio" aria-checked={!yearly} onClick={() => setFrequency("monthly")} className={`${button} ${yearly ? "text-ink-soft hover:text-ink" : "text-white"}`}>
+      <ToggleGroupItem value="monthly" className={`${item} ${yearly ? "text-ink-soft hover:text-ink" : "text-white"}`}>
         Mensal
-      </button>
-      <button type="button" role="radio" aria-checked={yearly} onClick={() => setFrequency("yearly")} className={`${button} ${yearly ? "text-white" : "text-ink-soft hover:text-ink"}`}>
+      </ToggleGroupItem>
+      <ToggleGroupItem value="yearly" className={`${item} ${yearly ? "text-white" : "text-ink-soft hover:text-ink"}`}>
         Anual
-        <span
-          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold transition-colors duration-300 ${
-            yearly ? "bg-white text-brand-700" : "bg-ok text-white"
-          }`}
-        >
+        <Badge variant={yearly ? "light" : "success"} className="px-2 ring-0">
           até {pct(maxYearlySavingsPct)} off
-        </span>
-      </button>
-    </div>
+        </Badge>
+      </ToggleGroupItem>
+    </ToggleGroup>
   );
 }
 
@@ -148,10 +151,10 @@ function PricingCard({ plan, frequency }: { plan: Plan; frequency: Frequency }) 
       }`}
     >
       {featured && (
-        <span className="absolute -top-[18px] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2 text-sm font-semibold text-brand-700 ring-1 ring-brand-100">
+        <Badge variant="light" size="lg" className="absolute -top-[18px] left-1/2 -translate-x-1/2">
           <Sparkles className="size-4 text-brand-500" aria-hidden />
           Mais popular
-        </span>
+        </Badge>
       )}
       <h3 className="text-xl font-medium">{plan.name}</h3>
       <p className={`mt-2 text-[15px] leading-relaxed ${featured ? "text-white/85" : "text-ink-soft"}`}>{plan.info}</p>

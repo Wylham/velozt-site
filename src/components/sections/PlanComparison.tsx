@@ -10,6 +10,8 @@ import {
 } from "@/content/pricing";
 import { AnimatedPrice } from "@/components/ui/AnimatedPrice";
 import { ButtonLink } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/badge";
+import { InfoHint } from "@/components/ui/popover";
 import { site } from "@/config/site";
 
 /*
@@ -144,10 +146,10 @@ function PlanComparisonCards({ frequency }: { frequency: Frequency }) {
                 {plan.name}
               </h4>
               {featured && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                <Badge variant="light" className="ring-0">
                   <Sparkles className="size-3.5" aria-hidden />
                   Mais popular
-                </span>
+                </Badge>
               )}
             </div>
             <p className={`mt-1.5 text-lg font-medium tabular-nums ${featured ? "text-white" : "text-brand-700"}`}>
@@ -293,8 +295,11 @@ function PlanComparisonGrid({ frequency }: { frequency: Frequency }) {
                 return (
                   <tr key={row.label}>
                     <th scope="row" className={`border-t border-line px-5 ${pad} font-normal text-ink-soft`}>
-                      {row.label}
-                      {row.hint && <span className="mt-0.5 block text-[13px] text-ink-mute">{row.hint}</span>}
+                      {/* A explicação fica no ícone "i": a tabela fica limpa e o texto aparece no hover, toque ou foco. */}
+                      <span className="inline-flex items-center gap-1.5">
+                        {row.label}
+                        {row.hint && <InfoHint label={row.label}>{row.hint}</InfoHint>}
+                      </span>
                     </th>
                     {row.cells.map((c, i) => (
                       <td

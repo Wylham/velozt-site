@@ -7,6 +7,7 @@ import type { ScreenKey } from "@/components/vitrine/sizes";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JourneyVisual } from "@/components/solutions/visuals";
 import { StepCards, type Step } from "@/components/ui/StepCards";
@@ -146,6 +147,10 @@ export function SolutionPage({ solution }: { solution: Solution }) {
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-16">
             <div>
+              <Breadcrumb
+                items={[{ label: "Início", href: "/" }, { label: "Soluções" }, { label: solution.navLabel, href: `/solucoes/${solution.slug}` }]}
+                className="mb-6"
+              />
               <h1 className="max-w-xl font-hero text-4xl font-semibold leading-[1.04] sm:text-5xl lg:text-[3.55rem]">{solution.title}</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{solution.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">

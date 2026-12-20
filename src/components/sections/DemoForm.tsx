@@ -1,9 +1,10 @@
 "use client";
 
 import { AlertCircle, Check, Loader2, MessageCircle } from "lucide-react";
-import { lazy, Suspense, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import type CaptchaWidget from "@hcaptcha/react-hcaptcha";
 import { SiteLink } from "@/components/ui/SiteLink";
+import { Field, FieldError, FieldLabel, Form, Input, Textarea } from "@/components/ui/field";
 import { site } from "@/config/site";
 
 type State = "idle" | "sending" | "done" | "error" | "captcha";
@@ -13,24 +14,10 @@ type Sent = { name: string; company: string; email: string; phone: string };
 const CAPTCHA_SITEKEY: string = site.forms.hcaptchaSitekey;
 const HCaptcha = lazy(() => import("@hcaptcha/react-hcaptcha"));
 
-// Estrutura e medidas no padrão dos formulários do shadcn/ui, com as cores do site.
+// Estrutura e medidas no padrão dos formulários do shadcn/ui (Field), com as cores do site.
 const card = "rounded-xl border border-line bg-white text-ink shadow-sm";
-const control =
-  "w-full min-w-0 rounded-md border border-line bg-white px-3 text-base text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-gray-400 focus-visible:border-brand-500 focus-visible:ring-[3px] focus-visible:ring-brand-500/20 sm:text-sm";
 const button =
   "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-[background-color,border-color,color] duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-brand-500/30 disabled:pointer-events-none disabled:opacity-60";
-
-function Field({ id, label, optional, children }: { id: string; label: string; optional?: boolean; children: ReactNode }) {
-  return (
-    <div className="grid gap-2">
-      <label htmlFor={id} className="text-sm font-medium leading-none">
-        {label}
-        {optional && <span className="font-normal text-ink-mute"> (opcional)</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function SuccessCard({ sent, onRestart }: { sent: Sent; onRestart: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -83,7 +70,6 @@ export function DemoForm() {
   // O widget padrão tem 303px fixos: em telas estreitas usa o formato compacto. Definido após montar, para não divergir do HTML do servidor.
   const [captchaSize, setCaptchaSize] = useState<"normal" | "compact" | null>(null);
   const captcha = useRef<CaptchaWidget>(null);
-  const id = useId();
 
   useEffect(() => {
     if (CAPTCHA_SITEKEY) setCaptchaSize(window.matchMedia("(max-width: 399px)").matches ? "compact" : "normal");
@@ -112,8 +98,9 @@ export function DemoForm() {
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.success) throw new Error(json?.message || String(res.status));
       const text = (key: string) => String(data.get(key) ?? "").trim();
-      setSent({ name: text("name"), company: text("company"), email: text("email"), phone: text("phone") });
+      const result = { name: text("name"), company: text("company"), email: text("email"), phone: text("phone") };
       form.reset();
+      setSent(result);
       setState("done");
     } catch {
       setState("error");
@@ -137,23 +124,31 @@ export function DemoForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className={`${card} grid gap-5 p-6 sm:p-8`} aria-label="Solicitar demonstração">
-      <Field id={`${id}-name`} label="Nome">
-        <input id={`${id}-name`} name="name" required placeholder="Seu nome" autoComplete="name" maxLength={120} className={`${control} h-10`} />
+    <Form onSubmit={onSubmit} className={`${card} grid gap-5 p-6 sm:p-8`} aria-label="Solicitar demonstração">
+      <Field name="name">
+        <FieldLabel>Nome</FieldLabel>
+        <Input name="name" required placeholder="Seu nome" autoComplete="name" maxLength={120} />
+        <FieldError messages={{ valueMissing: "Informe seu nome." }} />
       </Field>
-      <Field id={`${id}-company`} label="Restaurante">
-        <input id={`${id}-company`} name="company" required placeholder="Nome do restaurante" autoComplete="organization" maxLength={120} className={`${control} h-10`} />
+      <Field name="company">
+        <FieldLabel>Restaurante</FieldLabel>
+        <Input name="company" required placeholder="Nome do restaurante" autoComplete="organization" maxLength={120} />
+        <FieldError messages={{ valueMissing: "Informe o nome do restaurante." }} />
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id={`${id}-email`} label="E-mail">
-          <input id={`${id}-email`} name="email" type="email" required placeholder="voce@restaurante.com.br" autoComplete="email" maxLength={160} className={`${control} h-10`} />
+        <Field name="email">
+          <FieldLabel>E-mail</FieldLabel>
+          <Input name="email" type="email" required placeholder="voce@restaurante.com.br" autoComplete="email" maxLength={160} />
+          <FieldError messages={{ valueMissing: "Informe seu e-mail.", typeMismatch: "Confira o e-mail: falta algo como @ ou .com." }} />
         </Field>
-        <Field id={`${id}-phone`} label="Telefone" optional>
-          <input id={`${id}-phone`} name="phone" type="tel" placeholder="(00) 00000-0000" autoComplete="tel" maxLength={40} className={`${control} h-10`} />
+        <Field name="phone">
+          <FieldLabel optional>Telefone</FieldLabel>
+          <Input name="phone" type="tel" placeholder="(00) 00000-0000" autoComplete="tel" maxLength={40} />
         </Field>
       </div>
-      <Field id={`${id}-message`} label="Mensagem" optional>
-        <textarea id={`${id}-message`} name="message" rows={4} placeholder="Conte um pouco sobre a sua operação" maxLength={1000} className={`${control} resize-none py-2.5`} />
+      <Field name="message">
+        <FieldLabel optional>Mensagem</FieldLabel>
+        <Textarea name="message" rows={4} placeholder="Conte um pouco sobre a sua operação" maxLength={1000} />
       </Field>
       {/* Campo isca do Web3Forms contra robôs: se vier marcado, o envio é descartado. */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
@@ -206,6 +201,6 @@ export function DemoForm() {
           Solicitar demonstração
         </button>
       </div>
-    </form>
+    </Form>
   );
 }
