@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type ScreenComponent from "./screens";
+import { Skeleton } from "@/components/ui/skeleton";
 import { SCREEN_SIZES, type ScreenKey } from "./sizes";
 
 /**
@@ -61,7 +62,31 @@ export function Scaled({ screen, eager = false, className = "" }: { screen: Scre
         <div className="vitrine pointer-events-none absolute top-0 left-0 origin-top-left select-none" style={{ width, height, transform: `scale(${scale})` }}>
           <Screen screen={screen} />
         </div>
-      ) : null}
+      ) : (
+        <ScreenSkeleton />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Enquanto o código da tela baixa: um esboço genérico de tela do sistema (título, dois destaques e um grid),
+ * em proporções da moldura, para a área não ficar em branco.
+ */
+function ScreenSkeleton() {
+  return (
+    <div className="absolute inset-0 flex flex-col gap-[3%] p-[2.5%]">
+      <Skeleton className="h-[5%] w-[22%]" />
+      <Skeleton className="h-[4%] w-[40%]" />
+      <div className="grid h-[22%] grid-cols-2 gap-[2%]">
+        <Skeleton className="h-full rounded-xl" />
+        <Skeleton className="h-full rounded-xl" />
+      </div>
+      <Skeleton className="h-[12%] rounded-xl" />
+      <div className="grid flex-1 grid-cols-2 gap-[2%]">
+        <Skeleton className="h-full rounded-xl" />
+        <Skeleton className="h-full rounded-xl" />
+      </div>
     </div>
   );
 }

@@ -1,13 +1,14 @@
 import { SiteLink } from "@/components/ui/SiteLink";
 import type { PostSummary } from "@/content/blog";
 import { PostCover } from "./PostCover";
+import { Badge } from "@/components/ui/badge";
 
 /** Ano e categoria, como nos cards da AbacatePay. */
 export function PostMeta({ post, className = "" }: { post: PostSummary; className?: string }) {
   return (
     <div className={`flex items-center gap-2.5 text-[12.5px] ${className}`}>
       <span className="tabular-nums text-ink-mute">{post.date.slice(0, 4)}</span>
-      <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-medium text-brand-700">{post.category}</span>
+      <Badge variant="soft" className="text-[12.5px] font-medium">{post.category}</Badge>
     </div>
   );
 }

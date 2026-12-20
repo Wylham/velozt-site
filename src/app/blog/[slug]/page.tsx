@@ -1,10 +1,11 @@
 import { SiteLink } from "@/components/ui/SiteLink";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { blogPosts, getPost, getRelatedPosts } from "@/content/blog";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { site } from "@/config/site";
+import { blogPosts, getPost, getRelatedPosts } from "@/content/blog";
 
 const dateFmt = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 const formatDate = (iso: string) => dateFmt.format(new Date(`${iso}T12:00:00`));
@@ -39,6 +40,7 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
           para ficar atrás da pílula translúcida. */}
       <header className="-mt-[var(--header-h)] bg-mist pb-14 pt-[calc(var(--header-h)+48px)] lg:pb-16 lg:pt-[calc(var(--header-h)+56px)]">
         <Container>
+          <Breadcrumb items={[{ label: "Início", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]} className="mb-8" />
           <h1 className="max-w-[18ch] font-blog text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]">
             {post.title}
           </h1>
