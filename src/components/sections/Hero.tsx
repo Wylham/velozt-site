@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import { BusinessName } from "./BusinessName";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Scaled } from "@/components/vitrine/Scaled";
 import { site } from "@/config/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -26,23 +26,14 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Painel real do sistema numa moldura aberta embaixo: a seção termina e corta o painel, como na vitrine da AbacatePay. */}
+        {/* O Dashboard do sistema, desenhado na página (vitrine), numa moldura aberta embaixo: a seção termina e corta o painel. */}
         <div className="hero-product mx-auto mt-14 w-full max-w-[1280px] sm:mt-16 lg:mt-20">
           <div
             className="anim-rise rounded-t-[20px] bg-ink/[0.04] p-1.5 pb-0 sm:rounded-t-[32px] sm:p-3 sm:pb-0"
             style={delay(250)}
           >
             <div className="overflow-hidden rounded-t-[14px] bg-white shadow-[0_0_0_1px_rgb(17_24_39/0.05)] sm:rounded-t-[22px]">
-              <Image
-                src="/images/dashboard-velozt.png"
-                alt="Dashboard da Velozt com faturamento, ticket médio, vendas por horário e evolução do mês"
-                width={1920}
-                height={1044}
-                priority
-                quality={92}
-                sizes="(min-width: 1280px) 1280px, 100vw"
-                className="block h-auto w-full"
-              />
+              <Scaled screen="dashboard" eager />
             </div>
           </div>
         </div>

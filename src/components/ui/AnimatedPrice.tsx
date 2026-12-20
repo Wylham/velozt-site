@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { brlShort } from "@/lib/format";
+import { brl } from "@/lib/format";
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
@@ -42,8 +42,8 @@ export function AnimatedPrice({ value, from, duration = 650, className = "" }: {
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
-      <span aria-hidden>{brlShort(shown)}</span>
-      <span className="sr-only">{brlShort(value)}</span>
+      <span aria-hidden>{brl(shown)}</span>
+      <span className="sr-only">{brl(value)}</span>
     </span>
   );
 }

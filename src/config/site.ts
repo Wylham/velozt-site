@@ -1,5 +1,10 @@
 export const site = {
   name: "Velozt",
+  operator: {
+    name: "VELOZT TECNOLOGIA",
+    cnpj: "68.688.002/0001-59",
+    address: "Rua JH 4, nº 0, Quadra 15, Lote 29, Residencial Jardim Helena, Rio Verde, GO, CEP 75912-282",
+  },
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
   tagline: "Sua operação na velocidade certa.",
   title: "Velozt: PDV e gestão para food services",
@@ -32,7 +37,7 @@ export const site = {
   ].filter((s) => s.href),
   // Navegação principal (header). "Soluções" abre o mega menu definido em `solutionsMenu`.
   nav: [
-    { label: "Soluções", href: "/solucoes/salao-e-comandas" },
+    { label: "Soluções", href: "/solucoes/salao-e-mesas" },
     { label: "Preço", href: "/planos" },
     { label: "Contato", href: "/contato" },
     { label: "Blog", href: "/blog" },
@@ -42,7 +47,7 @@ export const site = {
     {
       title: "Soluções",
       links: [
-        { label: "Salão e comandas", href: "/solucoes/salao-e-comandas" },
+        { label: "Salão e mesas", href: "/solucoes/salao-e-mesas" },
         { label: "Pedidos e produção", href: "/solucoes/pedidos-e-producao" },
         { label: "Caixa e pagamentos", href: "/solucoes/caixa-e-pagamentos" },
         { label: "Gestão e relatórios", href: "/solucoes/gestao-e-relatorios" },
@@ -76,9 +81,9 @@ export const site = {
         title: "No atendimento",
         items: [
           {
-            label: "Salão e comandas",
-            href: "/solucoes/salao-e-comandas",
-            description: "Mesas e comandas sem perder o histórico.",
+            label: "Salão e mesas",
+            href: "/solucoes/salao-e-mesas",
+            description: "Cada mesa com a sua conta, sem perder o histórico.",
           },
           {
             label: "Pedidos e produção",

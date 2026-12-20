@@ -1,5 +1,5 @@
 import { BarChart3, ChefHat, CreditCard, LayoutGrid, type LucideIcon } from "lucide-react";
-import type { ScreenKey } from "@/components/mockups/screens";
+import type { ScreenKey } from "@/components/vitrine/sizes";
 import type { JourneyVisualKey } from "@/components/solutions/visuals";
 import type { Icon3DName } from "@/lib/icons-3d";
 
@@ -34,11 +34,11 @@ export type Solution = {
 
 export const solutions: Solution[] = [
   {
-    slug: "salao-e-comandas",
+    slug: "salao-e-mesas",
     eyebrow: "Atendimento presencial",
-    navLabel: "Salão e comandas",
+    navLabel: "Salão e mesas",
     title: "Um salão mais fluido, da primeira mesa à conta final",
-    description: "Organize mesas, comandas e atendimento para sua equipe trabalhar com ritmo e segurança.",
+    description: "Organize mesas, contas e atendimento para sua equipe trabalhar com ritmo e segurança.",
     icon: LayoutGrid,
     icon3d: "mesa",
     screen: "mesas",
@@ -50,30 +50,30 @@ export const solutions: Solution[] = [
         emphasis: "em uma tela",
         text: "Garçons, gerente e caixa olham para o mesmo mapa, sem ninguém precisar perguntar pelo salão.",
         points: [
-          { title: "Status de cada mesa", text: "Livre, ocupada ou em pré-conta, visível de relance." },
-          { title: "Tempo e consumo", text: "Há quanto tempo a mesa está aberta e quanto já consumiu." },
-          { title: "Comandas da mesa", text: "Toque na mesa e veja cada comanda, com itens e subtotal." },
-          { title: "Ações à mão", text: "Nova comanda, transferência e pré-conta a um toque." },
+          { title: "Status de cada mesa", text: "Ocupada ou em pré-conta, visível de relance." },
+          { title: "Itens e consumo", text: "Quantos itens a mesa já pediu e quanto consumiu." },
+          { title: "Conta da mesa", text: "Toque na mesa e veja o responsável, as pessoas, o tempo de ocupação e os itens." },
+          { title: "Ações à mão", text: "Lançamento, transferência e pré-conta a um toque." },
         ],
       },
       journey: {
         title: "Uma mesa, do pedido à conta",
         emphasis: "do pedido à conta",
-        text: "A mesa 4 em um almoço comum: duas pessoas, cada uma pagando o seu.",
+        text: "A mesa 4 em um almoço comum: duas pessoas, uma conta e a divisão na hora de pagar.",
         steps: [
           {
-            title: "Uma comanda para cada pessoa",
-            text: "Carla e Rafael dividem a mesa, mas não a conta. O garçom abre uma comanda para cada um e lança os pedidos no lugar certo.",
-            visual: "comandas-individuais",
+            title: "A mesa aberta em um toque",
+            text: "Carla e Rafael sentam na mesa 4. O garçom abre a mesa pelo número e lança os pedidos dos dois na mesma conta.",
+            visual: "conta-da-mesa",
           },
           {
             title: "Mudanças sem refazer o pedido",
-            text: "Carla decide pagar um chope do Rafael. O item muda de comanda em poucos toques, com registro de quem fez a troca.",
+            text: "Rafael encontra amigos na mesa 7 e leva o chope dele. O garçom marca o item, digita a mesa, e o chope chega lá dizendo de onde veio.",
             visual: "transferencia",
           },
           {
             title: "Conta conferida antes do caixa",
-            text: "Cada comanda gera a sua pré-conta para o cliente conferir na mesa. No caixa, é só receber.",
+            text: "A pré-conta sai para a mesa conferir. No caixa, a conta se divide em partes iguais ou no valor que cada um quiser pagar.",
             visual: "pre-conta",
           },
         ],
@@ -83,7 +83,7 @@ export const solutions: Solution[] = [
         emphasis: "segue pela operação",
         text: "O mesmo lançamento alimenta produção, caixa e gestão, sem digitar nada duas vezes.",
         steps: [
-          { slug: "salao-e-comandas", text: "O pedido é lançado na comanda da mesa." },
+          { slug: "salao-e-mesas", text: "O pedido é lançado na conta da mesa." },
           { slug: "pedidos-e-producao", text: "Os itens seguem para cozinha, bar ou chapa." },
           { slug: "caixa-e-pagamentos", text: "O consumo chega pronto para dividir e receber." },
           { slug: "gestao-e-relatorios", text: "Vendas e cancelamentos entram nos relatórios." },
@@ -93,12 +93,12 @@ export const solutions: Solution[] = [
     },
     faqs: [
       {
-        q: "Posso ter mais de uma comanda na mesma mesa?",
-        a: "Sim. Abra uma comanda por pessoa ou por grupo na mesma mesa, e o consumo fica separado até a hora de fechar a conta.",
+        q: "Como cada pessoa da mesa paga a sua parte?",
+        a: "A mesa tem uma conta só, e a divisão acontece no pagamento: em partes iguais ou no valor que cada um quiser pagar, cada parte na sua forma de pagamento.",
       },
       {
-        q: "É possível transferir uma comanda ou apenas alguns itens?",
-        a: "Sim. A comanda inteira ou só alguns itens mudam de mesa ou de comanda, sem refazer o pedido. Cada transferência fica registrada.",
+        q: "É possível transferir a mesa ou apenas um item?",
+        a: "Sim. A mesa inteira muda de número, ou um item vai para outra mesa, sem refazer o pedido. Cada transferência fica registrada.",
       },
       {
         q: "O garçom pode lançar pedidos pelo celular ou tablet?",
@@ -106,7 +106,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Funciona para bar e balcão, onde o cliente não fica em uma mesa?",
-        a: "Sim. Além do mapa de mesas, há o PDV de balcão e o cartão de consumo (cartão comanda), que guarda o consumo do cliente até o pagamento.",
+        a: "Sim. Além das mesas, há o PDV de balcão e o cartão de consumo (cartão comanda), que guarda o consumo do cliente até o pagamento.",
       },
     ],
   },
@@ -150,17 +150,17 @@ export const solutions: Solution[] = [
           },
           {
             title: "Mudanças ficam registradas",
-            text: "Rafael desiste de um chope. O cancelamento pode exigir o gerente e fica registrado com quem pediu e quem autorizou.",
+            text: "Rafael desiste de um dos chopes. O cancelamento pede o motivo, pode exigir o PIN do gerente, e o bar recebe o ticket de cancelado.",
             visual: "cancelamento",
           },
         ],
       },
       flow: {
-        title: "Da comanda à conta, passando pela produção",
+        title: "Da mesa à conta, passando pela produção",
         emphasis: "passando pela produção",
-        text: "O pedido chega da comanda e segue para a conta e os relatórios, sem ser lançado duas vezes.",
+        text: "O pedido sai da mesa e segue para a conta e os relatórios, sem ser lançado duas vezes.",
         steps: [
-          { slug: "salao-e-comandas", text: "O pedido nasce na comanda da mesa." },
+          { slug: "salao-e-mesas", text: "O pedido nasce na conta da mesa." },
           { slug: "pedidos-e-producao", text: "Os itens se dividem entre cozinha, bar e chapa." },
           { slug: "caixa-e-pagamentos", text: "O que foi pedido já está na conta da mesa." },
           { slug: "gestao-e-relatorios", text: "Vendas e cancelamentos entram nos relatórios." },
@@ -205,29 +205,29 @@ export const solutions: Solution[] = [
         text: "Pré-conta, divisão, troco e desconto lado a lado, para fechar a mesa com segurança.",
         points: [
           { title: "Pré-conta da mesa", text: "Todo o consumo, item por item, com o total." },
-          { title: "Divisão em partes", text: "Cada parte da conta com a sua forma de pagamento." },
+          { title: "Divisão em partes", text: "Partes iguais ou valores livres, cada uma com a sua forma de pagamento." },
           { title: "Troco calculado", text: "Informe o valor recebido e o troco aparece na hora." },
-          { title: "Desconto com autorização", text: "Descontos podem exigir a liberação de um gerente." },
+          { title: "Desconto na conta", text: "Em % ou em reais, com o limite de cada cargo." },
         ],
       },
       journey: {
         title: "Uma conta, da pré-conta ao fechamento do turno",
         emphasis: "ao fechamento do turno",
-        text: "A mesa 9: três amigos, uma conta de R$ 206,00 e três formas de pagamento.",
+        text: "A mesa 9: três amigos, uma conta de R$ 226,60 com a taxa de serviço e três formas de pagamento.",
         steps: [
           {
             title: "A divisão que a mesa pedir",
-            text: "O grupo confere a pré-conta e o caixa divide o total em três partes iguais.",
+            text: "O grupo confere a pré-conta e o caixa divide o total em três. Cada parte já vem preenchida: é só tocar na forma de pagamento.",
             visual: "divisao",
           },
           {
             title: "Cada parte com a sua forma de pagamento",
-            text: "Crédito, dinheiro e débito. No dinheiro, o troco aparece na hora, e a tela mostra quanto falta.",
+            text: "PIX, dinheiro e crédito. No dinheiro, o troco aparece na hora. Com a conta quitada, o caixa pode finalizar a venda pela opção NFC-e.",
             visual: "pagamento-fracionado",
           },
           {
             title: "Tudo cai no caixa do turno",
-            text: "Recebimentos, sangrias e suprimentos entram no turno. No fechamento, é só comparar com o valor contado.",
+            text: "Recebimentos, sangrias e suprimentos entram no turno. No fechamento, o operador informa o dinheiro contado e só depois vê o esperado.",
             visual: "fechamento-turno",
           },
         ],
@@ -237,7 +237,7 @@ export const solutions: Solution[] = [
         emphasis: "o começo da gestão",
         text: "O caixa recebe o que veio do salão e da produção e entrega os números do dia já organizados.",
         steps: [
-          { slug: "salao-e-comandas", text: "Comandas por pessoa chegam prontas para dividir." },
+          { slug: "salao-e-mesas", text: "A conta da mesa chega pronta para dividir." },
           { slug: "pedidos-e-producao", text: "Tudo o que foi pedido já está na conta da mesa." },
           { slug: "caixa-e-pagamentos", text: "Cada pagamento é registrado com a sua forma." },
           { slug: "gestao-e-relatorios", text: "Recebimentos e descontos entram nos relatórios." },
@@ -248,7 +248,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Como funciona a divisão de conta?",
-        a: "Divida o consumo em partes ou por comanda e registre um pagamento para cada uma, até em formas de pagamento diferentes.",
+        a: "Divida a conta em partes iguais ou em valores livres até quitar, cada parte na sua forma de pagamento: PIX, cartão, dinheiro ou cortesia, com autorização.",
       },
       {
         q: "Consigo controlar abertura, sangrias e suprimentos?",
@@ -260,7 +260,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Consigo emitir nota fiscal?",
-        a: "Sim. A Velozt emite NFC-e e NF-e e também atende o MEI. O emissor fiscal é contratado à parte, conforme o volume de notas do mês.",
+        a: "Com a conta quitada, um terminal habilitado mostra a opção NFC-e. Hoje o cupom registra a NFC-e como pendente. Você pode consultá-lo em Vendas, na opção Cupons. A autorização da NFC-e e a emissão de NF-e estão planejadas. O emissor fiscal é contratado à parte, conforme o volume de notas do mês.",
       },
     ],
   },
@@ -281,10 +281,10 @@ export const solutions: Solution[] = [
         emphasis: "sem montar planilha",
         text: "Escolha o período e leia o resultado do que a operação registrou ao longo do dia.",
         points: [
-          { title: "Vendas por período", text: "Hoje, sete dias ou o mês, para ver a tendência." },
-          { title: "Formas de pagamento", text: "Quanto entrou em crédito, débito e dinheiro." },
-          { title: "Produtos e operadores", text: "O que mais vende e quanto cada operador vendeu." },
-          { title: "Cancelamentos e descontos", text: "As exceções do dia, com valor e autorização." },
+          { title: "Vendas por período", text: "Hoje, o mês, os últimos 30 dias ou o período que você escolher." },
+          { title: "Formas de pagamento", text: "Quanto entrou em PIX, cartão e dinheiro." },
+          { title: "Mais vendidos", text: "Os produtos que puxam o faturamento, em unidades e em valor." },
+          { title: "Cancelamentos e descontos", text: "Quanto saiu em descontos e quantos itens foram cancelados." },
         ],
       },
       journey: {
@@ -294,17 +294,17 @@ export const solutions: Solution[] = [
         steps: [
           {
             title: "O dia inteiro em um painel",
-            text: "Vendas, comandas fechadas, ticket médio e o que está em aberto, com a semana ao lado para comparar.",
+            text: "Faturamento, vendas, pessoas atendidas, descontos e cancelamentos do dia, comparados ao dia anterior.",
             visual: "painel-do-dia",
           },
           {
             title: "O que vendeu e quem vendeu",
-            text: "As vendas por produto mostram o que puxa o faturamento; as vendas por operador, o turno de cada pessoa.",
+            text: "Os mais vendidos mostram o que puxa o faturamento; o relatório do caixa, quanto cada operador recebeu, forma por forma.",
             visual: "produtos-e-operadores",
           },
           {
             title: "Exceções com nome e horário",
-            text: "Cada cancelamento e desconto aparece com horário, valor, quem fez e quem autorizou.",
+            text: "Um estorno ou uma sangria ficam com horário, valor, motivo, quem fez e quem autorizou.",
             visual: "excecoes",
           },
         ],
@@ -314,7 +314,7 @@ export const solutions: Solution[] = [
         emphasis: "chegam prontos",
         text: "Cada área registra o que faz enquanto trabalha. Os relatórios só reúnem.",
         steps: [
-          { slug: "salao-e-comandas", text: "Cada comanda fechada vira uma venda." },
+          { slug: "salao-e-mesas", text: "Cada conta fechada vira uma venda." },
           { slug: "pedidos-e-producao", text: "Produtos vendidos e cancelamentos." },
           { slug: "caixa-e-pagamentos", text: "Recebimentos, descontos e caixa." },
           { slug: "gestao-e-relatorios", text: "Tudo reunido, sem planilha paralela." },

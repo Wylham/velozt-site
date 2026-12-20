@@ -1,27 +1,26 @@
 import { BarChart3, ChefHat, CreditCard, FileText, LayoutGrid, UtensilsCrossed, Wallet, type LucideIcon } from "lucide-react";
-import type { ScreenKey } from "@/components/mockups/screens";
+import type { ScreenKey } from "@/components/vitrine/sizes";
 import { plan } from "@/content/pricing";
-import { brlShort } from "@/lib/format";
+import { brl } from "@/lib/format";
 
-export type Feature = {
+type Feature = {
   id: string;
   label: string;
   icon: LucideIcon;
   headline: string;
   highlights: string[];
-  screen: ScreenKey;
-};
+} & ({ screen: ScreenKey; preview?: never } | { preview: "cardapio"; screen?: never });
 
 export const features: Feature[] = [
   {
-    id: "mesas", label: "Mesas e comandas", icon: LayoutGrid, screen: "mesas",
-    headline: "Organize o salão, acompanhe as mesas e gerencie comandas de maneira centralizada",
-    highlights: ["Abertura e gerenciamento de mesas", "Múltiplas comandas por mesa", "Comandas individuais", "Transferência de itens e comandas", "Acompanhamento do status das mesas"],
+    id: "mesas", label: "Mesas", icon: LayoutGrid, screen: "mesas",
+    headline: "Organize o salão e acompanhe cada mesa, da abertura à conta",
+    highlights: ["Abertura da mesa pelo número", "Uma conta por mesa, com responsável e pessoas", "Transferência de mesa e de itens", "Acompanhamento do status das mesas", "Pré-conta para conferência"],
   },
   {
-    id: "cardapio", label: "Cardápio e produtos", icon: UtensilsCrossed, screen: "cardapio",
-    headline: "Tenha seus produtos organizados e facilite o gerenciamento do cardápio",
-    highlights: ["Categorias e produtos", "Preços e variações", "Adicionais e modificadores", "Combos", "Organização por setores de produção"],
+    id: "cardapio", label: "Cardápio e produtos", icon: UtensilsCrossed, preview: "cardapio",
+    headline: "Apresente seus produtos em um cardápio online",
+    highlights: ["Produtos organizados por categoria", "Fotos e descrições dos pratos", "Preços e opções de porção", "Visualização no celular"],
   },
   {
     id: "pedidos", label: "Pedidos e produção", icon: ChefHat, screen: "pedidos",
@@ -31,22 +30,22 @@ export const features: Feature[] = [
   {
     id: "pagamentos", label: "Pagamentos e fechamento", icon: CreditCard, screen: "pagamentos",
     headline: "Tenha mais flexibilidade e controle no fechamento das contas",
-    highlights: ["Divisão de contas", "Pagamentos fracionados", "Registro de diferentes formas de pagamento", "Cálculo de troco", "Descontos com autorização", "Pré-conta para conferência"],
+    highlights: ["Divisão em partes iguais ou valores livres", "PIX, cartão, dinheiro e cortesia", "Cálculo de troco", "Desconto na conta, com limite por cargo", "Cortesia com autorização", "Pré-conta para conferência"],
   },
   {
     id: "caixa", label: "Controle de caixa", icon: Wallet, screen: "caixa",
     headline: "Organize a movimentação financeira da operação com mais transparência",
-    highlights: ["Abertura de caixa", "Fundo de troco", "Sangrias e suprimentos", "Fechamento de turno", "Conferência de valores", "Histórico de movimentações"],
+    highlights: ["Abertura de caixa", "Fundo de troco", "Sangrias e suprimentos", "Fechamento de turno", "Conferência cega de valores", "Histórico de movimentações"],
   },
   {
     id: "fiscal", label: "Emissão fiscal", icon: FileText, screen: "fiscal",
-    headline: "Organize a emissão dos documentos fiscais da operação",
-    highlights: ["Emissão de NFC-e", "Consulta de documentos", "Cancelamento de documentos fiscais", "Organização das informações fiscais dos produtos"],
+    headline: "Acompanhe os cupons e o fluxo fiscal pelo PDV",
+    highlights: ["Opção NFC-e ao finalizar a venda", "Consulta de cupons em Vendas", "Autorização e cancelamento de NFC-e planejados", "Cadastro fiscal de produtos"],
   },
   {
-    id: "relatorios", label: "Relatórios e acompanhamento", icon: BarChart3, screen: "relatorios",
-    headline: "Tenha informações importantes para acompanhar o desempenho do seu estabelecimento",
-    highlights: ["Vendas por período", "Vendas por produto", "Vendas por operador", "Formas de pagamento", "Relatórios de cancelamentos e descontos", "Acompanhamento das movimentações de caixa"],
+    id: "relatorios", label: "Relatórios e acompanhamento", icon: BarChart3, screen: "relatorio-pdv",
+    headline: "Acompanhe as vendas e confira o caixa direto no PDV",
+    highlights: ["Vendas dos últimos 7 dias operacionais", "Vendas por forma de pagamento", "Vendas por operador", "Conferência do dinheiro em caixa", "Sangrias e suprimentos"],
   },
 ];
 
@@ -61,7 +60,7 @@ export const faqs = [
   },
   {
     q: "Quais são os planos da Velozt?",
-    a: `Entrada (${brlShort(plan("entrada").price!.monthly)}/mês): PDV completo e retaguarda. Prato principal (${brlShort(plan("prato").price!.monthly)}/mês): soma delivery próprio, iFood e estoque. Menu premium (sob consulta): montado sob medida para operações maiores.`,
+    a: `Entrada (${brl(plan("entrada").price!.monthly)}/mês): PDV completo e retaguarda. Prato principal (${brl(plan("prato").price!.monthly)}/mês): soma delivery próprio, iFood e estoque. Menu premium (sob consulta): montado sob medida para operações maiores.`,
   },
   {
     q: "Os equipamentos estão inclusos?",
@@ -77,7 +76,7 @@ export const faqs = [
   },
   {
     q: "A Velozt faz emissão fiscal?",
-    a: "Sim. A Velozt emite NFC-e e NF-e e também atende o MEI. O emissor fiscal é contratado à parte, com valor conforme o volume de notas do mês.",
+    a: "O PDV tem o fluxo de NFC-e e a opção MEI para gerar cupom sem valor fiscal. A autorização da NFC-e e a emissão de NF-e estão planejadas. O emissor fiscal é contratado à parte, com valor conforme o volume de notas do mês.",
   },
   {
     q: "Já uso outro sistema. Como fica a troca?",

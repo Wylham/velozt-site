@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("o dashboard da home exibe o painel de Sua empresa", async ({ page }) => {
+  await page.goto("/");
+  const dashboard = page.locator("#inicio .vitrine");
+  await expect(dashboard.getByText("Sua empresa", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("Faturamento", { exact: true }).first()).toBeVisible();
+  await expect(dashboard.getByText("738.467", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("Pico às 20h", { exact: true })).toBeVisible();
+  await expect(dashboard.locator('[data-slot="sidebar"]')).toHaveCount(0);
+  await expect(dashboard.getByText("Cantina Bella", { exact: true })).toHaveCount(0);
+});
+
 test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ page }) => {
   const documents: string[] = [];
   page.on("request", (request) => {
@@ -12,9 +23,9 @@ test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ pa
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await page.locator("#menu-solucoes").getByRole("link", { name: /Salão e comandas/ }).click();
-  await expect(page).toHaveURL("/solucoes/salao-e-comandas");
-  await expect(page.locator("#como-funciona")).toBeVisible();
+  await page.locator("#menu-solucoes").getByRole("link", { name: /Salão e mesas/ }).click();
+  await expect(page).toHaveURL("/solucoes/salao-e-mesas");
+  await expect(page.locator("#visao-geral")).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
   await page.getByRole("link", { name: "Restaurantes e self-service" }).click();
@@ -23,29 +34,27 @@ test("Soluções abre com o mouse e o clique mantém o menu aberto", async ({ pa
   expect(documents).toHaveLength(1);
 });
 
-test("as ilustrações só carregam ao se aproximar da seção de dispositivos", async ({ page }) => {
+test("os dispositivos mostram as telas do PDV dentro das molduras, carregadas sob demanda", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  const images: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/dispositivos/")) images.push(request.url());
-  });
   await page.goto("/");
-  expect(images).toHaveLength(0);
   const section = page.locator('section[aria-labelledby="dispositivos-titulo"]');
+  const frames = section.locator('img[src*="dispositivos"]');
+  await expect(frames).toHaveCount(3);
+  expect(await frames.evaluateAll((elements) => elements.every((image) => (image as HTMLImageElement).loading === "lazy"))).toBe(true);
   await section.scrollIntoViewIfNeeded();
-  await expect(section.getByText("Mapa de mesas", { exact: true })).toBeVisible();
-  await expect(section.locator('img[src^="/dispositivos/"]')).toHaveCount(3);
-  await expect.poll(() => section.locator('img[src^="/dispositivos/"]').evaluateAll(
+  // As telas são desenhadas em HTML dentro das molduras: o texto do PDV aparece de verdade.
+  await expect(section.getByText("Mesas abertas").first()).toBeVisible();
+  await expect.poll(() => frames.evaluateAll(
     (elements) => elements.every((image) => {
       const img = image as HTMLImageElement;
-      return img.naturalWidth > 0 && img.currentSrc.endsWith(".png");
+      return img.naturalWidth > 0 && decodeURIComponent(img.currentSrc).includes("/dispositivos/");
     }),
   )).toBe(true);
 });
 
 test("a foto da solução preserva os rótulos nas bordas em uma tela de 1024px", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto("/solucoes/salao-e-comandas");
+  await page.goto("/solucoes/salao-e-mesas");
   const photo = page.getByRole("img", { name: "Equipe atendendo mesas em restaurante" });
   await photo.evaluate((img: HTMLImageElement) => img.decode());
   const { ratio, src } = await photo.evaluate((img: HTMLImageElement) => ({
@@ -60,17 +69,22 @@ test("a foto da solução preserva os rótulos nas bordas em uma tela de 1024px"
 });
 
 test("uma falha de rede na ilustração preserva a página e permite recuperar a tela", async ({ page, context }) => {
-  await page.goto("/");
+  await page.goto("/plataforma");
   await context.setOffline(true);
   const failed = page.waitForEvent("requestfailed", (request) => request.resourceType() === "script");
   const panel = page.locator("#feat-panel");
   await panel.scrollIntoViewIfNeeded();
   await failed;
   await page.getByRole("tab", { name: "Cardápio e produtos" }).click();
-  await expect(panel.getByRole("heading")).toContainText("produtos");
+  await expect(panel.getByRole("heading", { level: 3 })).toContainText("produtos");
   await context.setOffline(false);
-  await page.getByRole("tab", { name: "Mesas e comandas" }).click();
-  await expect(panel.getByText("Mapa de mesas", { exact: true })).toBeVisible();
+  await page.getByRole("tab", { name: "Mesas", exact: true }).click();
+  await expect(panel.getByText("Mesas abertas").first()).toBeVisible();
+});
+
+test("o endereço antigo de Salão e comandas leva a Salão e mesas", async ({ page }) => {
+  await page.goto("/solucoes/salao-e-comandas");
+  await expect(page).toHaveURL("/solucoes/salao-e-mesas");
 });
 
 test("em conexão lenta a página atual permanece disponível até a próxima abrir", async ({ page }) => {

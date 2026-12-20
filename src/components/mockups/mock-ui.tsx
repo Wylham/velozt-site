@@ -16,11 +16,10 @@ export function Card({ title, aside, children, className = "" }: { title?: strin
 }
 
 const statusStyle: Record<TableStatus, string> = {
-  livre: "border-line bg-white text-ink-mute",
   ocupada: "border-brand-200 bg-brand-50 text-brand-700",
   "pre-conta": "border-amber-200 bg-amber-50 text-amber-700",
 };
-export const statusLabel: Record<TableStatus, string> = { livre: "Livre", ocupada: "Ocupada", "pre-conta": "Pré-conta" };
+export const statusLabel: Record<TableStatus, string> = { ocupada: "Ocupada", "pre-conta": "Pré-conta" };
 
 export function StatusChip({ status }: { status: TableStatus }) {
   return <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusStyle[status]}`}>{statusLabel[status]}</span>;

@@ -11,7 +11,7 @@ import {
   bundleSavings, INSTALLMENTS, maxYearlySavings, maxYearlySavingsPct, perMonth, plans, yearlySavings,
   plan as planById, type Frequency, type Plan, type PlanId,
 } from "@/content/pricing";
-import { brlShort, pct } from "@/lib/format";
+import { brl, pct } from "@/lib/format";
 import { site } from "@/config/site";
 
 const planName = (id: PlanId) => planById(id).name;
@@ -29,7 +29,7 @@ export function Plans() {
           <div className="flex flex-col items-start gap-2.5 lg:items-end">
             <FrequencyToggle frequency={frequency} setFrequency={setFrequency} />
             <p className="text-[13px] text-ink-mute">
-              No plano anual, economize até <span className="font-medium text-ok">{brlShort(maxYearlySavings)} por ano</span>.
+              No plano anual, economize até <span className="font-medium text-ok">{brl(maxYearlySavings)} por ano</span>.
             </p>
           </div>
         </div>
@@ -44,19 +44,18 @@ export function Plans() {
           <h3 className="font-hero text-2xl font-semibold text-ink sm:text-[1.75rem]">
             Compare os planos<span className="hidden md:inline"> lado a lado</span>
           </h3>
-          <p className="mt-3 max-w-2xl text-ink-soft">O que vem em cada plano e quanto custa o que é contratado à parte.</p>
+          <p className="mt-3 max-w-2xl text-ink-soft">O que vem em cada plano, recurso por recurso.</p>
           <div className="mt-8">
             <PlanComparisonTable frequency={frequency} />
           </div>
           <div className="mt-6 grid max-w-4xl gap-2 text-[13px] leading-relaxed text-ink-mute">
             <p>
               Valores por estabelecimento. No plano anual, o desconto vale para a mensalidade do plano, paga à vista ou em até{" "}
-              {INSTALLMENTS}x; adicionais são cobrados mensalmente, à parte.
+              {INSTALLMENTS}x. Módulos fora do plano, acessos adicionais, emissor fiscal e integração TEF podem ser contratados à parte.
             </p>
             <p>
               A tela de delivery do PDV faz parte de todos os planos, sem cobrança extra. Delivery Online é o seu canal próprio de pedidos
-              pela internet; a integração iFood é independente. Todo PDV conta como terminal, mas nem todo terminal é um PDV: os
-              adicionais de cada tipo são cobrados separadamente, sem dupla cobrança.
+              pela internet; a integração iFood é independente.
             </p>
           </div>
         </div>
@@ -95,8 +94,9 @@ function FrequencyToggle({ frequency, setFrequency }: { frequency: Frequency; se
 }
 
 function PlanPrice({ plan, frequency }: { plan: Plan; frequency: Frequency }) {
-  const mute = "text-ink-mute";
-  const gain = "text-ok";
+  // O card em destaque é azul: os textos de apoio passam para tons de branco.
+  const mute = plan.highlighted ? "text-white/80" : "text-ink-mute";
+  const gain = plan.highlighted ? "text-white" : "text-ok";
 
   if (!plan.price) {
     return (
@@ -120,13 +120,13 @@ function PlanPrice({ plan, frequency }: { plan: Plan; frequency: Frequency }) {
         <>
           <div className={`mt-3 text-sm ${mute}`}>Cobrança mensal, por estabelecimento</div>
           <div className={`mt-1 text-sm ${mute}`}>
-            ou {INSTALLMENTS}x {brlShort(perMonth(price, "yearly"))} no plano anual
+            ou {INSTALLMENTS}x {brl(perMonth(price, "yearly"))} no plano anual
           </div>
         </>
       ) : (
         <>
           <div className={`mt-3 text-sm ${mute}`}>
-            ou {brlShort(price.yearly)} à vista · <s className="tabular-nums">{brlShort(price.monthly)}/mês</s>
+            ou {brl(price.yearly)} à vista · <s className="tabular-nums">{brl(price.monthly)}/mês</s>
           </div>
           <div className={`mt-1 text-sm font-medium ${gain}`}>
             Economia de <AnimatedPrice value={yearlySavings(price)} from={0} /> no ano
@@ -141,43 +141,43 @@ function PricingCard({ plan, frequency }: { plan: Plan; frequency: Frequency }) 
   const featured = !!plan.highlighted;
   return (
     <article
-      className={`relative flex w-full flex-col rounded-[28px] bg-white p-7 text-ink sm:p-8 ${featured ? "pt-10 sm:pt-11" : ""} ${
+      className={`relative flex w-full flex-col rounded-[28px] p-7 sm:p-8 ${
         featured
-          ? "border-2 border-brand-600 bg-[linear-gradient(180deg,var(--color-brand-50)_0%,#fff_38%)] shadow-lift"
-          : "border border-line"
+          ? "bg-[linear-gradient(160deg,#0039be_0%,#0a5fd6_58%,#0879e8_100%)] pt-10 text-white sm:pt-11"
+          : "border border-line bg-white text-ink"
       }`}
     >
       {featured && (
-        <span className="absolute -top-[18px] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgb(10_95_214/0.55)] ring-4 ring-white">
-          <Sparkles className="size-4" aria-hidden />
+        <span className="absolute -top-[18px] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2 text-sm font-semibold text-brand-700 ring-1 ring-brand-100">
+          <Sparkles className="size-4 text-brand-500" aria-hidden />
           Mais popular
         </span>
       )}
       <h3 className="text-xl font-medium">{plan.name}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{plan.info}</p>
+      <p className={`mt-2 text-[15px] leading-relaxed ${featured ? "text-white/85" : "text-ink-soft"}`}>{plan.info}</p>
 
       <PlanPrice plan={plan} frequency={frequency} />
 
-      <ButtonLink href={site.contact.whatsapp.href} variant={featured ? "primary" : "secondary"} size="md" className="mt-7 w-full">
+      <ButtonLink href={site.contact.whatsapp.href} variant={featured ? "light" : "secondary"} size="md" className="mt-7 w-full">
         {plan.price ? "Solicitar demonstração" : "Falar com um especialista"}
       </ButtonLink>
 
-      <div className="mt-8 border-t border-line pt-7 text-[15px] text-ink-soft">
-        {plan.extends && <p className="mb-4 font-medium text-ink">Tudo do plano {planName(plan.extends)}, e mais:</p>}
+      <div className={`mt-8 border-t pt-7 text-[15px] ${featured ? "border-white/20 text-white/90" : "border-line text-ink-soft"}`}>
+        {plan.extends && <p className={`mb-4 font-medium ${featured ? "text-white" : "text-ink"}`}>Tudo do plano {planName(plan.extends)}, e mais:</p>}
         <ul className="space-y-3.5">
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-3">
-              <Check className="mt-0.5 size-[18px] shrink-0 text-brand-600" strokeWidth={2} aria-hidden />
+              <Check className={`mt-0.5 size-[18px] shrink-0 ${featured ? "text-white" : "text-brand-600"}`} strokeWidth={2} aria-hidden />
               {feature}
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-auto space-y-2 pt-7 text-[13px] leading-relaxed text-ink-mute">
+      <div className={`mt-auto space-y-2 pt-7 text-[13px] leading-relaxed ${featured ? "text-white/80" : "text-ink-mute"}`}>
         {featured && (
           <p>
-            Sai <span className="font-medium text-ink"><AnimatedPrice value={bundleSavings(frequency)} />/mês</span> mais barato que o
+            Sai <span className="font-medium text-white"><AnimatedPrice value={bundleSavings(frequency)} />/mês</span> mais barato que o
             Entrada com os mesmos módulos avulsos.
           </p>
         )}

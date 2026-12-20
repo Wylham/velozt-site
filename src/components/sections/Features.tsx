@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TabList } from "@/components/ui/Tabs";
 import { ScreenPanel } from "@/components/mockups/DeviceFrames";
+import { OnlineMenuPreview } from "@/components/mockups/OnlineMenuPreview";
 import { features } from "@/content";
 
 export function Features() {
@@ -43,11 +44,17 @@ export function Features() {
                 </li>
               ))}
             </ul>
-            {/* No celular a tela escalada ficaria ilegível: a lista acima carrega o conteúdo. */}
-            <div className="mt-9 hidden sm:block">
-              <ScreenPanel screen={current.screen} />
-              <p className="mt-3 text-[13px] text-ink-mute">Tela ilustrativa com dados demonstrativos</p>
-            </div>
+            {current.preview === "cardapio" ? (
+              <div className="mt-9">
+                <OnlineMenuPreview />
+                <p className="mt-3 text-[13px] text-ink-mute">Prévia do cardápio online com produtos e preços demonstrativos</p>
+              </div>
+            ) : (
+              <div className="mt-9 hidden sm:block">
+                <ScreenPanel screen={current.screen} />
+                <p className="mt-3 text-[13px] text-ink-mute">Tela ilustrativa com dados demonstrativos</p>
+              </div>
+            )}
           </div>
         </div>
       </Container>
