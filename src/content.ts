@@ -1,7 +1,7 @@
 import { BarChart3, ChefHat, CreditCard, FileText, LayoutGrid, UtensilsCrossed, Wallet, type LucideIcon } from "lucide-react";
 import type { ScreenKey } from "@/components/vitrine/sizes";
 import { plan } from "@/content/pricing";
-import { brlShort } from "@/lib/format";
+import { brl } from "@/lib/format";
 
 type Feature = {
   id: string;
@@ -60,7 +60,7 @@ export const faqs = [
   },
   {
     q: "Quais são os planos da Velozt?",
-    a: `Entrada (${brlShort(plan("entrada").price!.monthly)}/mês): PDV completo e retaguarda. Prato principal (${brlShort(plan("prato").price!.monthly)}/mês): soma delivery próprio, iFood e estoque. Menu premium (sob consulta): montado sob medida para operações maiores.`,
+    a: `Entrada (${brl(plan("entrada").price!.monthly)}/mês): PDV completo e retaguarda. Prato principal (${brl(plan("prato").price!.monthly)}/mês): soma delivery próprio, iFood e estoque. Menu premium (sob consulta): montado sob medida para operações maiores.`,
   },
   {
     q: "Os equipamentos estão inclusos?",
