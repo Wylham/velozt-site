@@ -1,7 +1,7 @@
 import { ContentScroll } from "@/components/ui/ContentScroll";
 import { Audience } from "@/components/sections/Audience";
 import { Devices } from "@/components/sections/Devices";
-import { Differentials } from "@/components/sections/Differentials";
+import { Connected } from "@/components/sections/Connected";
 import { Faq } from "@/components/sections/Faq";
 // Features (Tudo para a rotina do salão) está desligada por ora: excesso de telas na home. Para voltar, reimporte e recoloque abaixo de <Platform />.
 import { ClosingBanner } from "@/components/sections/ClosingBanner";
@@ -45,9 +45,9 @@ export default function Home() {
       <ContentScroll />
       <Hero />
       <Platform />
-      <Devices />
       <Audience />
-      <Differentials />
+      <Devices />
+      <Connected />
       <Plans />
       <Faq />
       <ClosingBanner />
