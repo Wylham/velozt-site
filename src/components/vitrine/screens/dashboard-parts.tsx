@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { ArrowDownRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/vitrine/ui/button";
@@ -59,17 +59,26 @@ export function Change({ current, previous, inverse, versus }: { current: number
   );
 }
 
-export function Highlight({ title, cents, previous, icon, className }: { title: string; cents: number; previous: number; icon: string; className?: string }) {
+/** Valor em destaque: "R$" e centavos menores, reais grandes. */
+export function MoneyAmount({ cents }: { cents: number }) {
   const [reais, centavos] = moneyParts(cents);
+  return (
+    <>
+      <span className="text-3xl text-muted-foreground">R$</span>
+      <span className="text-5xl tracking-tight">{reais}</span>
+      <span className="text-base text-muted-foreground">,{centavos}</span>
+    </>
+  );
+}
+
+export function Highlight({
+  title, cents, previous, icon, amount, className,
+}: { title: string; cents: number; previous: number; icon: string; /** Troca o valor exibido (ex.: contagem animada). */ amount?: ReactNode; className?: string }) {
   return (
     <div className={cn("flex items-center justify-between gap-4", className)}>
       <div className="flex min-w-0 flex-col gap-2">
         <h2 className="text-sm font-medium">{title}</h2>
-        <p className="flex items-baseline gap-1.5 font-semibold tabular-nums">
-          <span className="text-3xl text-muted-foreground">R$</span>
-          <span className="text-5xl tracking-tight">{reais}</span>
-          <span className="text-base text-muted-foreground">,{centavos}</span>
-        </p>
+        <p className="flex items-baseline gap-1.5 font-semibold tabular-nums">{amount ?? <MoneyAmount cents={cents} />}</p>
         <Change current={cents} previous={previous} versus={versus} />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -78,7 +87,7 @@ export function Highlight({ title, cents, previous, icon, className }: { title: 
   );
 }
 
-export function Stat({ icon: Icon, title, value, change }: { icon: ComponentType<{ className?: string }>; title: string; value: string; change: ReactNode }) {
+export function Stat({ icon: Icon, title, value, change }: { icon: ComponentType<{ className?: string }>; title: string; value: ReactNode; change: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <p className="flex items-center gap-2 text-sm @max-[22rem]:gap-1 @max-[22rem]:text-xs">
@@ -108,7 +117,14 @@ export function Panel({ icon: Icon, title, aside, children }: { icon: ComponentT
   );
 }
 
-export function ShareList({ rows, ranked }: { rows: { key: string; label: string; detail?: string; value: string; share: number; shareLabel?: string }[]; ranked?: boolean }) {
+export function ShareList({
+  rows, ranked, growFrom,
+}: {
+  rows: { key: string; label: string; detail?: string; value: string; share: number; shareLabel?: string }[];
+  ranked?: boolean;
+  /** Atraso (ms) para as barras crescerem na entrada; sem ele, ficam paradas. */
+  growFrom?: number;
+}) {
   return (
     <ul className="divide-y">
       {rows.map((row, i) => (
@@ -124,7 +140,14 @@ export function ShareList({ rows, ranked }: { rows: { key: string; label: string
             </div>
             <div className="flex items-center gap-3">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full" style={{ width: `${row.share}%`, background: "color-mix(in oklab, var(--primary) 60%, var(--card))" }} />
+                <div
+                  className={cn("h-full rounded-full", growFrom !== undefined && "dash-grow")}
+                  style={{
+                    width: `${row.share}%`,
+                    background: "color-mix(in oklab, var(--primary) 60%, var(--card))",
+                    ...(growFrom !== undefined && ({ "--d": `${growFrom + i * 80}ms` } as CSSProperties)),
+                  }}
+                />
               </div>
               {row.shareLabel ? <span className="w-9 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{row.shareLabel}</span> : null}
             </div>
